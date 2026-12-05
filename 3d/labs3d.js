@@ -102,7 +102,7 @@ function ramp3d(el, api) {
   gate.add(box(.08, .08, 1.5, matte('#6d4c41'), 0, 1.3, 0)); const flag = label(T({ en: 'GATE 300 cm', am: 'በር 300 ሳ.ሜ', om: 'KARRA 300 cm' }), { scale: .35 }); flag.position.set(0, 1.65, 0); gate.add(flag);
   { const b = boma(1.6, Math.PI * 1.3, Math.PI * .85); b.position.set(7.6, 0, -.2); S.scene.add(b); const k = cow('#a0612c', '#f4efe6'); k.position.set(7.8, 0, -.6); k.scale.setScalar(.55); k.rotation.y = -2.4; S.scene.add(k); }
   const selam = cast(S, 'girl', -3.2, -1.1, .6, .7), obsa = cast(S, 'boy', 5.4, -1.7, .2, .7);
-  // The bottle-cap car: a red matchbox body on four blue bottle-cap wheels.
+  // The toy car: a red matchbox body on four blue stick-slice wheels.
   const car = new THREE.Group(), wheels = [];
   car.add(box(.5, .2, .32, gloss('#E53935'), 0, .2, 0));
   for (const [x, z] of [[-.17, .2], [.17, .2], [-.17, -.2], [.17, -.2]]) { const w = cyl(.1, .1, .06, gloss('#1E88E5'), x, .1, z, 18); w.rotation.x = Math.PI / 2; car.add(w); wheels.push(w); }
@@ -180,7 +180,7 @@ function pulley3d(el, api) {
     else { SND.play('whoosh'); await S.tween(1300 * P.ma, k => { pose(ease(k)); wheel.rotation.z -= .12; low.rotation.z += .1; selam.root.position.x += Math.sin(k * 40) * .002; });
       SND.play('clink'); S.confetti(V3(0, 3, 0)); await S.cheer(selam); pose(0); }
     selam.hips.rotation.x = 0; can.rotation.z = 0; busy = false;
-    const msg = ok ? pullOk(force, rope, true) : pullFail(force, true);
+    const msg = ok ? pullOk(force, rope) : pullFail(force);
     p.querySelector('[data-out]').textContent = T(msg); api.record({ way: P.t, litres, pull: force + ' kg', rope: rope + ' m', lifted: ok ? YES : NO }); api.say(msg);
   };
   pose(0);

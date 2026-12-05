@@ -2,7 +2,7 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString('sv'); // local YYYY-MM-DD; toISOString is UTC and flips the day early or late
 
 // ---------- Progress (stays in this browser only) ----------
 const DEF = { name: '', stars: 0, badges: [], days: [], played: {}, done: {}, count: {}, screen: {}, missions: {}, budget: 20 };
@@ -10,10 +10,11 @@ let S;
 try { S = { ...DEF, ...JSON.parse(localStorage.getItem('gojo') || '{}') }; } catch { S = { ...DEF }; }
 const save = () => { try { localStorage.setItem('gojo', JSON.stringify(S)); } catch {} };
 if (S.lang) LANG = S.lang;
+{ const old = 'many' + 'atta'; if (S.done[old]) { S.done['gojo-home'] = (S.done['gojo-home'] || 0) + S.done[old]; delete S.done[old]; } } // activity id renamed in v2
 
 function streak() {
   let n = 0, d = new Date();
-  while (S.days.includes(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  while (S.days.includes(d.toLocaleDateString('sv'))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 function markDay() { if (!S.days.includes(today())) S.days.push(today()); if (streak() >= 3) badge('streak3'); }
@@ -50,7 +51,7 @@ const winsAt = (id, tier) => (S.tw || {})[id + tier] || 0;
 const missionsFor = id => (S.missions || {})[id] || 0;
 function tryLevelUp(id, tier) {
   S.tiers = S.tiers || {};
-  if ((S.tiers[id] || 0) >= tier || winsAt(id, tier) < LEVEL_GOAL || missionsFor(id) < tier) return false;
+  if ((S.tiers[id] || 0) !== tier - 1 || winsAt(id, tier) < LEVEL_GOAL || missionsFor(id) < tier) return false;
   S.tiers[id] = tier; save();
   const L = LEVELS[tier - 1], g = GAMES.find(x => x.id === id);
   setTimeout(() => { toast(`📿 ${tr(L.t)} ✓ ${T(g.t)}`); confetti(); SND.play('cheer'); }, 1800);
@@ -62,12 +63,13 @@ function tryLevelUp(id, tier) {
 function levelWin(id, tier) {
   S.tw = S.tw || {};
   S.tw[id + tier] = (S.tw[id + tier] || 0) + 1; save();
-  tryLevelUp(id, tier);
+  for (let t = 1; t <= 3; t++) tryLevelUp(id, t);
   // Enough screen wins at this level: send the child off screen to do it for real.
   if (S.tw[id + tier] === LEVEL_GOAL && missionsFor(id) < tier) setTimeout(() => showMission(id), 2200);
 }
 // A grown-up confirms a hands-on mission. It is worth more than any screen win.
 function missionDone(gameId, missionId) {
+  if ((S.mlog || []).some(x => x.m === missionId && x.d === today())) { toast(tr('missionDone')); return; }
   S.missions = S.missions || {}; S.missions[gameId] = (S.missions[gameId] || 0) + 1;
   S.mlog = S.mlog || []; S.mlog.push({ d: today(), g: gameId, m: missionId }); if (S.mlog.length > 300) S.mlog.shift();
   save(); star(3, `🌍 +3 ⭐ ${tr('missionDone')}`); badge('hands1');
@@ -98,22 +100,33 @@ const BUDGETS = [10, 15, 20, 30];
 const SCREEN_ROUTES = ['game', 'story', 'lab'];
 const screenSecs = (d = today()) => (S.screen || {})[d] || 0;
 const screenLeft = () => Math.max(0, (S.budget || 20) * 60 + ((S.extra || {})[today()] || 0) - screenSecs());
-const onScreenRoute = () => SCREEN_ROUTES.includes((location.hash.split('/')[1] || ''));
+const onScreenRoute = () => { const r = location.hash.split('/')[1] || ''; return SCREEN_ROUTES.includes(r) && !(r === 'lab' && V.lab && V.lab.mode === 'offline'); };
 let moveNudgeAt = 0;
 setInterval(() => {
-  if (document.hidden || !onScreenRoute()) { moveNudgeAt = 0; return; }
+  if (document.hidden) { moveNudgeAt = 0; return; }
+  if (!onScreenRoute()) return;
+  if (screenLeft() <= 0) { screenBreak(); return; }
   S.screen = S.screen || {}; S.screen[today()] = screenSecs() + 5;
   // Keep only two weeks of minutes.
   const keys = Object.keys(S.screen).sort(); while (keys.length > 14) delete S.screen[keys.shift()];
   save();
   moveNudgeAt += 5;
-  if (screenLeft() <= 0) { screenBreak(); return; }
+  if (screenLeft() <= 0) { moveNudgeAt = 0; screenBreak(); return; }
   // Every 7 minutes in a row on screen: stand up and move for a moment.
   if (moveNudgeAt >= 420) { moveNudgeAt = 0; moveBreak(); }
   const m = $('#screenMeter'); if (m) m.outerHTML = screenMeter();
 }, 5000);
 const screenMeter = () => { const left = Math.ceil(screenLeft() / 60), all = (S.budget || 20);
   return `<div id="screenMeter" class="screen-meter" role="status" title="${esc(tr('screenLeft'))}"><span>📱 ${tf('minsLeft', { n: left })}</span><i style="--p:${Math.min(100, 100 * left / all)}%"></i></div>`; };
+function grownUpHold(h, ms, done) {
+  const down = new Set(); let t;
+  const stop = e => { if (e) down.delete(e.pointerId); clearTimeout(t); t = null; h.classList.remove('holding'); };
+  h.addEventListener('pointerdown', e => { e.preventDefault(); down.add(e.pointerId);
+    if (e.pointerType === 'touch' && down.size < 2) return;
+    if (t) return; h.classList.add('holding'); t = setTimeout(() => { stop(); done(); }, ms); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+  h.addEventListener('contextmenu', e => e.preventDefault());
+}
 // The overlay used for breaks and missions: one at a time.
 function overlay(html, after) {
   $('#ovl')?.remove();
@@ -125,8 +138,9 @@ function overlay(html, after) {
 }
 function moveBreak() {
   const m = MOVES[Math.floor(Math.random() * MOVES.length)];
-  overlay(`<div class="ovl-big">🤸🏾</div><h2>${tr('moveTitle')}</h2><p class="ovl-p">${T(m)}</p><button class="btn big" data-ovl-close>${tr('moveDone')}</button>`);
-  stopSpeech(); SND.play('bell'); if (LANG === 'en') speak(T(m));
+  const o = overlay(`<div class="ovl-big">🤸🏾</div><h2>${tr('moveTitle')}</h2><p class="ovl-p">${T(m)}</p><button class="btn big" data-ovl-close disabled>${tr('moveDone')}</button>`);
+  setTimeout(() => { const b = o.querySelector('[data-ovl-close]'); if (b) { b.disabled = false; b.focus(); } }, 10000);
+  stopSpeech(); SND.play('bell'); sayLine(m);
 }
 function screenBreak() {
   if ($('#ovl.break')) return;
@@ -137,9 +151,7 @@ function screenBreak() {
     <div class="row center" style="margin-top:12px"><a class="btn" href="#/missions">${tr('allMissions')}</a>
     ${(S.extraUsed || '') === today() ? '' : `<button class="btn alt hold" data-hold>${tr('holdMore')}</button>`}</div>`, o => {
     const h = o.querySelector('[data-hold]'); if (!h) return;
-    let t; const start = e => { e.preventDefault(); h.classList.add('holding'); t = setTimeout(() => { S.extra = { [today()]: 300 }; S.extraUsed = today(); save(); o.remove(); toast(tr('moreAdded')); }, 3000); };
-    const stop = () => { clearTimeout(t); h.classList.remove('holding'); };
-    h.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+    grownUpHold(h, 3000, () => { S.extra = { [today()]: 300 }; S.extraUsed = today(); save(); o.remove(); toast(tr('moreAdded')); });
   });
   o.classList.add('break');
   o.querySelectorAll('a').forEach(a => a.addEventListener('click', () => o.remove()));
@@ -219,7 +231,8 @@ function sayLine(line, onend) {
 const listenBtn = (text, lang = 'en', label) => { const t = plain(T(text)); return LANG !== 'en' && !REC.has(lineKey(t)) ? '' : `<button class="listen" data-say="${esc(t)}">${label || '🔊 ' + tr('listen')}</button>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { hush(); sayLine(b.dataset.say); } });
 // 🎙️ button for grown-ups: tap to record this line in the current language, tap again to stop.
-const recBtn = text => { const t = plain(T(text)); if (!t || !navigator.mediaDevices) return '';
+const REC_ROUTES = ['voice', 'mission', 'mothers', 'story'];
+const recBtn = text => { const t = plain(T(text)); if (!t || !navigator.mediaDevices || window.noMic || !REC_ROUTES.includes(location.hash.split('/')[1] || '')) return '';
   return `<button class="listen rec ${REC.has(lineKey(t)) ? 'has' : ''}" data-recline="${esc(t)}" aria-label="${esc(tr('recordLine'))}" title="${esc(tr('recordLine'))}">🎙️</button>`; };
 let recCtl = null;
 document.addEventListener('click', async e => {
@@ -232,7 +245,7 @@ document.addEventListener('click', async e => {
     await REC.record(k, Math.min(20000, 3000 + t.length * 120), recCtl);
     b.classList.add('has'); toast(tr('recSaved')); REC.play(k);
     S.recs = (S.recs || 0) + 1; save(); if (S.recs >= 3) badge('voice');
-  } catch { toast(tr('recNoMic')); }
+  } catch (err) { micError(err); }
   recCtl = null; b.classList.remove('recording'); b.textContent = '🎙️';
 });
 
@@ -269,11 +282,25 @@ document.addEventListener('click', e => {
   if (first) setTimeout(() => document.getElementById('blend')?.scrollIntoView({ behavior: 'smooth' }), 80);
 });
 
+// Daily screen budget chips. A change needs a 3-second press and hold, like the hold button in screenBreak,
+// so a child tapping around cannot give themselves more time.
+const budgetChips = () => `<div class="chips" role="group" aria-label="${esc(tr('budgetT'))}">${BUDGETS.map(b => `<button class="chip big-chip hold" data-budget="${b}" aria-pressed="${(S.budget || 20) === b}">${tf('mins', { n: b })}</button>`).join('')}</div><p class="small mute" style="margin:6px 0 0">✋ ${tr('holdBudget')}</p>`;
+function bindBudget() {
+  document.querySelectorAll('[data-budget]').forEach(h => {
+    let t; const start = e => { e.preventDefault(); h.classList.add('holding'); t = setTimeout(() => { S.budget = +h.dataset.budget; save(); toast(`📱 ${tf('mins', { n: S.budget })}`); render(); }, 3000); };
+    const stop = () => { clearTimeout(t); h.classList.remove('holding'); };
+    h.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+    h.addEventListener('click', () => { if (!h.classList.contains('holding')) toast(tr('holdBudget')); });
+  });
+}
 // A card that links to the Gojo kit page: how to make the kit from free things at home.
 const kitLink = (t, p) => `<a class="card row" href="#/bricks" style="gap:14px;align-items:center;text-decoration:none;margin:14px 0"><span style="font-size:2.6rem" aria-hidden="true">🧺</span><div style="flex:1"><h2 style="margin:0">${tr(t)}</h2><p class="mute" style="margin:4px 0 0">${tr(p)}</p></div><span class="btn">${tr('open')} →</span></a>`;
 
 // ---------- Landing page: the first screen for new visitors ----------
 // The offline Android app, rebuilt by GitHub Actions on every push.
+// Iconic Ethiopia, rendered in 3D by tools/studio3d.html (renderIcons).
+const ORIGINS = [['stele', 'icStele'], ['lalibela', 'icLalibela'], ['simien', 'icSimien'], ['jebena', 'icJebena'], ['ibex', 'icIbex'], ['poker', 'icPoker'], ['injera', 'icInjera'], ['mesob', 'icMesob']];
+const STAMP_COLS = ['orange', 'sky', 'olive', 'rust', 'blue', 'red', 'yellow', 'green'];
 const APK_URL = 'https://github.com/atindahhillary/gojolearn/releases/download/app-latest/gojolearn.apk';
 V.welcome = () => {
   // First visit: nothing else until the family picks a language. The heading shows all three at once.
@@ -300,7 +327,7 @@ V.welcome = () => {
     <div class="l-art">${hero}</div>
   </section>
 
-  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">${tr('pickPlace')}</h2><p class="mute">${tr('pickPlaceSub')}</p>${placeChips(S.setting || '', 'data-setting')}</section>
+  <section class="card" style="margin-top:18px"><h2 style="margin-top:0">${tr('pickPlace')}</h2><p class="mute">${tr('pickPlaceSub')}</p>${placeChips(S.setting || '', 'data-setting')}<h3>📱 ${tr('budgetT')}</h3><p class="small mute" style="margin-top:0">${tr('budgetP')}</p>${budgetChips()}</section>
 
   <div class="sec" id="blend"><h2>${dot('g')}${tr('blendTitle')}</h2></div>
   <section class="grid g3">${[['📱', 'blend1T', 'blend1P'], ['⏳', 'blend2T', 'blend2P'], ['🌍', 'blend3T', 'blend3P']].map(([i, t, p]) =>
@@ -322,6 +349,10 @@ V.welcome = () => {
   <p class="mute" style="max-width:760px;margin-top:-6px">${tr('kitIntro')}</p>
   <section class="grid g2">${KIT.map(([i, t, p]) => `<a class="card" href="#/bricks" style="text-decoration:none"><div style="font-size:2.4rem" aria-hidden="true">${i}</div><h3>${tr(t)}</h3><p class="mute small" style="margin:0">${tr(p)}</p></a>`).join('')}</section>
 
+  <div class="sec"><h2>${dot('b')}${tr('originsT')}</h2></div>
+  <p class="mute" style="max-width:760px;margin-top:-6px">${tr('originsP')}</p>
+  <section class="stamps">${ORIGINS.map(([k, t], i) => `<figure class="stamp" style="--sc:var(--e-${STAMP_COLS[i % STAMP_COLS.length]})"><img src="assets/ic-${k}.webp" alt="" loading="lazy" decoding="async"><figcaption>${tr(t)}</figcaption></figure>`).join('')}</section>
+
   <div class="sec"><h2>${dot('g')}${tr('peek')}</h2><a href="#/games">${tr('allGames')}</a></div>
   <section class="grid g5">${peek.map(tile).join('')}${s0 ? `<a class="tile" href="#/story/${s0.id}"><div class="cover" aria-hidden="true">${storyCover(s0)}</div><div class="tb"><h3>${esc(T(s0.t))}</h3><span class="play" style="background:${s0.cover}">▶ ${tr('watch')}</span></div></a>` : ''}</section>
 
@@ -332,12 +363,15 @@ V.welcome = () => {
     <div class="l-ctas"><button class="btn big install-big" data-install>📲 ${tr('install')}</button><a class="btn big install-big" data-apk href="${APK_URL}">🤖 ${tr('apkLong')}</a></div>${ctas}</section>
   </div>`;
 };
-V.welcome.after = () => document.querySelectorAll('.l-ctas a').forEach(a => a.addEventListener('click', () => { S.seen = true; save(); }));
+V.welcome.after = () => { document.querySelectorAll('.l-ctas a').forEach(a => a.addEventListener('click', () => { S.seen = true; save(); })); bindBudget(); };
 
 V.home = () => {
   const d = today(), pick = ACTIVITIES[new Date().getDate() % ACTIVITIES.length];
   const last = (S.played[d] || []).slice(-1)[0] || ((S.mlog || []).slice(-1)[0] || {}).g;
-  const m = MISSIONS.length ? missionPicks(last, 1)[0] : null;
+  const set = S.setting || 'all', fit = x => set === 'all' || !x.where || x.where.includes(set);
+  let base = MISSIONS.filter(x => x.game === last && fit(x)); if (!base.length) base = MISSIONS.filter(fit);
+  const open = base.filter(x => !missionCount(x.id)), pool = open.length ? open : base;
+  const m = pool.length ? pool[new Date().getDate() % pool.length] : null;
   // Goal: one short screen game AND one thing done for real (a mission or a kit challenge).
   const g1 = (S.played[d] || []).length > 0, g2 = (S.mlog || []).some(x => x.d === d) || (S.doneOn || {})[d] > 0, gn = g1 + g2;
   const role = (r, href, av, t) => `<a class="card role ${S.role === r ? 'on' : ''}" href="${href}" data-role="${r}">${av}<b>${tr(t)}</b>${listenBtn(UI[t], 'en', '🔊')}</a>`;
@@ -415,14 +449,15 @@ V.mission = id => {
   ${m.ask ? `<div class="sec"><h2>💬 ${tr('askChild')}</h2></div><div class="card row" style="justify-content:space-between"><p style="font-size:1.25rem;margin:0;flex:1"><b>${esc(T(m.ask))}</b></p>${voice(m.ask)}</div>` : ''}
   <div class="center" style="margin:26px 0"><button class="btn big" id="weDid" style="font-size:1.5rem;min-height:64px;padding:14px 30px">🎉 ${tr('weDidIt')}</button><p class="small mute">${tr('grownUpTaps')}</p></div>`;
 };
-V.mission.after = id => { const m = MISSIONS.find(x => x.id === id); if (!m) return; $('#weDid').onclick = () => { missionDone(m.game, m.id); location.hash = '#/missions'; }; };
+V.mission.after = id => { const m = MISSIONS.find(x => x.id === id); if (!m) return; grownUpHold($('#weDid'), 1500, () => { missionDone(m.game, m.id); location.hash = '#/missions'; }); };
 
-// The Gojo kit: four things a family makes for free from what is at home (V.bricks is the old route name).
+// The Gojo kit: free things from home and outside, nothing to buy (V.bricks is the old route name). Clay is optional.
 const KIT = [
-  ['🥚', 'kitGebeta', 'kitGebetaP', ['kitGebeta1', 'kitGebeta2', 'kitGebeta3']],
-  ['🔴', 'kitCaps', 'kitCapsP', ['kitCaps1', 'kitCaps2', 'kitCaps3']],
+  ['🕳️', 'kitGebeta', 'kitGebetaP', ['kitGebeta1', 'kitGebeta2', 'kitGebeta3']],
+  ['🫘', 'kitSeeds', 'kitSeedsP', ['kitSeeds1', 'kitSeeds2', 'kitSeeds3']],
   ['🪵', 'kitSticks', 'kitSticksP', ['kitSticks1', 'kitSticks2', 'kitSticks3']],
   ['🔤', 'kitCards', 'kitCardsP', ['kitCards1', 'kitCards2', 'kitCards3']],
+  ['🏺', 'kitClay', 'kitClayP', ['kitClay1', 'kitClay2', 'kitClay3']],
 ];
 const kitCards = () => `<div class="grid g2">${KIT.map(([i, t, p, steps]) => `<div class="card"><div class="row" style="gap:12px;align-items:center"><span style="font-size:2.6rem" aria-hidden="true">${i}</span><div style="flex:1"><h3 style="margin:0">${tr(t)}</h3><p class="mute small" style="margin:2px 0 0">${tr(p)}</p></div>${listenBtn(UI[t], 'en', '🔊')}</div>
   <h4 style="margin:12px 0 4px">${tr('kitMake')}</h4><ol style="margin:0;padding-left:22px">${steps.map(k => `<li>${tr(k)}</li>`).join('')}</ol></div>`).join('')}</div>`;
@@ -432,8 +467,8 @@ V.bricks = () => `
   <div class="card row" style="gap:12px;margin:12px 0;border:3px solid var(--eth-green)"><span style="font-size:2rem" aria-hidden="true">🆓</span><b style="flex:1">${tr('kitFree')}</b></div>
   <div class="sec"><h2>${tr('kitHowMake')}</h2></div>
   ${kitCards()}
-  <div class="sec"><h2>${tr('capColours')}</h2></div>
-  <p class="mute" style="margin-top:-6px">${tr('capColoursP')}</p>
+  <div class="sec"><h2>${tr('seedColours')}</h2></div>
+  <p class="mute" style="margin-top:-6px">${tr('seedColoursP')}</p>
   <div class="chips">${BRICKS.map(b => `<button class="chip big-chip" data-say="${esc(T(b.name))}"><span class="dot" style="--c:${b.hex}" aria-hidden="true"></span> ${esc(T(b.name))}</button>`).join('')}</div>
   <div class="sec"><h2>${tr('playCircle')}</h2></div>
   <div class="grid g3">
@@ -546,13 +581,14 @@ V.story.after = id => {
   };
   const go = d => { i = Math.max(0, Math.min(s.pages.length, i + d)); show(); };
   // Let the scene draw itself in, then narrate, hold a beat, turn the page.
-  const step = () => { if (!auto || i >= s.pages.length) return; const page = i; setTimeout(() => { if (!auto || page !== i) return; sayLine(pageLine(s.pages[i]), () => setTimeout(() => { if (auto && page === i) { go(1); step(); } }, 1200)); }, 1300); };
+  const step = () => { if (!auto || i >= s.pages.length || screenLeft() <= 0) return; const page = i; setTimeout(() => { if (!auto || page !== i) return; sayLine(pageLine(s.pages[i]), () => setTimeout(() => { if (auto && page === i) { go(1); step(); } }, 1200)); }, 1300); };
   const stop = () => { auto = false; stopSpeech(); SND.music(false); $('#playS').textContent = '▶ ' + tr('playStory'); };
   $('#prev').onclick = () => { stop(); go(-1); };
   $('#next').onclick = () => { stop(); go(1); };
   $('#musicB').onclick = e => { music = !music; e.currentTarget.setAttribute('aria-pressed', music); e.currentTarget.textContent = (music ? '🎵 ' : '🔇 ') + tr('music'); SND.music(music && auto); };
   $('#playS').onclick = () => { if (auto) return stop(); if (i >= s.pages.length) i = 0; auto = true; $('#playS').textContent = '⏸ ' + tr('pause'); SND.music(music); show(); step(); };
   show();
+  if (screenLeft() <= 0) screenBreak();
 };
 
 // ---------- Mama page: families who teach ----------
@@ -592,7 +628,7 @@ V.mothers = () => {
   <div class="card"><p>${tr('recWhy')}</p>
     <p class="small mute">${tf('recIn', { l: nameOf(L) })}</p>${langBar()}
     <div class="grid g3">${words.map(k => { const w = T(WORDS[k]), has = REC.has(recKey(k));
-      return `<div class="word-row"><div><b lang="${L}" style="font-size:1.3rem">${esc(w)}</b> ${has ? '✓' : ''}${L !== 'en' ? `<div class="small mute">${esc(WORDS[k].en || '')}</div>` : ''}</div><div class="row" style="gap:6px">${has || L === 'en' ? `<button class="listen" data-word="${k}" aria-label="${esc(tf('playW', { w }))}">🔊</button>` : ''}<button class="listen rec ${has ? 'has' : ''}" data-rec="${k}" aria-label="${esc(tf('recW', { w }))}">🎙️</button></div></div>`; }).join('')}</div>
+      return `<div class="word-row"><div><b lang="${L}" style="font-size:1.3rem">${esc(w)}</b> ${has ? '✓' : ''}${L !== 'en' ? `<div class="small mute">${esc(WORDS[k].en || '')}</div>` : ''}</div><div class="row" style="gap:6px">${has || L === 'en' ? `<button class="listen" data-word="${k}" aria-label="${esc(tf('playW', { w }))}">🔊</button>` : ''}<button class="listen rec ${has ? 'has' : ''}" ${window.noMic ? 'hidden' : ''} data-rec="${k}" aria-label="${esc(tf('recW', { w }))}">🎙️</button></div></div>`; }).join('')}</div>
     <p class="small mute" style="margin:10px 0 0">${tf('recCount', { n: recd, g: words.length, l: nameOf(L) })}</p></div>`;
 };
 V.mothers.track = 'little';
@@ -600,10 +636,23 @@ V.mothers.after = () => {
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { V.mothers.track = b.dataset.t; render(); });
   bindWordRec();
 };
+// Microphone trouble. No microphone at all: hide every record button for this visit. Blocked: show
+// picture steps to allow it, and keep them on screen until the grown-up closes them.
+function micError(err) {
+  const n = (err && err.name) || '';
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') {
+    window.noMic = true; toast(tr('recNoMic'));
+    document.querySelectorAll('[data-rec], [data-recline]').forEach(b => b.hidden = true);
+  } else if (n === 'NotAllowedError' || n === 'SecurityError') {
+    overlay(`<div class="ovl-big">🎙️</div><h2>${tr('micBlockedT')}</h2><p class="ovl-p">${tr('micBlockedP')}</p>
+      <div class="ovl-missions">${[['🔒', 'micStep1'], ['⚙️', 'micStep2'], ['🎙️', 'micStep3']].map(([i, k], n) => `<div class="mission-chip"><span class="mc-ico" aria-hidden="true">${i}</span><span><b>${n + 1}. ${tr(k)}</b></span></div>`).join('')}</div>
+      <button class="btn big" data-ovl-close>${tr('gotIt')}</button>`);
+  } else toast(tr('recNoMic'));
+}
 // Record one WORDS word in the current language (used on the Mama page and in the Voice studio).
 function bindWordRec() {
   document.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => {
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast(tr('recNoMic'));
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return micError({ name: 'NotFoundError' });
     const k = b.dataset.rec; hush();
     b.textContent = '⏺️'; b.classList.add('recording'); toast(tf('sayNow', { w: T(WORDS[k]) }));
     try {
@@ -611,7 +660,7 @@ function bindWordRec() {
       toast('✅ ' + tr('recSaved'));
       if (Object.keys(WORDS).filter(x => REC.has(recKey(x))).length >= 3) badge('voice');
       render(); sayWord(k);
-    } catch { b.textContent = '🎙️'; b.classList.remove('recording'); toast(tr('recNoMic')); }
+    } catch (err) { b.textContent = '🎙️'; b.classList.remove('recording'); micError(err); }
   });
 }
 
@@ -620,8 +669,9 @@ V.voice = () => {
   const L = LANG || 'en', has = line => REC.has(lineKey(plain(T(line))));
   const sections = [
     ['praise', '💬', tr('growWords'), PHRASES.map(p => p.t || p)],
-    ...(typeof GAME_LINES === 'undefined' ? [] : Array.isArray(GAME_LINES) ? [['games', '🎮', tr('games'), GAME_LINES]]
-      : GAMES.filter(g => (GAME_LINES[g.id] || []).length).map(g => ['g-' + g.id, '🎮', T(g.t), GAME_LINES[g.id]])),
+    ...(typeof GAME_LINES === 'undefined' ? [] : GAMES.filter(g => (GAME_LINES[g.id] || []).length).map(g => ['g-' + g.id, '🎮', T(g.t), GAME_LINES[g.id]])),
+    ['moves', '🤸🏾', tr('moveTitle'), typeof MOVES === 'undefined' ? [] : MOVES],
+    ['breaks', '⏳', tr('breakLines'), [UI.breakTitle, UI.breakText, UI.moveTitle, UI.nowForRealText]],
     ...STORIES.map(s => ['s-' + s.id, '📖', T(s.t), s.pages.map(pageLine)]),
     ...MISSIONS.map(m => ['m-' + m.id, m.icon, T(m.t), [m.t, ...(m.steps || []), ...(m.ask ? [m.ask] : [])]]),
   ].map(([id, i, h, lines]) => [id, i, h, lines.filter(x => plain(T(x)))]).filter(x => x[3].length);
@@ -637,7 +687,7 @@ V.voice = () => {
   <h2 class="small" style="margin:12px 0 6px">${tr('recordInLang')}</h2>${langBar('big')}
   <div class="card row" style="gap:12px;margin-top:12px"><b style="font-size:1.8rem">${done} / ${total}</b><span>${tf('linesRecorded', { l: nameOf(L) })}</span></div>
   ${sec('words', '🔤', tr('wordsT'), wordsDone, words.length, `<div class="grid g3">${words.map(k => { const w = T(WORDS[k]), ok = REC.has(recKey(k));
-    return `<div class="word-row"><div><b lang="${L}" style="font-size:1.2rem">${esc(w)}</b> ${ok ? '✓' : ''}</div><div class="row" style="gap:6px">${ok || L === 'en' ? `<button class="listen" data-word="${k}" aria-label="${esc(tf('playW', { w }))}">🔊</button>` : ''}<button class="listen rec ${ok ? 'has' : ''}" data-rec="${k}" aria-label="${esc(tf('recW', { w }))}">🎙️</button></div></div>`; }).join('')}</div>`)}
+    return `<div class="word-row"><div><b lang="${L}" style="font-size:1.2rem">${esc(w)}</b> ${ok ? '✓' : ''}</div><div class="row" style="gap:6px">${ok || L === 'en' ? `<button class="listen" data-word="${k}" aria-label="${esc(tf('playW', { w }))}">🔊</button>` : ''}<button class="listen rec ${ok ? 'has' : ''}" ${window.noMic ? 'hidden' : ''} data-rec="${k}" aria-label="${esc(tf('recW', { w }))}">🎙️</button></div></div>`; }).join('')}</div>`)}
   ${sections.map(([id, i, h, lines]) => sec(id, i, h, lines.filter(has).length, lines.length, `<ul style="list-style:none;padding:0;margin:8px 0 0">${lines.map(row).join('')}</ul>`)).join('')}`;
 };
 V.voice.open = { words: true };
@@ -907,7 +957,7 @@ V.module.after = id => {
 V.progress = () => {
   const done = Object.keys(S.done).filter(id => ACT[id]);
   // The last 7 days: minutes on screen next to missions done for real.
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d.toISOString().slice(0, 10); });
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d.toLocaleDateString('sv'); });
   const maxMin = Math.max(S.budget || 20, ...days.map(d => Math.ceil(screenSecs(d) / 60)));
   const dayRow = d => { const mins = Math.ceil(screenSecs(d) / 60), ms = (S.mlog || []).filter(x => x.d === d).length;
     const label = new Date(d + 'T12:00').toLocaleDateString((LANG || 'en') + '-ET', { weekday: 'short', numberingSystem: 'latn' });
@@ -919,7 +969,7 @@ V.progress = () => {
   <div class="card"><p class="mute" style="margin-top:0">${tr('blendPanelP')}</p>
     <div class="g-scroll"><table class="g-rubric"><thead><tr><th>${tr('day')}</th><th>📱 ${tr('screenTime')}</th><th>🌍 ${tr('missions')}</th></tr></thead><tbody>${days.map(dayRow).join('')}</tbody></table></div>
     <h3>${tr('budgetT')}</h3><p class="small mute" style="margin-top:0">${tr('budgetP')}</p>
-    <div class="chips" role="group" aria-label="${esc(tr('budgetT'))}">${BUDGETS.map(b => `<button class="chip big-chip" data-budget="${b}" aria-pressed="${(S.budget || 20) === b}">${tf('mins', { n: b })}</button>`).join('')}</div>
+    ${budgetChips()}
     <h3>${tr('pickPlace')}</h3>${placeChips(S.setting || 'all', 'data-setting')}
     <h3>${tr('language')}</h3>${langBar()}
     <p style="margin-bottom:0"><a class="btn alt" href="#/voice">🎙️ ${tr('voiceStudio')}</a> <a class="btn alt" href="#/missions">🌍 ${tr('allMissions')}</a></p></div>
@@ -935,9 +985,9 @@ V.progress = () => {
   <button class="btn alt" id="reset">${tr('startAgain')}</button>`;
 };
 V.progress.after = () => {
-  document.querySelectorAll('[data-budget]').forEach(b => b.onclick = () => { S.budget = +b.dataset.budget; save(); render(); });
-  // Keeps language, place and budget: only the play record is cleared.
-  $('#reset').onclick = () => { if (confirm(tr('resetQ'))) { S = { ...DEF, lang: S.lang, setting: S.setting, budget: S.budget, seen: true }; save(); render(); } };
+  bindBudget();
+  // Keeps language, place, budget and screen minutes (so a reset cannot buy more time): only the play record is cleared.
+  $('#reset').onclick = () => { if (confirm(tr('resetQ'))) { S = { ...(window.structuredClone ? structuredClone(DEF) : JSON.parse(JSON.stringify(DEF))), lang: S.lang, setting: S.setting, budget: S.budget, seen: true, screen: S.screen, extra: S.extra, extraUsed: S.extraUsed }; save(); render(); } };
 };
 
 V.notfound = () => `<h1>${tr('notFound')}</h1><a class="btn" href="#/home">${tr('goHome')}</a>`;

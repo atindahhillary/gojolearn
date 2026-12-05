@@ -138,7 +138,7 @@ export function person(o) {
     const nm = o.hood ? tibeb('#fdfbf5', o.border || ['#43A047', '#FDD835'], 4) : matte(o.wrap, .85);
     put(h, M(new THREE.SphereGeometry(.475, 48, 24, 0, Math.PI * 2, 0, 1.05), nm, 0, .06, -.04)).scale.set(1.04, 1, 1);
     // the hood drape comes forward to frame the face down to the shoulders, so it reads as a netela, not a cap
-    const gap = o.hood ? 1.55 : 3.1; put(h, M(new THREE.SphereGeometry(o.hood ? .5 : .48, 48, 24, Math.PI / 2 + gap / 2, Math.PI * 2 - gap, .95, o.hood ? 1.45 : .85), nm, 0, .04, -.06)).scale.set(1.06, 1.08, 1);
+    const gap = o.hood ? 1.55 : 1.9; put(h, M(new THREE.SphereGeometry(o.hood ? .5 : .49, 48, 24, Math.PI / 2 + gap / 2, Math.PI * 2 - gap, .95, o.hood ? 1.45 : 1.25), nm, 0, .04, -.06)).scale.set(1.06, 1.08, 1); // headscarf frames the face too
     if (o.wrap) h.add(ball(.1, nm, 0, .12, -.5, 1.3, .9, .8)); // knot at the back
   }
   const ink = matte(kind === 'elder' ? '#e6dfd6' : '#1a0e08', .7);
@@ -225,14 +225,15 @@ export function gebeta(seeds = 4) {
   for (const sd of [1, -1]) { const st = pit(sd * 1.02, 0, .12); st.scale.z = 2.2; }
   return g;
 }
-// Cartoon cow (style from the user's reference): big round head, wide pink muzzle, huge eyes with
-// sleepy lids, big floppy ears, small horns, round barrel body, short legs. Keeps the zebu hump of Borana cattle.
+// Cartoon zebu cow: big round head, wide muzzle, huge eyes,
+// big floppy ears, upturned horns, round barrel body, short legs, and the hump and dewlap of Ethiopian zebu cattle.
 export function cow(col = '#8d5524', patch = null) {
   const g = G(), hide = once('hide' + col, () => new THREE.MeshPhysicalMaterial({ color: col, roughness: .6, sheen: .6, sheenColor: '#ffffff' }));
-  const spot = patch && matte(patch, .65), pink = once('pink', () => new THREE.MeshPhysicalMaterial({ color: '#eda7a2', roughness: .45, clearcoat: .3 }));
+  const spot = patch && matte(patch, .65), pink = once('muzzle', () => new THREE.MeshPhysicalMaterial({ color: '#b98476', roughness: .5, clearcoat: .2 }));
   const body = ball(.5, hide, 0, .78, 0, 1.3, .92, .88); g.add(body);
   if (spot) for (const [x, y, z, r] of [[-.25, .95, .3, .22], [.2, .7, .38, .18], [-.4, .7, -.3, .2], [.15, 1.05, -.25, .2]]) put(g, ball(r, spot, x, y, z, 1.2, 1, .35)).lookAt(0, .78, 0);
-  g.add(ball(.2, hide, .32, 1.18, 0, 1.1, .8, .8));                         // hump
+  g.add(ball(.27, hide, .3, 1.3, 0, 1, 1, .85));                             // zebu hump
+  g.add(ball(.2, hide, .55, .78, 0, .8, 1.3, .55));                           // dewlap under the neck
   for (const [x, z] of [[.38, .26], [.38, -.26], [-.4, .26], [-.4, -.26]]) {
     g.add(M(new THREE.CapsuleGeometry(.1, .26, 8, 16), hide, x, .3, z));
     g.add(M(new THREE.CylinderGeometry(.1, .11, .08, 20), matte('#2b211c', .5), x, .04, z));  // hoof
@@ -245,10 +246,9 @@ export function cow(col = '#8d5524', patch = null) {
     const eye = bigEye(.13, '#5a2e12'); eye.position.set(.22, .1, s * .19); eye.rotation.y = Math.PI / 2 - s * .62; head.add(eye);
     const ear = ball(.17, hide, -.05, .12, s * .38, .55, .28, 1); ear.rotation.x = s * .35; head.add(ear);
     put(head, ball(.12, pink, -.02, .12, s * .4, .3, .18, .8)).rotation.x = s * .35;
-    const horn = M(new THREE.ConeGeometry(.05, .2, 16), matte('#f1e6cf', .4), -.08, .36, s * .17); horn.rotation.set(s * .5, 0, .25); head.add(horn);
+    const horn = M(new THREE.ConeGeometry(.055, .34, 16), matte('#f1e6cf', .4), -.08, .42, s * .22); horn.rotation.set(s * .75, 0, .2); head.add(horn);
   }
   head.add(ball(.09, spot || hide, -.02, .33, 0, 1.4, .6, 1.3));            // forelock tuft
-  put(head, M(new THREE.TorusGeometry(.09, .016, 8, 20, Math.PI * .8), matte('#7a2e2a', .6), .43, -.3, 0)).rotation.set(0, Math.PI / 2, Math.PI * 1.1); // smile
   head.scale.setScalar(1.15);
   const tail = G(-.66, .95, 0); g.add(tail); tail.add(M(new THREE.CapsuleGeometry(.03, .4, 6, 10), hide, 0, -.2, 0)); tail.add(ball(.07, spot || matte('#2b211c'), 0, -.45, 0, .8, 1.2, .8));
   g.userData = { head, tail };
@@ -280,11 +280,13 @@ export function hold(rig, prop) {
   rest(rig); for (const [A, s] of [[rig.AL, 1], [rig.AR, -1]]) { A.sh.rotation.set(-.7, 0, s * .1); A.el.rotation.set(-1.1, 0, 0); }
   if (prop && prop.isObject3D) { prop.position.set(0, -.25, .55); rig.chest.add(prop); }
 }
-// Boma: a ring (or arc) of thorny sticks.
+// Kraal: a ring (or arc) of cut thorn branches, as Borana and highland families pen calves at night.
 export function boma(r = 1.6, arc = Math.PI * 1.4, start = Math.PI * .8) {
   const g = G(), n = Math.round(r * arc * 6), wood = matte('#7a5a40', .95);
   for (let i = 0; i <= n; i++) { const a = start + arc * i / n; const st = M(new THREE.CylinderGeometry(.035, .05, .8 + (i % 3) * .12, 8), wood, Math.cos(a) * r, .42, Math.sin(a) * r); st.rotation.set((i % 2 ? .12 : -.1), 0, (i % 3 - 1) * .1); g.add(st); }
-  for (const y of [.35, .65]) { const rail = M(new THREE.TorusGeometry(r, .03, 6, 64, arc), wood, 0, y, 0); rail.rotation.set(Math.PI / 2, 0, start); g.add(rail); }
+  const thorn = matte('#9a7a52', 1);
+  for (let i = 0; i < n; i++) { const a = start + arc * (i + .5) / n; const br = M(new THREE.CylinderGeometry(.018, .03, 1.1, 6), thorn, Math.cos(a) * r, .45, Math.sin(a) * r); br.rotation.set((i % 2 ? .9 : -.9), -a, 0); g.add(br); }
+  for (let i = 0; i < n; i += 2) { const a = start + arc * i / n; g.add(ball(.16, matte('#7c6a3c', 1), Math.cos(a) * r, .7, Math.sin(a) * r, 1.4, .6, 1.1)); } // dry thorny tops
   return g;
 }
 export function river(w = 30, d = 3.2) {
@@ -326,7 +328,7 @@ export function soil() {
 }
 
 // ---------- Kerri, game props and word pictures ----------
-// Kerri the Maasai sheep: a round cloud of cream wool, a brown face with big lidded eyes.
+// Tibo the lamb: a round cloud of cream wool, a brown face with big lidded eyes.
 export function lamb() {
   const g = G(), wool = once('wool', () => new THREE.MeshPhysicalMaterial({ color: '#f3e6cf', roughness: .95, sheen: 1, sheenColor: '#ffffff' })), face = matte('#8d4a26', .6);
   for (const [x, y, z, r] of [[0, .62, 0, .36], [-.28, .58, .12, .26], [.26, .6, .14, .25], [-.3, .58, -.14, .25], [.22, .58, -.16, .25], [0, .82, 0, .26], [-.12, .78, .2, .22], [.1, .78, -.2, .22], [-.42, .66, 0, .2]]) g.add(ball(r, wool, x, y, z));
@@ -543,3 +545,49 @@ export function kebero(k = 'L') {
 }
 // The games' drum is the kebero.
 export const drum = kebero;
+
+// ---------- natural counters (the Gojo kit's own colours, from food and the yard) ----------
+// red haricot bean, yellow maize kernel, green dried pea, white pebble, brown coffee bean, black noog seed.
+export const COUNTERS = [
+  { k: 'bean', col: '#a3262a' }, { k: 'maize', col: '#f2c230' }, { k: 'pea', col: '#6f9a3a' },
+  { k: 'pebble', col: '#ece6da' }, { k: 'coffee', col: '#6b4226' }, { k: 'noog', col: '#1f1b18' },
+];
+export function counter(k) {
+  const c = COUNTERS.find(x => x.k === k) || COUNTERS[0], g = G(), m = k === 'pebble' ? matte(c.col, .8) : gloss(c.col);
+  if (k === 'bean') g.add(ball(.13, m, 0, .07, 0, 1.4, .7, .85));
+  else if (k === 'maize') { g.add(ball(.12, m, 0, .07, 0, 1, .7, 1.1)); g.add(ball(.05, matte('#fff3c4', .6), 0, .1, -.1, 1, .6, 1)); }
+  else if (k === 'pea') g.add(ball(.11, m, 0, .1, 0, 1, .92, 1));
+  else if (k === 'pebble') g.add(ball(.14, m, 0, .06, 0, 1.3, .5, 1));
+  else if (k === 'coffee') { g.add(ball(.12, m, 0, .07, 0, 1.25, .65, 1)); g.add(M(new THREE.BoxGeometry(.2, .012, .02), matte('#3a2414', .7), 0, .135, 0)); }
+  else g.add(ball(.08, m, 0, .05, 0, 1.8, .55, .7));
+  return g;
+}
+// A small pile of one counter kind, as a child heaps them on a mat.
+export function counterPile(k, n = 7) {
+  const g = G(); for (let i = 0; i < n; i++) { const c = counter(k), a = i * 2.4, r = i ? .12 + (i % 3) * .06 : 0; c.position.set(Math.cos(a) * r, i > 4 ? .08 : 0, Math.sin(a) * r); c.rotation.y = a; g.add(c); }
+  return g;
+}
+// Borana dome house (mana Booranaa): bent poles covered with grass mats, a low doorway.
+export function domeHut(col = '#c8a46a') {
+  const g = G(), mat = matte(col, .95);
+  put(g, M(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), mat, 0, 0, 0)).scale.set(1, .78, 1);
+  for (let i = 0; i < 6; i++) { const rib = put(g, M(new THREE.TorusGeometry(1.002, .015, 6, 40, Math.PI), matte('#8d6e4a', .9), 0, 0, 0)); rib.rotation.set(0, i * Math.PI / 6, 0); rib.scale.set(1, .78, 1); }
+  g.add(M(new THREE.CylinderGeometry(.24, .24, .5, 20, 1, true, -Math.PI / 2, Math.PI), matte('#3a2a1c', .9), 0, .25, .93));
+  return g;
+}
+// Singing well (eela): a ramp cut down into the ground, a chain of men passing water up, troughs at the top.
+export function eela() {
+  const g = G(), earth = matte('#b5643c', 1), wood = matte('#7a5a40', .9);
+  for (let i = 0; i < 5; i++) g.add(M(new THREE.BoxGeometry(1.1, .12, .5), earth, 0, -i * .14 + .06, -i * .45)); // steps down the ramp
+  for (const sd of [1, -1]) g.add(M(new THREE.BoxGeometry(.25, .5, 2.6), earth, sd * .68, .2, -.95));         // ramp walls
+  for (const [x, z] of [[-1.6, .9], [1.6, .9]]) { g.add(M(new THREE.BoxGeometry(1.4, .28, .45), wood, x, .14, z)); g.add(M(new THREE.BoxGeometry(1.25, .02, .32), gloss('#4f9fd4'), x, .29, z)); } // troughs with water
+  return g;
+}
+// Mitad: the clay griddle for injera on three hearth stones, with a round injera on it.
+export function mitad(withInjera = true) {
+  const g = G();
+  for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; g.add(ball(.18, matte('#8a8a80', .9), Math.cos(a) * .42, .12, Math.sin(a) * .42, 1, .8, 1)); }
+  g.add(M(new THREE.CylinderGeometry(.6, .6, .06, 40), matte('#4a3a30', .7), 0, .3, 0));
+  if (withInjera) g.add(M(new THREE.CylinderGeometry(.55, .55, .02, 40), matte('#cdb08a', 1), 0, .34, 0));
+  return g;
+}

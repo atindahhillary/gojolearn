@@ -1,6 +1,6 @@
 // Renders Tibo the lamb (tibo.webp), word pictures, game props and the 13 game tiles (tools only). Each object is framed
 // automatically from its bounding box and saved on a transparent background.
-import { THREE, cow, hut, acacia, fire, brick, BRICK_COLS, lamb, goat, drum, bean, cob, stone, basket, cup, shukaCloth, sun3d, drop, stick, bundle, textBlock, coin, beadString, jerrycan, toyCar, well, pulleyWheel, boma, eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel, tibeb, kebero, gebeta } from '../3d/cast3d.js';
+import { THREE, counter, counterPile, cow, hut, acacia, fire, brick, BRICK_COLS, lamb, goat, drum, bean, cob, stone, basket, cup, shukaCloth, sun3d, drop, stick, bundle, textBlock, coin, beadString, jerrycan, toyCar, well, pulleyWheel, boma, eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel, tibeb, kebero, gebeta } from '../3d/cast3d.js';
 
 const B = Object.fromEntries(['r', 'o', 'g', 'b', 'p', 'y'].map((k, i) => [k, BRICK_COLS[i]]));
 // A folded netela (white cotton with a tibeb border) and a birr note (a thin block with the value printed).
@@ -16,7 +16,7 @@ export const PROPS = {
   'pic-camel': [() => camel(), 260, 240, .55, .1], 'pic-note5': [() => note('5', '#8e5a2b'), 220, 140, 0, 0], 'pic-note10': [() => note('10', '#c0392b'), 220, 140, 0, 0], 'pic-coin': [() => coin(), 140, 140, .3, .1],
   'pic-beads': [() => beadString(), 240, 160, 0, .05], 'pic-sun': [() => sun3d(), 220, 220, 0, 0], 'pic-water': [() => drop(), 180, 220, .2, .1],
   'pic-fire': [() => fire(), 200, 220, .4], 'pic-cup': [() => cup(.75), 180, 220, .2], 'pic-shuka': [() => netela(), 240, 180, .4, .55],
-  'pic-brick': [() => brick(B.r), 160, 120, .4], 'pic-gebeta': [() => gebeta(), 280, 150, .3, .5],
+  'pic-brick': [() => counterPile('bean', 7), 160, 120, .4], 'pic-gebeta': [() => gebeta(), 280, 150, .3, .5],
   'hv-bean': [() => bean(), 150, 110, .3, .5], 'hv-maize': [() => cob(), 120, 220, .3, .15], 'hv-stone': [() => stone(), 150, 110, .3, .45],
   'basket-bean': [() => basket(bean), 260, 210, 0, .5], 'basket-maize': [() => basket(cob), 260, 210, 0, .5], 'basket-stone': [() => basket(stone), 260, 210, 0, .5],
   'drum-L': [() => drum('L'), 240, 280, 0, .45], 'drum-H': [() => drum('H'), 240, 280, 0, .45],
@@ -30,11 +30,11 @@ export const PROPS = {
 // Game tiles (4:3), one small 3D still life per game.
 const T = (f, yaw = .35, pitch = .35) => [f, 360, 270, yaw, pitch];
 export const TILES = {
-  copy: T(() => grp([brick(B.r), 0, 0, 0, 1, 0], [brick(B.y), 0, 0, .1, 1, .2], [brick(B.b), 0, 0, -.1, 1, .4], [brick(B.g), .55, .2, .6], [brick(B.o), -.55, .25, -.5])),
-  cattle: T(() => grp([cow('#a0612c', '#f4efe6'), -.7, 0, -.4, .9], [cow('#f4efe6', '#2b1d16'), .8, -.3, -.8, .85]), .1, .3),
+  copy: T(() => grp([stick(), -.2, 0, 0, 1, 0], [stick(), .2, 0, 0, 1, 1.57], [counter('pebble'), -.55, .25, 0, 2.2], [counter('bean'), .55, .2, 0, 2.2], [counter('maize'), 0, .5, 0, 2.2])),
+  cattle: T(() => grp([cow('#9a5a2a'), -.7, 0, -.4, .9], [cow('#efe9dd'), .8, -.3, -.8, .85]), .1, .3),
   beads: T(() => grp([mesob(['#E53935', '#FDD835', '#1E88E5', '#43A047']), -.55, 0, 0, 1], [mesob(['#1E88E5', '#FDD835', '#1E88E5', '#FDD835']), .65, .1, .5, .8]), .1, .25),
-  colour: T(() => grp([brick(B.r), -.45, -.2, .3], [brick(B.g), .4, -.25, -.4], [brick(B.b), -.35, .3, -.2], [brick(B.p), .45, .3, .5])),
-  code: T(() => grp([cow('#a0612c', '#f4efe6'), -.9, -.2, -1.2, .7], [textBlock('→', '#ffffff', '#1565C0', .6), .05, .4, 0, 1], [textBlock('→', '#ffffff', '#1565C0', .6), .7, .4, 0, 1], [drop(), 1.4, 0, 0, .9]), .1, .25),
+  colour: T(() => grp([counterPile('bean', 6), -.5, -.2, 0, 2], [counterPile('maize', 6), .45, -.25, 0, 2], [counterPile('pea', 6), -.4, .35, 0, 2], [counterPile('coffee', 6), .5, .35, 0, 2])),
+  code: T(() => grp([cow('#9a5a2a'), -.9, -.2, -1.2, .7], [textBlock('→', '#ffffff', '#1565C0', .6), .05, .4, 0, 1], [textBlock('→', '#ffffff', '#1565C0', .6), .7, .4, 0, 1], [drop(), 1.4, 0, 0, .9]), .1, .25),
   harvest: T(() => grp([basket(cob), 0, 0, 0, 1], [bean(), .9, .4, .4], [stone(), -.9, .4]), .1, .4),
   milk: T(() => grp([cup(.3), -.6, 0], [cup(.6), 0, 0], [cup(.9), .6, 0]), 0, .2),
   drum: T(() => grp([drum('L'), -.45, 0, 0, 1], [drum('H'), .5, .2, 0, .75]), .1, .35),

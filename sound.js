@@ -101,7 +101,7 @@ const REC = (() => {
   return {
     ready, has: k => keys.has(k),
     async play(k) {
-      if (!keys.has(k)) return false;
+      await ready; if (!keys.has(k)) return false;
       try {
         if (!cache[k]) cache[k] = URL.createObjectURL(await tx('readonly', s => s.get(k)));
         return await playVoice(cache[k]);
