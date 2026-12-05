@@ -259,19 +259,20 @@ function jebenaSet() {
 }
 
 // ---------- Mesob: a coiled grass basket table with a tall conical lid and woven patterns ----------
-function mesobReal() {
+export function mesobReal({ bands = null, ground = true } = {}) {
   const pattern = canvasTex(1024, 512, (c, w, h) => {
     c.fillStyle = '#d5b278'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 6) { c.fillStyle = y % 12 ? '#c4a065' : '#e3c48e'; c.fillRect(0, y, w, 3); }
     const tri = (y0, hh, col, n, flip) => { c.fillStyle = col; for (let i = 0; i < n; i++) { const x = i * w / n; c.beginPath(); c.moveTo(x, flip ? y0 : y0 + hh); c.lineTo(x + w / n / 2, flip ? y0 + hh : y0); c.lineTo(x + w / n, flip ? y0 : y0 + hh); c.fill(); } };
-    tri(40, 40, '#8f1d22', 24); tri(96, 26, '#2b1d3a', 32, true); tri(150, 40, '#c2531f', 20); tri(250, 50, '#8f1d22', 18, true); tri(330, 26, '#2b1d3a', 32); tri(400, 40, '#c2531f', 24, true);
+    if (bands) bands.forEach((col, i) => { c.fillStyle = col; c.fillRect(0, 60 + i * 70, w, 44); tri(60 + i * 70 + 44, 14, col, 32, true); });
+    else { tri(40, 40, '#8f1d22', 24); tri(96, 26, '#2b1d3a', 32, true); tri(150, 40, '#c2531f', 20); tri(250, 50, '#8f1d22', 18, true); tri(330, 26, '#2b1d3a', 32); tri(400, 40, '#c2531f', 24, true); }
     for (let y = 0; y < h; y += 6) { c.fillStyle = '#0000001a'; c.fillRect(0, y + 4, w, 1); }
   });
   const bump = canvasTex(64, 512, (c, w, h) => { for (let y = 0; y < h; y += 6) { const gr = c.createLinearGradient(0, y, 0, y + 6); gr.addColorStop(0, '#000'); gr.addColorStop(.5, '#fff'); gr.addColorStop(1, '#000'); c.fillStyle = gr; c.fillRect(0, y, w, 6); } }, [1, 1], false);
   const mat = new THREE.MeshStandardMaterial({ map: pattern, bumpMap: bump, bumpScale: 2, roughness: .95, side: THREE.DoubleSide });
   const prof = [[.34, 0], [.36, .02], [.22, .18], [.16, .42], [.2, .52], [.5, .64], [.56, .7], [.55, .72],
     [.57, .74], [.5, .86], [.34, 1.1], [.18, 1.38], [.08, 1.56], [.05, 1.62], [.06, 1.66], [0, 1.7]].map(([x, y]) => new THREE.Vector2(x, y));
-  const g = G(); g.add(dirt(1, '#8a6a48'));
+  const g = G(); if (ground) g.add(dirt(1, '#8a6a48'));
   g.add(M(new THREE.LatheGeometry(prof, 96), mat));
   return g;
 }
