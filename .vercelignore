@@ -5,3 +5,5 @@ android/
 .github/
 voice/script.html
 _wip/
+.env*
+.vercel
