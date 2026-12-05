@@ -1,0 +1,5 @@
+.vercel
+android/app/build/
+android/.gradle/
+android/app/src/main/assets/
+_wip/

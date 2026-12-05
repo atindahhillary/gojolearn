@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gojo Mana 3D studio</title>
+<style>body { font-family: Inter, system-ui, sans-serif; background: #f4e3c4; margin: 16px; } img { background: #fff3; margin: 4px; vertical-align: top; max-width: 100%; } #log { white-space: pre; }</style></head>
+<body><h1>Gojo Mana 3D studio</h1><p>Renders the 3D cast into assets/ (run <code>node tools/serve.js</code>, open this page, press Render).</p>
+<button id="go">Render all</button> <button id="st">Render stories</button> <span id="log"></span><div id="out"></div>
+<script type="module">
+import { PAGES, renderPage } from './stories3d.js';
+import { PROPS, TILES, frame } from './props3d.js';
+import { THREE, person, rest, wave, dance, BPM, brick, BRICK_COLS, cow, hut, acacia, ball, matte, eucalyptus, enset, teff, amba, daisies, coffeeTray, jebena, gebeta } from '../3d/cast3d.js';
+
+// The cast (docs/SPEC.md section 3). Asset keys stay: girl = Selam, boy = Obsa, mama = Mama, koko = Grandma,
+// ruth = Bontu (market seller in town), man = Dad.
+export const CAST = {
+  girl: { kind: 'girl', dress: '#fbf8f0', border: ['#1E88E5', '#FB8C00'], skin: '#8a5030' },
+  boy: { kind: 'boy', shirt: '#29B6F6', shorts: '#6d4c41', skin: '#7a4428' },
+  mama: { kind: 'woman', netela: true, border: ['#43A047', '#E53935'], skin: '#82492b' },
+  koko: { kind: 'elder', hood: true, border: ['#1E88E5', '#FDD835'], skin: '#7a4528' },
+  ruth: { kind: 'woman', dress: '#fff3e0', border: ['#E53935', '#FDD835'], wrap: '#FB8C00', skin: '#8e5434' },
+  man: { kind: 'man', shirt: '#f5f5f5', shorts: '#4e4e4e', skin: '#6f3d22' },
+};
+window.CAST = CAST;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.toneMapping = THREE.NoToneMapping; // keeps the bright, saturated nursery-cartoon colours renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.setClearColor(0x000000, 0);
+
+function studio({ shadow = true, bg = null, wide = false } = {}) {
+  const scene = new THREE.Scene(); if (bg) scene.background = bg;
+  scene.add(new THREE.HemisphereLight('#ffffff', '#c9b27a', 1.5));
+  const key = new THREE.DirectionalLight('#fff6ea', 1.9); key.position.set(2.5, 6, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, wide ? { left: -9, right: 9, top: 7, bottom: -4, far: 40 } : { left: -2, right: 2, top: 3, bottom: -1, far: 20 }); key.shadow.mapSize.set(wide ? 4096 : 2048, wide ? 4096 : 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .03; scene.add(key);
+  const rim = new THREE.DirectionalLight('#e3f2ff', 1.6); rim.position.set(-3, 4, -5); scene.add(rim);
+  const fill = new THREE.DirectionalLight('#fff0e0', .9); fill.position.set(-5, 2, 4); scene.add(fill);
+  if (shadow) { const sc = new THREE.Mesh(new THREE.CircleGeometry(4, 48), new THREE.ShadowMaterial({ opacity: .16 })); sc.rotation.x = -Math.PI / 2; sc.receiveShadow = true; scene.add(sc); }
+  return scene;
+}
+// Render at 2x and scale down for clean edges; returns a 2D canvas.
+function shot(scene, camera, w, h) {
+  renderer.setSize(w * 2, h * 2, false); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.render(scene, camera);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  g.drawImage(renderer.domElement, 0, 0, w, h); return c;
+}
+const log = m => document.getElementById('log').textContent = m;
+async function save(name, canvas, q = .86) {
+  const url = canvas.toDataURL('image/webp', q);
+  const r = await fetch('/save?name=' + name, { method: 'POST', body: url }); if (!r.ok) throw new Error('save ' + name);
+  const img = new Image(); img.src = url; img.title = name + ' ' + Math.round(url.length * .75 / 1024) + ' KB'; img.style.maxHeight = '180px'; document.getElementById('out').append(img);
+  return Math.round(url.length * .75 / 1024);
+}
+
+// Head-and-shoulders portrait, slightly from the left, friendly head tilt.
+async function portrait(key) {
+  const scene = studio({ shadow: false }); const rig = person(CAST[key]); rest(rig); scene.add(rig.root);
+  rig.root.rotation.y = -.25; rig.root.updateMatrixWorld(true);
+  const hp = new THREE.Vector3(); rig.head.getWorldPosition(hp);
+  const cam = new THREE.PerspectiveCamera(24, 1, .1, 50); cam.position.set(.35, hp.y + .15, 3.9); cam.lookAt(0, hp.y - .12, 0);
+  return save('av-' + key, shot(scene, cam, 256, 256));
+}
+// Dance flipbook: one strip of frames, played on the site with CSS steps().
+const DANCE = { frames: 48, w: 180, h: 234 };
+async function danceStrip(key) {
+  const scene = studio(); const rig = person(CAST[key]); scene.add(rig.root);
+  const bricks = BRICK_COLS.map((c, i) => { const b = brick(c); const a = (i < 3 ? 1.75 : 4.53) + (i % 3) * .5; b.position.set(Math.sin(a) * .95, 0, Math.cos(a) * .6 - .2); b.rotation.y = a * 1.7; scene.add(b); return b; });
+  const cam = new THREE.PerspectiveCamera(28, 1, .1, 50); cam.position.set(0, 1.75, 5.3); cam.lookAt(0, .95, 0);
+  const strip = document.createElement('canvas'); strip.width = DANCE.w * DANCE.frames; strip.height = DANCE.h; const g = strip.getContext('2d');
+  const len = 8 * 60 / BPM;
+  for (let i = 0; i < DANCE.frames; i++) { dance(rig, i / DANCE.frames * len); g.drawImage(shot(scene, cam, DANCE.w, DANCE.h), i * DANCE.w, 0); }
+  return save('dance-' + key, strip, .8);
+}
+// Cow portraits for the games, one per coat colour (same names as art.js COATS).
+const COWS = { brown: ['#a0612c', '#f4efe6'], white: ['#f4efe6', '#3a2a20'], black: ['#2b1d16', '#f4efe6'], red: ['#c1592c', null], grey: ['#9e9e9e', '#f4efe6'] };
+async function cowShot(name) {
+  const scene = studio(); const k = cow(...COWS[name]); k.rotation.y = -.55; scene.add(k);
+  const cam = new THREE.PerspectiveCamera(26, 1, .1, 50); cam.position.set(.3, 1.5, 5.2); cam.lookAt(.1, .78, 0);
+  return save('cow-' + name, shot(scene, cam, 300, 260));
+}
+// Landing hero: a bright highland morning, the family playing Gebeta and bottle-cap patterns in front of their tukul.
+async function hero() {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g2 = c.getContext('2d');
+  const gr = g2.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#2fa8f5'); gr.addColorStop(.62, '#bfe8ff'); gr.addColorStop(1, '#e6f6ff');
+  g2.fillStyle = gr; g2.fillRect(0, 0, 4, 256); const sky = new THREE.CanvasTexture(c); sky.colorSpace = THREE.SRGBColorSpace;
+  const scene = studio({ shadow: false, bg: sky, wide: true }); scene.fog = new THREE.Fog('#bfe8ff', 30, 95);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), matte('#86cc52', 1)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  for (const [x, z, w, h, c] of [[-16, -30, 9, 4.5, '#6cbd44'], [0, -36, 12, 5.5, '#8fd05a'], [15, -31, 9, 4, '#6cbd44'], [27, -36, 10, 5, '#8fd05a']]) { const m = amba(w, h, c); m.position.set(x, 0, z); scene.add(m); } // flat-topped highland ambas
+  const sun = ball(1.8, new THREE.MeshBasicMaterial({ color: '#ffe14a' }), 9, 6.5, -34); scene.add(sun);
+  const h1 = hut(); h1.position.set(-4.2, 0, -3.2); h1.scale.setScalar(1.25); scene.add(h1);
+  const h2 = hut(); h2.position.set(-2.4, 0, -5.5); scene.add(h2);
+  for (const [x, z, h] of [[2.6, -6, 1.2], [3.6, -7.5, 1.05], [-6.5, -7, 1.1]]) { const t = eucalyptus(h); t.position.set(x, 0, z); scene.add(t); }
+  { const f = teff(6, 2.2, true); f.position.set(-5.5, 0, -1.2); scene.add(f); const d = daisies(30, 8, 2.5); d.position.set(.5, 0, 2.6); scene.add(d); }
+  { const e = enset(1.1); e.position.set(-3, 0, -1.6); scene.add(e); const tr = coffeeTray(); tr.position.set(-2, 0, 1.4); tr.scale.setScalar(.7); scene.add(tr); const j = jebena(); j.position.set(-2.7, 0, 1.5); j.scale.setScalar(.6); scene.add(j); }
+  for (const [x, z, col, pt, ry] of [[3.3, -2.6, '#a0612c', '#f4efe6', -.5], [4.5, -4.4, '#f4efe6', '#2b1d16', -.9], [2.2, -5.8, '#3a2a20', '#f4efe6', .6]]) { const k = cow(col, pt); k.position.set(x, 0, z); k.rotation.y = ry; k.scale.setScalar(.9); scene.add(k); }
+  const fam = [['mama', -1.1, .2, .25], ['girl', .35, .9, -.15], ['boy', 1.4, .5, -.4]];
+  fam.forEach(([k, x, z, ry], i) => { const r = person(CAST[k]); rest(r); if (i === 0) wave(r, .12); if (i === 1) dance(r, 1.7); r.root.position.set(x, 0, z); r.root.rotation.y = ry; scene.add(r.root); });
+  { const gb = gebeta(); gb.position.set(-0.35, 0, 1.75); gb.rotation.y = -.08; gb.scale.setScalar(.62); scene.add(gb); }
+  BRICK_COLS.forEach((col, i) => { const b = brick(col); b.position.set(.55 + (i % 3) * .3, 0, 2.05 + Math.floor(i / 3) * .3); scene.add(b); });
+  const cam = new THREE.PerspectiveCamera(34, 1, .1, 120); cam.position.set(.3, 2.4, 7.6); cam.lookAt(.2, 1.25, -.5);
+  return save('hero3d', shot(scene, cam, 880, 560), .84);
+}
+
+document.getElementById('go').onclick = async () => {
+  const sizes = {};
+  for (const k of Object.keys(CAST)) { log('portrait ' + k); sizes['av-' + k] = await portrait(k); }
+  for (const c of Object.keys(COWS)) { log('cow ' + c); sizes['cow-' + c] = await cowShot(c); }
+  for (const k of ['girl', 'boy']) { log('dance ' + k); sizes['dance-' + k] = await danceStrip(k); }
+  log('hero'); sizes.hero3d = await hero();
+  window.DONE = sizes; log('done ' + JSON.stringify(sizes));
+};
+// Story pages: assets/story-<id>-<n>.webp, and their anchors for art.js.
+document.getElementById('st').onclick = async () => {
+  const all = PAGES(CAST), anchors = {};
+  for (const [id, pages] of Object.entries(all)) for (let i = 0; i < pages.length; i++) {
+    log('story ' + id + ' ' + (i + 1)); const [t, build] = pages[i];
+    const r = renderPage(renderer, t, build); anchors[id + '-' + (i + 1)] = r.anchors;
+    await save('story-' + id + '-' + (i + 1), r.canvas, .82);
+  }
+  window.ANCHORS = anchors; window.DONE = true; log('stories done');
+};
+// Landing family on a transparent background (stands on the animated sunset): assets/hero-family.webp
+window.familyCut = async () => {
+  const scene = studio({ wide: true });
+  const fam = [['mama', -1.15, .1, .25, 'wave'], ['girl', .3, .8, -.1, 'dance'], ['boy', 1.45, .45, -.35, 'rest']];
+  fam.forEach(([k, x, z, ry, p]) => { const r = person(CAST[k]); rest(r); if (p === 'wave') wave(r, .12); if (p === 'dance') dance(r, 1.7); r.root.position.set(x, 0, z); r.root.rotation.y = ry; scene.add(r.root); });
+  { const gb = gebeta(); gb.position.set(-0.4, 0, 1.75); gb.rotation.y = -.08; gb.scale.setScalar(.62); scene.add(gb); }
+  BRICK_COLS.forEach((col, i) => { const b = brick(col); b.position.set(.55 + (i % 3) * .3, 0, 2.05 + Math.floor(i / 3) * .3); scene.add(b); });
+  const k = cow('#a0612c', '#f4efe6'); k.position.set(2.55, 0, -1.1); k.rotation.y = -.7; k.scale.setScalar(.8); scene.add(k);
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 120); cam.position.set(.4, 2.1, 7.4); cam.lookAt(.6, 1.15, 0);
+  return save('hero-family', shot(scene, cam, 880, 620), .86);
+};
+// Game backdrop (transparent sky, drawn under the animated SVG sun and clouds in bgSunny):
+// assets/bg-mara.webp = green highlands with tukuls, eucalyptus and flat-topped ambas (file name kept); bg-acacia.webp (sways); bg-cloud.webp (drifts).
+window.renderBg = async () => {
+  const scene = studio({ shadow: false, wide: true }); scene.fog = new THREE.Fog('#d6f0ff', 26, 70);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matte('#7cc84c', 1)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const hills = [[-22, -40, 10, '#8fd05a'], [-4, -44, 12, '#a6dc6a'], [16, -40, 10, '#8fd05a'], [34, -44, 11, '#a6dc6a'],
+    [-14, -24, 6.5, '#6cbd44'], [4, -27, 7, '#79c74c'], [22, -24, 6, '#6cbd44'], [-28, -22, 6, '#79c74c'],
+    [-9, -13, 3.6, '#5fb43c'], [6, -14, 3.8, '#62b83e']];
+  for (const [x, z, s, c] of hills) { const h = ball(1, matte(c, .95), x, 0, z, s * 1.7, s * .5, s); h.receiveShadow = true; scene.add(h); }
+  for (const [x, z, s] of [[4.4, -12, .9], [6.8, -13.2, .75], [2.6, -13.6, .7], [-7, -14, .8]]) { const h = hut(); h.position.set(x, 1.1, z); h.scale.setScalar(s); scene.add(h); }
+  for (const [x, z, h] of [[8.6, -13, .9], [-5.2, -15, 1], [-8.6, -13.5, .85], [1.2, -15, .8]]) { const t = eucalyptus(h); t.position.set(x, 1, z); scene.add(t); }
+  for (const [x, z, w, h, c] of [[-18, -46, 10, 6, '#8fd05a'], [8, -50, 14, 7, '#a6dc6a'], [30, -47, 10, 6, '#8fd05a']]) { const m = amba(w, h, c); m.position.set(x, 0, z); scene.add(m); }
+  for (const [x, z, s, c] of [[-10, -6, .7, '#4ea832'], [-3, -9, .5, '#58b23a'], [14, -6, .8, '#4ea832'], [5, -5, .45, '#58b23a']]) scene.add(ball(s, matte(c, .9), x, s * .6, z, 1.3, .8, 1));
+  for (let i = 0; i < 26; i++) { const x = -16 + (i * 7.7) % 32, z = -2 - (i * 3.3) % 9; scene.add(ball(.09, matte(['#fff176', '#ffffff', '#ff8a80'][i % 3], .6), x, .06, z)); }
+  const cam = new THREE.PerspectiveCamera(36, 1, .1, 200); cam.position.set(0, 3.2, 9); cam.lookAt(0, 3.4, -20);
+  await save('bg-mara', shot(scene, cam, 1200, 840), .82);
+  const t = new THREE.Scene(); t.add(...studio({ shadow: false }).children); const a = eucalyptus(1); t.add(a);
+  await save('bg-acacia', shot(t, frame(a, 360, 300, .2, .05, 1.04), 360, 300), .86);
+  const c = new THREE.Scene(); c.add(...studio({ shadow: false }).children); const cl = new THREE.Group(), w = matte('#ffffff', .9);
+  for (const [x, y, r] of [[0, 0, 1], [1.1, -.2, .75], [-1.1, -.25, .7], [.5, .5, .7]]) cl.add(ball(r, w, x, y, 0, 1, .85, .7)); c.add(cl);
+  await save('bg-cloud', shot(c, frame(cl, 300, 150, 0, 0, 1.04), 300, 150), .86);
+  log('backdrop done'); return true;
+};
+// Landing sunset: three 3D hill layers that tile sideways for bgSunset's parallax slide.
+// World units = SVG viewBox units / 100, y = 0 at the bottom of the 800x520 view; each strip is 8 wide.
+// Each hill is also placed 8 left and right, so the strip's two ends meet seamlessly.
+window.renderSunset = async () => {
+  const LAYERS = {
+    'bg-sun-far': { top: 2.5, flat: true, col: '#f0874a', hills: [[0, 1.6, 2.15, .6], [1.7, 1.4, 2.35, .7], [3.4, 1.7, 2.05, .55], [5.1, 1.5, 2.3, .65], [6.7, 1.6, 2.1, .6]] },
+    'bg-sun-mid': { top: 2.8, col: '#d9643a', tree: '#a8481c', trees: [[1.8, .5, 1.75], [6.1, .42, 1.7]], hills: [[.2, 2, 1.7, .5], [2.2, 1.8, 1.85, .55], [4.3, 2.1, 1.65, .5], [6.3, 1.9, 1.8, .55]] },
+    'bg-sun-near': { top: 3.1, col: '#f2c784', tree: '#c9842c', trees: [[.9, .85, 1.34]], hills: [[1, 2.4, 1.38, .45], [3.8, 2.3, 1.28, .4], [6.4, 2.4, 1.35, .45]] },
+  };
+  for (const [name, L] of Object.entries(LAYERS)) {
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight('#ffe2b0', '#f2a274', 1.7));
+    const key = new THREE.DirectionalLight('#ffd08a', 1.6); key.position.set(2, 1.5, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight('#fff0c0', 1.2); rim.position.set(0, 4, -3); scene.add(rim);
+    const m = matte(L.col, .95);
+    for (const [x, sx, h, sy] of L.hills) for (const dx of [-8, 0, 8]) { if (L.flat) { const a = amba(sx * 2, h, L.col); a.position.set(x + dx - 4, 0, 0); scene.add(a); } else scene.add(ball(1, m, x + dx - 4, h - sy, 0, sx, sy, .6)); }
+    const low = Math.min(...L.hills.map(q => q[2] - q[3] * .6)); scene.add(new THREE.Mesh(new THREE.BoxGeometry(30, low + 1, .5), m).translateY((low - 1) / 2));
+    for (const [x, s, y] of L.trees || []) for (const dx of [-8, 0, 8]) {
+      const t = eucalyptus(1); t.traverse(o => { if (o.isMesh) o.material = matte(L.tree, .9); }); t.scale.setScalar(s * .6); t.position.set(x + dx - 4, y - .05, .7); scene.add(t);
+    }
+    const cam = new THREE.OrthographicCamera(-4, 4, L.top, 0, .1, 50); cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0);
+    renderer.setSize(1600, L.top * 200, false); renderer.render(scene, cam);
+    const c = document.createElement('canvas'); c.width = 1600; c.height = L.top * 200; c.getContext('2d').drawImage(renderer.domElement, 0, 0);
+    await save(name, c, .84);
+  }
+  log('sunset done'); return true;
+};
+// 2D labs backdrop: a strip of green 3D hills, acacias and a hut whose bottom edge is the labs' ground line.
+// assets/lab-back.webp (800 x 150 SVG units), drawn by labScene() in labs.js.
+window.renderLabBack = async () => {
+  const scene = new THREE.Scene(); scene.add(...studio({ shadow: false }).children);
+  const hills = [[-3.6, 1.5, 1.05, '#8fd05a'], [-1.2, 1.7, 1.3, '#a6dc6a'], [1.4, 1.5, 1.0, '#8fd05a'], [3.6, 1.6, 1.2, '#a6dc6a'], [-2.4, 1.6, .75, '#6cbd44'], [.4, 1.8, .7, '#79c74c'], [2.8, 1.5, .8, '#6cbd44']];
+  hills.forEach(([x, sx, h, c], i) => scene.add(ball(1, matte(c, .95), x, h - .6, -2 + i * .2, sx, .6, .5)));
+  for (const [x, s] of [[-3.3, .38], [3.6, .32], [-.6, .3]]) { const t = eucalyptus(1); t.position.set(x, 0, 0); t.scale.setScalar(s); scene.add(t); }
+  const h = hut(); h.position.set(2.1, 0, -.3); h.scale.setScalar(.38); scene.add(h); const h2 = hut(); h2.position.set(-1.9, 0, -.5); h2.scale.setScalar(.3); scene.add(h2);
+  const cam = new THREE.OrthographicCamera(-4, 4, 1.5, 0, .1, 50); cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0);
+  renderer.setSize(1600, 300, false); renderer.render(scene, cam);
+  const c = document.createElement('canvas'); c.width = 1600; c.height = 300; c.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  await save('lab-back', c, .84); log('lab back done'); return true;
+};
+// Code-the-herder board seen from straight above (orthographic), so each tile lands exactly on labs.js's
+// 7 x 5 grid of 80-unit cells at (120, 20). World x = svgX / 100 - 4, world z = svgY / 100 - 2.1.
+// assets/lab-board.webp (800 x 420 SVG units).
+window.renderHerdBoard = async () => {
+  const scene = new THREE.Scene(); scene.add(...studio({ shadow: false }).children);
+  const sun = scene.children.find(o => o.isDirectionalLight && o.castShadow); sun.position.set(-2.5, 6, -1.5);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, far: 30 }); sun.shadow.camera.updateProjectionMatrix();
+  const W = (x, y) => [x / 100 - 4, y / 100 - 2.1];
+  const field = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), matte('#b5e68a', 1)); field.rotation.x = -Math.PI / 2; field.receiveShadow = true; scene.add(field);
+  const [cx, cz] = W(400, 220); const frame = new THREE.Mesh(new THREE.BoxGeometry(5.84, .12, 4.24), matte('#5aa83a', .9)); frame.position.set(cx, .06, cz); frame.castShadow = frame.receiveShadow = true; scene.add(frame);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) {
+    const [tx, tz] = W(160 + x * 80, 60 + y * 80), col = (x + y) % 2 ? '#a6dc6a' : '#8fd05a';
+    const tile = new THREE.Mesh(new THREE.BoxGeometry(.74, .1, .74), matte(col, .9)); tile.position.set(tx, .17, tz); tile.castShadow = tile.receiveShadow = true; scene.add(tile);
+    const dome = ball(.36, matte(col, .9), tx, .22, tz, 1, .14, 1); dome.castShadow = false; scene.add(dome); // soft turf cushion
+    if ((x * 3 + y * 5) % 4 === 0) for (let k = 0; k < 3; k++) scene.add(ball(.03, matte(['#fff176', '#ffffff', '#ff8a80'][(x + k) % 3], .6), tx - .25 + k * .06, .28, tz + .26 - (k % 2) * .05));
+  }
+  for (const [x, y, r] of [[50, 60, .3], [60, 330, .38], [745, 110, .34], [740, 360, .28], [30, 200, .22]]) { const [bx, bz] = W(x, y); scene.add(ball(r, matte('#4ea832', .9), bx, r * .5, bz, 1.2, .7, 1)); }
+  const cam = new THREE.OrthographicCamera(-4, 4, 2.1, -2.1, .1, 50); cam.position.set(0, 10, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0);
+  renderer.setSize(1600, 840, false); renderer.render(scene, cam);
+  const c = document.createElement('canvas'); c.width = 1600; c.height = 840; c.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  await save('lab-board', c, .84); log('board done'); return true;
+};
+// Props, word pictures, Kerri and game tiles (transparent): assets/<name>.webp and assets/tile-<game>.webp
+window.renderProps = async () => {
+  const all = [...Object.entries(PROPS), ...Object.entries(TILES).map(([k, v]) => ['tile-' + k, v])], sizes = {};
+  for (const [name, [make, w, h, yaw = .3, pitch = .3, pad]] of all) {
+    log(name); const scene = studio({ wide: true }), obj = make(); scene.add(obj);
+    sizes[name] = await save(name, shot(scene, frame(obj, w, h, yaw, pitch, pad), w, h), .86);
+  }
+  window.PROPS_DONE = sizes; log('props done'); return sizes;
+};
+</script>
+</body></html>

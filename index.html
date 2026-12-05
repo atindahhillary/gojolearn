@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gojo Mana Play | Learning through play for Ethiopian families</title>
+<meta name="description" content="Learning through play with Gebeta, bottle caps, sticks and letter cards in Afaan Oromoo, Amharic and English, for Ethiopian families, mothers and facilitators.">
+<meta name="theme-color" content="#1b6e3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='40' width='80' height='45' rx='8' fill='%23E53935'/><rect x='18' y='28' width='16' height='14' rx='3' fill='%23E53935'/><rect x='42' y='28' width='16' height='14' rx='3' fill='%23E53935'/><rect x='66' y='28' width='16' height='14' rx='3' fill='%23E53935'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gojo Mana Play">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="games.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<aside class="side">
+  <a class="logo" href="#/welcome" aria-label="Gojo Mana Play welcome page"><span class="logo-star">⭐</span><span>Gojo Mana<br><b>Play</b></span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#/home" data-r="home"><i>🏠</i><span data-ui="home">Home</span></a>
+    <a href="#/games" data-r="games"><i>🎮</i><span data-ui="games">Games</span></a>
+    <a href="#/stories" data-r="stories"><i>📖</i><span data-ui="stories">Stories</span></a>
+    <a href="#/activities" data-r="activities" class="m-hide"><i>🔴</i><span data-ui="activities">Kit Play</span></a>
+    <a href="#/missions" data-r="missions"><i>🌍</i><span data-ui="missions">Missions</span></a>
+    <a href="#/labs" data-r="labs"><i>🔬</i><span data-ui="labs">Labs</span></a>
+    <a href="#/mothers" data-r="mothers"><i>👩🏾</i><span data-ui="mothers">Mama</span></a>
+    <a href="#/training" data-r="training"><i>🎓</i><span data-ui="training">Training</span></a>
+    <a href="#/guide" data-r="guide" class="m-hide"><i>📝</i><span data-ui="guide">My Guide</span></a>
+    <a href="#/progress" data-r="progress" class="m-hide"><i>🏅</i><span data-ui="progress">Progress</span></a>
+  </nav>
+  <div class="side-lang" id="sideLang"></div>
+  <div class="side-lamb" id="sideLamb"></div>
+</aside>
+<main>
+  <div class="beadstrip" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <button id="sndBtn" class="snd-btn" aria-label="Sound">🔊</button>
+  <button id="installTop" class="install-top" hidden>📲 <span data-ui="install">Install app</span></button>
+  <div id="view" tabindex="-1"></div>
+  <footer class="foot"><span lang="am">ጎጆ</span> (gojo) means "home" in Amharic and <i lang="om">mana</i> means "home" in Afaan Oromoo. The Gojo kit is made from free things at home: seeds, stones, bottle caps, sticks and card. The Amharic and Afaan Oromoo text is a first draft awaiting review by native-speaker educators.</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="installHelp" class="install-help" aria-labelledby="ihTitle">
+  <h2 id="ihTitle">📲 Put Gojo Mana Play on your phone</h2>
+  <p>It installs like an app, with its own icon, and works <b>without signal</b> after the first time.</p>
+  <div class="ih-steps" id="ihSteps"></div>
+  <p class="small mute">No good signal? Download the <a href="https://github.com/atindahhillary/gojo-mana-play/releases/download/app-latest/gojo-mana-play.apk">Android APK</a> once, then share it phone to phone by Bluetooth or Xender. It works with no internet at all.</p>
+  <div class="row" style="justify-content:space-between"><button class="listen" id="ihListen">🔊 Listen</button><button class="btn" id="ihClose">Got it</button></div>
+</dialog>
+<script src="lang.js"></script>
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="art.js"></script>
+<script src="games.js"></script>
+<script src="labs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
