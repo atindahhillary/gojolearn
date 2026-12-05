@@ -281,39 +281,39 @@ const scene3d = (file, ...parts) => `<svg viewBox="0 0 800 450" class="scene" ro
 const bigQ = (x, y, size = 90) => `<text class="hand" x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="#E53935" stroke="${INK}" stroke-width="3">?</text>`;
 const tag = (t, x, y, anchor = 'middle', size = 22) => `<text class="hand" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${INK}" stroke="#fff" stroke-width="6" paint-order="stroke">${t}</text>`;
 // Overlay words sit in the top-left corner, which every render keeps free (docs/STORY_SCENES.md).
-// Coordinates are first defaults for the new renders: check them once the scenes are rendered.
+// Mark positions are projected from the render camera onto the props they point at (tools/stories3d.js renderPage).
 const lbl = (t, size = 34) => label(T(t), 230, 58, size);
 const STORY3D = {
   'gebeta': [
-    () => scene3d('gebeta-1', lbl({ en: "GRANDMA'S GEBETA", am: 'የእማማ ገበጣ', om: 'Gabata Akkoo' }), sparkle(520, 330, 1.2), sparkle(640, 300)),
-    () => scene3d('gebeta-2', lbl({ en: 'TWO ROWS OF SIX', am: 'ሁለት ረድፍ፣ ስድስት ስድስት', om: 'Tarree lama, jaha jaha' }, 30), nums([[300, '1'], [370, '2'], [440, '3'], [510, '4'], [580, '5'], [650, '6']], 410)),
-    () => scene3d('gebeta-3', lbl({ en: 'FOUR IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አራት', om: 'Boolla hundatti afur' }, 30), nums([[460, '1'], [520, '2'], [580, '3'], [640, '4']], 200)),
-    () => scene3d('gebeta-4', lbl({ en: 'ONE IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አንድ', om: 'Boolla hundatti tokko' }, 30), arrow(360, 300, 560, 300), sparkle(600, 260)),
-    () => scene3d('gebeta-5', lbl({ en: 'SILLY TIBO!', am: 'አይ ቲቦ!', om: 'Yaa Tiboo!' }), bigQ(690, 170, 64), sparkle(610, 220)),
-    () => scene3d('gebeta-6', lbl({ en: 'FAIR SHARES', am: 'እኩል ድርሻ', om: 'Qooda walqixa' }), mark(true, 640, 160), sparkle(560, 120), sparkle(720, 110)),
+    () => scene3d('gebeta-1', lbl({ en: "GRANDMA'S GEBETA", am: 'የእማማ ገበጣ', om: 'Gabata Akkoo' }), sparkle(498, 332, 1.2), sparkle(552, 344)),
+    () => scene3d('gebeta-2', lbl({ en: 'TWO ROWS OF SIX', am: 'ሁለት ረድፍ፣ ስድስት ስድስት', om: 'Tarree lama, jaha jaha' }, 30), nums([[312, '1'], [387, '2'], [461, '3'], [535, '4'], [610, '5'], [684, '6']], 422)),
+    () => scene3d('gebeta-3', lbl({ en: 'FOUR IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አራት', om: 'Boolla hundatti afur' }, 30), nums([[475, '1'], [515, '2'], [555, '3'], [595, '4']], 352)),
+    () => scene3d('gebeta-4', lbl({ en: 'ONE IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አንድ', om: 'Boolla hundatti tokko' }, 30), arrow(363, 348, 662, 348), sparkle(692, 330)),
+    () => scene3d('gebeta-5', lbl({ en: 'SILLY TIBO!', am: 'አይ ቲቦ!', om: 'Yaa Tiboo!' }), bigQ(559, 200, 64), sparkle(612, 300)),
+    () => scene3d('gebeta-6', lbl({ en: 'FAIR SHARES', am: 'እኩል ድርሻ', om: 'Qooda walqixa' }), mark(true, 640, 74), sparkle(313, 336), sparkle(681, 336)),
   ],
   'lost-calf': [
-    () => scene3d('lost-calf-1', lbl({ en: 'ONE CALF IS MISSING!', am: 'አንዲት ጥጃ ጠፍታለች!', om: 'Jabbiin tokko bade!' }, 30), bigQ(690, 170)),
-    () => scene3d('lost-calf-2', lbl({ en: 'UNDER THE TREE?', am: 'ከዛፉ ሥር?', om: 'Muka jala?' }), mark(false, 520, 240)),
-    () => scene3d('lost-calf-3', lbl({ en: 'BEHIND THE CAMEL?', am: 'ከግመሉ ኋላ?', om: 'Gaala duuba?' }), mark(false, 560, 200)),
-    () => scene3d('lost-calf-4', lbl({ en: 'LISTEN!', am: 'ስሙ!', om: 'Dhaggeeffadhaa!' }), sparkle(560, 140), sparkle(640, 110), sparkle(500, 90, .8)),
-    () => scene3d('lost-calf-5', lbl({ en: 'BESIDE THE WELL!', am: 'ከጉድጓዱ አጠገብ!', om: 'Eela cinaa!' }), mark(true, 610, 150), sparkle(690, 110), sparkle(520, 100)),
-    () => scene3d('lost-calf-6', lbl({ en: 'HOME, BESIDE MAMA', am: 'ቤት፣ ከእናቷ ጎን', om: 'Mana, haadha cinaa' }), sparkle(420, 160, 1.3, '#E53935')),
+    () => scene3d('lost-calf-1', lbl({ en: 'ONE CALF IS MISSING!', am: 'አንዲት ጥጃ ጠፍታለች!', om: 'Jabbiin tokko bade!' }, 30), bigQ(704, 214)),
+    () => scene3d('lost-calf-2', lbl({ en: 'UNDER THE TREE?', am: 'ከዛፉ ሥር?', om: 'Muka jala?' }), mark(false, 565, 303)),
+    () => scene3d('lost-calf-3', lbl({ en: 'BEHIND THE CAMEL?', am: 'ከግመሉ ኋላ?', om: 'Gaala duuba?' }), mark(false, 593, 283)),
+    () => scene3d('lost-calf-4', lbl({ en: 'LISTEN!', am: 'ስሙ!', om: 'Dhaggeeffadhaa!' }), sparkle(649, 158), sparkle(695, 130), sparkle(612, 116, .8)),
+    () => scene3d('lost-calf-5', lbl({ en: 'BESIDE THE WELL!', am: 'ከጉድጓዱ አጠገብ!', om: 'Eela cinaa!' }), mark(true, 607, 237), sparkle(658, 204), sparkle(558, 212)),
+    () => scene3d('lost-calf-6', lbl({ en: 'HOME, BESIDE MAMA', am: 'ቤት፣ ከእናቷ ጎን', om: 'Mana, haadha cinaa' }), sparkle(437, 211, 1.3, '#E53935')),
   ],
   'basket-pattern': [
-    () => scene3d('basket-pattern-1', lbl({ en: "GRANDMA'S MESOB", am: 'የእማማ መሶብ', om: 'Mesoba Akkoo' }), sparkle(460, 190), sparkle(360, 210, .8)),
+    () => scene3d('basket-pattern-1', lbl({ en: "GRANDMA'S MESOB", am: 'የእማማ መሶብ', om: 'Mesoba Akkoo' }), sparkle(517, 268), sparkle(469, 321, .8)),
     () => scene3d('basket-pattern-2', lbl({ en: 'A PATTERN', am: 'ንድፍ', om: 'Tartiiba halluu' }), tag(T({ en: 'ROUND AND ROUND', am: 'ዙሪያውን ዙሪያውን', om: 'Naannoo naannoo' }), 400, 420, 'middle', 28)),
-    () => scene3d('basket-pattern-3', lbl({ en: 'OH NO, TIBO!', am: 'ውይ፣ ቲቦ!', om: 'Yaa Tiboo!' }), sparkle(520, 170, 1.2)),
+    () => scene3d('basket-pattern-3', lbl({ en: 'OH NO, TIBO!', am: 'ውይ፣ ቲቦ!', om: 'Yaa Tiboo!' }), sparkle(522, 191, 1.2)),
     () => scene3d('basket-pattern-4', lbl({ en: 'COPY THE PATTERN', am: 'ንድፉን እንሥራ', om: 'Tartiiba haa hojjannu' })),
-    () => scene3d('basket-pattern-5', lbl({ en: 'WHAT COMES NEXT?', am: 'ቀጥሎ ምን ይመጣል?', om: 'Itti aansee maaltu dhufa?' }, 30), bigQ(720, 300, 64), sparkle(680, 250, 1.2)),
+    () => scene3d('basket-pattern-5', lbl({ en: 'WHAT COMES NEXT?', am: 'ቀጥሎ ምን ይመጣል?', om: 'Itti aansee maaltu dhufa?' }, 30), bigQ(708, 404, 64), sparkle(686, 342, 1.2)),
   ],
   'teff-seed': [
-    () => scene3d('teff-seed-1', lbl({ en: 'A TINY SEED', am: 'ትንሽ ዘር', om: 'Sanyii xiqqoo' }), arrow(330, 150, 390, 215), sparkle(440, 200)),
+    () => scene3d('teff-seed-1', lbl({ en: 'A TINY SEED', am: 'ትንሽ ዘር', om: 'Sanyii xiqqoo' }), arrow(330, 172, 400, 236), sparkle(470, 232)),
     () => scene3d('teff-seed-2', lbl({ en: 'SOW THE SEEDS', am: 'ዘሩን እንዝራ', om: 'Sanyii haa facaasnu' })),
     () => scene3d('teff-seed-3', lbl({ en: 'RAIN!', am: 'ዝናብ!', om: 'Bokkaa!' })),
-    () => scene3d('teff-seed-4', lbl({ en: 'HARVEST!', am: 'አጨዳ!', om: 'Haamaa!' }), sparkle(420, 90, 1.3), sparkle(540, 120)),
-    () => scene3d('teff-seed-5', lbl({ en: 'INJERA!', am: 'እንጀራ!', om: 'Buddeena!' }), sparkle(410, 200)),
-    () => scene3d('teff-seed-6', lbl({ en: 'SEED, SHOOT, TEFF, INJERA', am: 'ዘር፣ ቡቃያ፣ ጤፍ፣ እንጀራ', om: 'Sanyii, biqiltuu, xaafii, buddeena' }, 26), nums([[160, '1'], [340, '2'], [520, '3'], [700, '4']], 140)),
+    () => scene3d('teff-seed-4', lbl({ en: 'HARVEST!', am: 'አጨዳ!', om: 'Haamaa!' }), sparkle(520, 118, 1.3), sparkle(740, 150)),
+    () => scene3d('teff-seed-5', lbl({ en: 'INJERA!', am: 'እንጀራ!', om: 'Buddeena!' }), sparkle(417, 280)),
+    () => scene3d('teff-seed-6', lbl({ en: 'SEED, SHOOT, TEFF, INJERA', am: 'ዘር፣ ቡቃያ፣ ጤፍ፣ እንጀራ', om: 'Sanyii, biqiltuu, xaafii, buddeena' }, 26), nums([[165, '1'], [341, '2'], [518, '3'], [695, '4']], 140)),
   ],
 };
 STORIES.forEach(st => st.pages.forEach((p, i) => { const f = STORY3D[st.id]?.[i]; if (f) p.s = f; }));

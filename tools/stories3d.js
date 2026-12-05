@@ -131,7 +131,7 @@ export const PAGES = C => ({
   ],
   'lost-calf': [
     ['day@borana', (s, A) => { s.add(at(boma(2.2, Math.PI * 1.5, Math.PI * .75), -2.4, 0, -1.8)); for (const [x, z, c] of [[-3.2, -1.7, 'white'], [-2, -2.4, 'grey'], [-1.2, -1.4, 'white'], [-2.8, -.9, 'pale']]) s.add(at(cow(COW[c]), x, 0, z, .8, -1.2));
-      s.add(at(cow(COW.grey), 1.6, 0, -1.2, .85, -1.6)); s.add(at(domeHut(), 4.6, 0, -3.2, 1.4, -.5));
+      s.add(at(cow(COW.grey), 3.7, 0, -2.2, .85, -2.1)); s.add(at(domeHut(), 6, 0, -4.4, 1.4, -.5)); // the mother cow alone, her calf missing
       who2(s, C.boru, .4, .9, point, .3); who2(s, C.boy, 1.8, 1.1, hold, -.3, 1.3, bag()); }],
     ['day@borana', (s, A) => { s.add(at(acacia(), 2.4, 0, -1.2, 2.2)); s.add(at(thornBush(), 5, 0, .2, 1.4)); s.add(at(goat(), -3, 0, -.6, 1.2, .6)); s.add(at(goat(), -2.2, 0, -1.4, 1.1, .9));
       who2(s, C.boru, .9, .6, point, .6); who2(s, C.boy, -.6, 1.0, point, .6, 1.2); }],
@@ -176,7 +176,7 @@ export const PAGES = C => ({
       { const pot = Gr(), pm = new THREE.Mesh(new THREE.CylinderGeometry(.28, .2, .4, 24), matte('#b5643c', .8)); pm.position.y = .2; pot.add(pm); pot.add(at(maize(.25, false), 0, .4, 0)); s.add(at(pot, xs[1], 0, 1.6, 1.5)); }
       s.add(at(teff(.6, .4, true), xs[2], 0, 1.6, 2.2)); { const st = new THREE.Mesh(new THREE.CylinderGeometry(.42, .5, .3, 32), matte('#c99a55', .9)); st.position.set(xs[3], .15, 1.6); s.add(st); s.add(at(injeraDisc(.6), xs[3], .32, 1.6)); }
       for (let i = 0; i < 4; i++) s.add(at(counter('pebble'), -3.4 + i * .3, .02, 2.3, 1.6, i));
-      who2(s, C.girl, -.9, -1.2, point, .1, 1.05); who2(s, C.boy, 1.5, -1.2, point, -.1, 1.05); }],
+      who2(s, C.girl, .3, -1.2, point, .1, 1.0); who2(s, C.boy, 2.2, -1.2, point, -.1, 1.0); }],
   ],
 });
 
