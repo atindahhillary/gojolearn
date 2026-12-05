@@ -127,7 +127,7 @@ window.familyCut = async () => {
   return save('hero-family', shot(scene, cam, 880, 620), .86);
 };
 // Game backdrop (transparent sky, drawn under the animated SVG sun and clouds in bgSunny):
-// assets/bg-mara.webp = green highlands with tukuls, eucalyptus and flat-topped ambas (file name kept); bg-acacia.webp (sways); bg-cloud.webp (drifts).
+// assets/bg-hills.webp = green highlands with tukuls, eucalyptus and flat-topped ambas bg-acacia.webp (sways); bg-cloud.webp (drifts).
 window.renderBg = async () => {
   const scene = studio({ shadow: false, wide: true }); scene.fog = new THREE.Fog('#d6f0ff', 26, 70);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), matte('#7cc84c', 1)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -141,7 +141,7 @@ window.renderBg = async () => {
   for (const [x, z, s, c] of [[-10, -6, .7, '#4ea832'], [-3, -9, .5, '#58b23a'], [14, -6, .8, '#4ea832'], [5, -5, .45, '#58b23a']]) scene.add(ball(s, matte(c, .9), x, s * .6, z, 1.3, .8, 1));
   for (let i = 0; i < 26; i++) { const x = -16 + (i * 7.7) % 32, z = -2 - (i * 3.3) % 9; scene.add(ball(.09, matte(['#fff176', '#ffffff', '#ff8a80'][i % 3], .6), x, .06, z)); }
   const cam = new THREE.PerspectiveCamera(36, 1, .1, 200); cam.position.set(0, 3.2, 9); cam.lookAt(0, 3.4, -20);
-  await save('bg-mara', shot(scene, cam, 1200, 840), .82);
+  await save('bg-hills', shot(scene, cam, 1200, 840), .82);
   const t = new THREE.Scene(); t.add(...studio({ shadow: false }).children); const a = eucalyptus(1); t.add(a);
   await save('bg-acacia', shot(t, frame(a, 360, 300, .2, .05, 1.04), 360, 300), .86);
   const c = new THREE.Scene(); c.add(...studio({ shadow: false }).children); const cl = new THREE.Group(), w = matte('#ffffff', .9);

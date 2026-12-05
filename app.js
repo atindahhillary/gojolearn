@@ -274,7 +274,7 @@ const kitLink = (t, p) => `<a class="card row" href="#/bricks" style="gap:14px;a
 
 // ---------- Landing page: the first screen for new visitors ----------
 // The offline Android app, rebuilt by GitHub Actions on every push.
-const APK_URL = 'https://github.com/atindahhillary/gojo-mana-play/releases/download/app-latest/gojo-mana-play.apk';
+const APK_URL = 'https://github.com/atindahhillary/gojolearn/releases/download/app-latest/gojolearn.apk';
 V.welcome = () => {
   // First visit: nothing else until the family picks a language. The heading shows all three at once.
   if (!LANG) return `<section class="card center" style="max-width:760px;margin:24px auto;padding:28px">${lambSVG()}

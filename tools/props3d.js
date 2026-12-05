@@ -1,4 +1,4 @@
-// Renders Tibo the lamb (kerri.webp), word pictures, game props and the 13 game tiles (tools only). Each object is framed
+// Renders Tibo the lamb (tibo.webp), word pictures, game props and the 13 game tiles (tools only). Each object is framed
 // automatically from its bounding box and saved on a transparent background.
 import { THREE, cow, hut, acacia, fire, brick, BRICK_COLS, lamb, goat, drum, bean, cob, stone, basket, cup, shukaCloth, sun3d, drop, stick, bundle, textBlock, coin, beadString, jerrycan, toyCar, well, pulleyWheel, boma, eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel, tibeb, kebero, gebeta } from '../3d/cast3d.js';
 
@@ -9,7 +9,7 @@ const note = (v, col) => { const b = textBlock(v, col, '#ffffff', 1.5); b.scale.
 const grp = (...items) => { const g = new THREE.Group(); items.forEach(([o, x = 0, z = 0, ry = 0, s = 1, y = 0]) => { o.position.set(x, y, z); o.rotation.y = ry; o.scale.multiplyScalar(s); g.add(o); }); return g; };
 
 export const PROPS = {
-  kerri: [() => lamb(), 240, 220, .55],
+  tibo: [() => lamb(), 240, 220, .55],
   'pic-goat': [() => goat(), 240, 200, .55], 'pic-hut': [() => hut(), 240, 200, .3], 'pic-tree': [() => eucalyptus(1), 200, 260, .2], 'pic-acacia': [() => acacia(), 240, 200, .2],
   'pic-coffee': [() => jebena(), 180, 230, .3, .15], 'pic-tray': [() => coffeeTray(), 240, 160, .2, .6], 'pic-mesob': [() => mesob(), 200, 230, .3, .2],
   'pic-enset': [() => enset(), 240, 230, .3, .2], 'pic-coffeeplant': [() => coffeeShrub(), 220, 220, .3, .2], 'pic-teff': [() => teff(1.6, .9, true), 240, 160, .3, .45],
@@ -24,7 +24,7 @@ export const PROPS = {
   // 2D labs fallback sprites (labs.js), near side-on so they sit on the flat sim ground.
   'lab-stone': [() => stone(), 140, 90, .2, .15, 1.04], 'lab-jerry': [() => jerrycan(), 120, 150, .35, .12, 1.04],
   'lab-car': [() => toyCar(), 160, 100, 0, .08, 1.04], 'lab-well': [() => well(), 320, 190, 0, .28, 1.02],
-  'lab-pulley': [() => pulleyWheel(), 120, 120, 0, 0, 1.02], 'lab-boma': [() => boma(1, Math.PI * .95, Math.PI * 1.03), 240, 150, 0, .25, 1.04],
+  'lab-pulley': [() => pulleyWheel(), 120, 120, 0, 0, 1.02], 'lab-pen': [() => boma(1, Math.PI * .95, Math.PI * 1.03), 240, 150, 0, .25, 1.04],
   'lab-tree': [() => acacia(), 200, 170, .2, .05, 1.04], 'lab-hut': [() => hut(), 200, 170, .3, .1, 1.04],
 };
 // Game tiles (4:3), one small 3D still life per game.

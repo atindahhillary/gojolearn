@@ -101,11 +101,11 @@ function cow(x, y, s = 1, col = '#8d5524', flip = false, cls = '', patch) {
     ${limb('M88 -122 Q80 -150 96 -168', '#f3ead3', 5)}${limb('M98 -122 Q104 -148 122 -160', '#f3ead3', 5)}
   </g></g>`;
 }
-// Kerri the Maasai sheep, the mascot (woolly cloud body, bead collar).
-function lambSVG(cls = '') { return `<img class="lamb ${cls}" src="assets/kerri.webp" alt="Kerri the Maasai sheep" decoding="async" draggable="false">`; }
+// Tibo the lamb, the mascot.
+function lambSVG(cls = '') { return `<img class="lamb ${cls}" src="assets/tibo.webp" alt="Tibo the lamb" decoding="async" draggable="false">`; }
 
 // ---------- Scene kit (800 x 450) ----------
-// Golden-hour Mara: soft blue sky melting into gold at the horizon (no purple anywhere).
+// Golden-hour highlands: soft blue sky melting into gold at the horizon (no purple anywhere).
 const SKY = { day: ['#8cc4e0', '#f8dca2'], golden: ['#7fb6d6', '#fbd08a'], sunset: ['#f7934a', '#ffd79a'], night: ['#16224d', '#3b4a86'], dawn: ['#f9b38f', '#fff0d6'] };
 const SUN = { day: [660, 80, 38, '#ffd54f'], golden: [630, 196, 44, '#ffb74d'] };
 function sky(t = 'day') {
@@ -115,7 +115,7 @@ function sky(t = 'day') {
       <circle cx="${sx0}" cy="${sy0}" r="${sr}" fill="${sc}" stroke="${INK}" stroke-width="3"/>`;
   const cloud = (cx, cy, k) => night ? '' : `<g class="drift" transform="translate(${cx} ${cy}) scale(${k})"><path d="M-40 10 q-10 -24 14 -26 q8 -22 34 -12 q24 -8 30 16 q18 4 10 22z" fill="#fff" stroke="${INK}" stroke-width="2.5"/></g>`;
   const far = night ? '#2f3a2c' : '#d6a95c', near = night ? '#26301f' : '#e7c27c';
-  // Distant blue-grey hills of the Mara escarpment behind the plain.
+  // Distant blue-grey highland hills behind the plain.
   const hills = night ? '' : `<path d="M0 262 L90 226 L170 246 L300 188 L400 236 L470 214 L560 244 L660 200 L800 240 V300 H0Z" fill="#9fb0bf" stroke="${INK}" stroke-width="2"/><path d="M0 262 L90 226 L170 246 L300 188 L400 236 L470 214 L560 244 L660 200 L800 240" fill="none" stroke="#c7d3dc" stroke-width="5" stroke-linejoin="round" opacity=".7"/>`;
   const tufts = night ? '' : Array.from({ length: 14 }, (_, i) => { const gx = 30 + i * 56, gy = 330 + (i % 3) * 30; return `<path d="M${gx} ${gy} l-5 -12 M${gx} ${gy} l0 -15 M${gx} ${gy} l6 -12" stroke="#9c8a3f" stroke-width="2.5" stroke-linecap="round"/>`; }).join('');
   const farTrees = [[90, 262, .45], [700, 258, .5], [520, 266, .35]].map(([fx, fy, fs]) => acacia(fx, fy, fs, true)).join('');
@@ -140,7 +140,7 @@ const hut = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M0 -124 L-56 -48 M0 -124 L-28 -42 M0 -124 L0 -40 M0 -124 L28 -42 M0 -124 L56 -48" stroke="#a87d3a" stroke-width="2.5" fill="none"/>
   <path d="M-80 -46 Q0 -34 80 -46" stroke="#8d6530" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M-14 0 V-34 H14 V0Z" fill="#3e2723" stroke="${INK}" stroke-width="2.5"/></g>`;
-function boma(x, y, w) { let s = ''; for (let i = 0; i <= w; i += 16) s += limb(`M${x + i} ${y} l${((i / 16) % 2 ? 4 : -4)} -42`, '#8d6e63', 4); return s; }
+function fence(x, y, w) { let s = ''; for (let i = 0; i <= w; i += 16) s += limb(`M${x + i} ${y} l${((i / 16) % 2 ? 4 : -4)} -42`, '#8d6e63', 4); return s; }
 const sparkle = (x, y, k = 1, col = '#FDD835') => `<g transform="translate(${x} ${y}) scale(${k})"><path class="twinkle" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" fill="${col}" stroke="${INK}" stroke-width="1.8"/></g>`;
 // Thick yellow explainer arrow from (x1,y1) to (x2,y2), drawn on.
 function arrow(x1, y1, x2, y2) {
@@ -163,18 +163,18 @@ const scene = (t, ...parts) => `<svg viewBox="0 0 800 450" class="scene" role="i
 
 // ---------- Cast ----------
 const MAMA = { kind: 'woman', wrap: '#c62828', collar: ['#E53935', '#ffffff', '#1E88E5', '#FDD835'] };
-const NASERIAN = { kind: 'girl', wrap: '#1E88E5', collar: ['#FDD835', '#ffffff', '#E53935'] };
-const LEMAYIAN = { kind: 'boy', wrap: '#E53935', collar: ['#1E88E5', '#ffffff'] };
+const SELAM = { kind: 'girl', wrap: '#1E88E5', collar: ['#FDD835', '#ffffff', '#E53935'] };
+const OBSA = { kind: 'boy', wrap: '#E53935', collar: ['#1E88E5', '#ffffff'] };
 const KOKO = { kind: 'elder', wrap: '#0277BD', collar: ['#ffffff', '#E53935', '#43A047', '#FDD835'] };
 const CAST = {
-  girl: NASERIAN, boy: LEMAYIAN, mama: MAMA, koko: KOKO,
+  girl: SELAM, boy: OBSA, mama: MAMA, koko: KOKO,
   ruth: { kind: 'woman', wrap: '#E53935', collar: ['#1E88E5', '#ffffff', '#FDD835'] },
   man: { kind: 'man', wrap: '#1565C0', collar: ['#E53935', '#ffffff'] },
 };
 // Head-and-shoulders portrait cut from the full figure.
 function avatarSVG(o = {}) {
   const kind = kindOf(o), child = kind === 'girl' || kind === 'boy', s = child ? 1.08 : .92, y = 46 + (child ? 205 * .68 * 1.08 : 205 * .92);
-  return `<svg viewBox="0 0 100 100" class="avatar" role="img" aria-label="${o.label || 'Maasai ' + kind}"><rect width="100" height="100" fill="${o.bg || '#fff3e0'}"/>${person(50, y, s, { ...o, cls: 'still' })}</svg>`;
+  return `<svg viewBox="0 0 100 100" class="avatar" role="img" aria-label="${o.label || kind}"><rect width="100" height="100" fill="${o.bg || '#fff3e0'}"/>${person(50, y, s, { ...o, cls: 'still' })}</svg>`;
 }
 // 3D renders from tools/studio3d.html (assets/av-<key>.webp, assets/cow-<coat>.webp).
 const AV = (key, label, bg = '#fff3e0') => `<img class="avatar av3d" src="assets/av-${CAST[key] ? key : 'mama'}.webp" alt="${label}" style="background:${bg}" decoding="async">`;
@@ -192,7 +192,7 @@ const STORIES = [
       pg('Grandma scoops twelve little pits in the dirt. A Gebeta board!', 'እማማ በአፈሩ ላይ አሥራ ሁለት ትናንሽ ጉድጓዶች ቆፈሩ። ገበጣ!', 'Akkoon biyyoo irratti boolla xixiqqaa kudha lama qotan. Gabata!'),
       pg('Two rows of six. Selam counts: one, two, three, four, five, six!', 'ሁለት ረድፍ፣ በእያንዳንዱ ስድስት። ሰላም ትቆጥራለች: አንድ፣ ሁለት፣ ሦስት፣ አራት፣ አምስት፣ ስድስት!', 'Tarree lama, tokkoon tokkoon jaha. Selam lakkoofti: tokko, lama, sadii, afur, shan, jaha!'),
       pg('Obsa puts four seeds in every pit. Plop, plop, plop, plop!', 'ኦብሳ በእያንዳንዱ ጉድጓድ አራት ፍሬ ያስቀምጣል። ጧ፣ ጧ፣ ጧ፣ ጧ!', 'Obsaan boolla hunda keessa ija afur kaa\'a. Tak, tak, tak, tak!'),
-      pg('Grandma shows them: scoop the seeds, then sow one in each pit.', 'እማማ አሳዩአቸው: ፍሬዎቹን አንሱ፣ ከዚያ በእያንዳንዱ ጉድጓድ አንድ አንድ ዝሩ።', 'Akkoon itti agarsiisan: ija fuudhaa, achii boolla tokkotti tokko facaasaa.'),
+      pg('Grandma shows them: scoop the seeds, then sow one in each pit.', 'እማማ አሳዩዋቸው: ፍሬዎቹን አንሱ፣ ከዚያ በእያንዳንዱ ጉድጓድ አንድ አንድ ዝሩ።', 'Akkoon itti agarsiisan: ija fuudhaa, achii boolla tokkotti tokko facaasaa.'),
       pg('Tibo the lamb wants a turn. Tibo eats a seed!', 'ቲቦ በጉ ተራ ፈለገ። ቲቦ አንድ ፍሬ በላ!', 'Tiboon hoolaan carraa barbaade. Tiboon ija tokko nyaate!'),
       pg('Same seeds for each player. That is fair! Let\'s play Gebeta too.', 'ለእያንዳንዱ ተጫዋች እኩል ፍሬ። ይህ ፍትሐዊ ነው! እኛም ገበጣ እንጫወት።', 'Taphataa hundaaf ija walqixa. Kun haqa! Nutis Gabata haa taphannu.'),
     ] },
@@ -203,14 +203,14 @@ const STORIES = [
       pg('Is the calf BEHIND the camel? No! The camel just smiles.', 'ጥጃዋ ከግመሉ ኋላ ናት? አይደለችም! ግመሉ ፈገግ ብቻ ይላል።', 'Jabbiin gaala DUUBA jirtii? Lakki! Gaalli ni seeqa qofa.'),
       pg('Listen! People are singing at the well. Let\'s go!', 'ስሙ! ሰዎች በጉድጓዱ ላይ እየዘፈኑ ነው። እንሂድ!', 'Dhaggeeffadhaa! Namoonni eela irratti sirbaa jiru. Haa deemnu!'),
       pg('Is the calf BESIDE the singing well? Yes! There she is!', 'ጥጃዋ ከሚዘፈንበት ጉድጓድ አጠገብ ናት? አዎ! ያቻት!', 'Jabbiin eela sirbaa CINAA jirtii? Eeyyee! Kunoo jirti!'),
-      pg('The calf walks home BESIDE her mother. Let\'s build them with bricks!', 'ጥጃዋ ከእናቷ ጎን ወደ ቤት ሄደች። በጡቦች እንገንባቸው!', 'Jabbiin haadha ishee CINAA gara manaa deemte. Xuubiidhaan haa ijaarru!'),
+      pg('The calf walks home BESIDE her mother. Let\'s play it with bottle caps!', 'ጥጃዋ ከእናቷ ጎን ወደ ቤት ሄደች። በጠርሙስ ክዳኖች እንጫወተው!', 'Jabbiin haadha ishee CINAA gara manaa deemte. Qadaada qaruuraatiin haa taphannu!'),
     ] },
   { id: 'basket-pattern', t: { en: "Grandma's Basket", am: 'የእማማ መሶብ', om: 'Mesoba Akkoo' }, age: 'both', act: 'bead-pattern', cover: '#01579B',
     pages: [
       pg('Grandma sits in the sun. She is weaving a mesob basket.', 'እማማ ፀሐይ ላይ ተቀምጠዋል። መሶብ እየሠሩ ነው።', "Akkoon aduu keessa taa'u. Mesoba hodhaa jiru."),
       pg('Red, yellow, red, yellow. Round and round it goes.', 'ቀይ፣ ቢጫ፣ ቀይ፣ ቢጫ። ዙሪያውን ይዞራል።', 'Diimaa, keelloo, diimaa, keelloo. Naannoo naannoo deema.'),
       pg('Tibo the lamb wants to help. Oh no! Tibo is in the basket!', 'ቲቦ በጉ መርዳት ፈለገ። ውይ! ቲቦ መሶቡ ውስጥ ገባ!', 'Tiboon hoolaan gargaaruu barbaade. Yaa! Tiboon mesoba keessa seene!'),
-      pg('Selam copies the pattern with bricks. Red, yellow, red, yellow.', 'ሰላም ንድፉን በጡቦች ትሠራለች። ቀይ፣ ቢጫ፣ ቀይ፣ ቢጫ።', 'Selam tartiiba halluu xuubiidhaan hojjatti. Diimaa, keelloo, diimaa, keelloo.'),
+      pg('Selam copies the pattern with bottle caps. Red, yellow, red, yellow.', 'ሰላም ንድፉን በጠርሙስ ክዳኖች ትሠራለች። ቀይ፣ ቢጫ፣ ቀይ፣ ቢጫ።', 'Selam tartiiba halluu qadaada qaruuraatiin hojjatti. Diimaa, keelloo, diimaa, keelloo.'),
       pg('"What comes next?" asks Grandma. Let\'s think. Red!', '"ቀጥሎ ምን ይመጣል?" ብለው እማማ ጠየቁ። እናስብ። ቀይ!', '"Itti aansee maaltu dhufa?" jedhanii Akkoon gaafatan. Haa yaadnu. Diimaa!'),
     ] },
   { id: 'teff-seed', t: { en: 'The Tiny Teff Seed', am: 'ትንሿ የጤፍ ዘር', om: 'Sanyii Xaafii Xiqqoo' }, age: 'both', act: 'seed-maize', cover: '#1B5E20',
@@ -220,7 +220,7 @@ const STORIES = [
       pg('The rain comes. A little green shoot pops up!', 'ዝናብ መጣ። ትንሽ አረንጓዴ ቡቃያ ወጣች!', 'Bokkaan roobe. Biqiltuun magariisni xiqqoon ol baate!'),
       pg('Now the teff is tall and golden. Harvest time!', 'አሁን ጤፉ ረጅምና ወርቃማ ነው። የአጨዳ ጊዜ ደረሰ!', "Amma xaafiin dheeraa fi bifa warqee ta'eera. Yeroo haamaa!"),
       pg('Mama and Dad bake injera. So round, so big!', 'እማዬና አባዬ እንጀራ ጋገሩ። ክብ ነው፣ ትልቅ ነው!', 'Aayyoo fi Abbaan buddeena tolchan. Geengoo dha, guddaa dha!'),
-      pg('Seed, shoot, teff, injera! Let\'s build it with our bricks.', 'ዘር፣ ቡቃያ፣ ጤፍ፣ እንጀራ! በጡቦቻችን እንገንባው።', 'Sanyii, biqiltuu, xaafii, buddeena! Xuubii keenyaan haa ijaarru.'),
+      pg('Seed, shoot, teff, injera! Let\'s make it with stones and caps.', 'ዘር፣ ቡቃያ፣ ጤፍ፣ እንጀራ! በድንጋዮችና በክዳኖች እንሥራው።', 'Sanyii, biqiltuu, xaafii, buddeena! Dhagaa fi qadaadaan haa hojjannu.'),
     ] },
 ];
 
@@ -238,7 +238,7 @@ const flatAcacia = (x, y, s, leaf = ['#5fae3a', '#7cc443', '#4a9330'], bark = '#
   <ellipse cx="-30" cy="-118" rx="58" ry="17" fill="${leaf[2]}"/><ellipse cx="30" cy="-126" rx="62" ry="18" fill="${leaf[2]}"/>
   <ellipse cx="-28" cy="-124" rx="52" ry="14" fill="${leaf[0]}"/><ellipse cx="32" cy="-132" rx="56" ry="15" fill="${leaf[0]}"/>
   <ellipse cx="0" cy="-140" rx="44" ry="12" fill="${leaf[1]}"/></g>`;
-// Games: a bright sunny day on the green 3D Mara (assets/bg-*.webp from tools/studio3d.html renderBg). Sun pulses, rays turn, 3D clouds drift, the acacia sways.
+// Games: a bright sunny day on the green 3D highlands (assets/bg-*.webp from tools/studio3d.html renderBg). Sun pulses, rays turn, 3D clouds drift, the acacia sways.
 function bgSunny() {
   return `<svg class="bg-anim bg-sunny" viewBox="0 0 800 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs><linearGradient id="bgsS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa8f5"/><stop offset=".45" stop-color="#bfe8ff"/></linearGradient>
@@ -248,7 +248,7 @@ function bgSunny() {
     <g class="bg-rays" style="transform-origin:620px 110px">${Array.from({ length: 16 }, (_, i) => `<path d="M620 110 L${620 + Math.cos(i * Math.PI / 8) * 62} ${110 + Math.sin(i * Math.PI / 8) * 62}" stroke="#ffd21f" stroke-width="${i % 2 ? 5 : 9}" stroke-linecap="round"/>`).join('')}</g>
     <circle cx="620" cy="110" r="34" fill="#ffe14a"/><circle cx="620" cy="110" r="26" fill="#fff07a"/></g>
   <g class="bg-cloud c1"><image href="assets/bg-cloud.webp" y="40" width="150" height="75"/></g><g class="bg-cloud c2"><image href="assets/bg-cloud.webp" y="120" width="104" height="52"/></g><g class="bg-cloud c3"><image href="assets/bg-cloud.webp" y="18" width="80" height="40" opacity=".85"/></g>
-  <image href="assets/bg-mara.webp" width="800" height="560"/>
+  <image href="assets/bg-hills.webp" width="800" height="560"/>
   <g class="bg-sway" style="transform-origin:150px 490px"><image href="assets/bg-acacia.webp" x="30" y="290" width="240" height="200"/></g>
   </svg>`;
 }
@@ -284,13 +284,13 @@ const tag = (t, x, y, anchor = 'middle', size = 22) => `<text class="hand" x="${
 // Coordinates are first defaults for the new renders: check them once the scenes are rendered.
 const lbl = (t, size = 34) => label(T(t), 230, 58, size);
 const STORY3D = {
-  'six-bricks': [
-    () => scene3d('six-bricks-1', lbl({ en: 'GOOD MORNING!', am: 'እንደምን አደራችሁ!', om: 'Akkam bultan!' }), sparkle(500, 120, 1.2), sparkle(380, 160)),
-    () => scene3d('six-bricks-2', lbl({ en: 'SIX BRICKS?', am: 'ስድስት ጡቦች?', om: 'Xuubii jaha?' }), bigQ(640, 170)),
-    () => scene3d('six-bricks-3', lbl({ en: 'FIND THEM!', am: 'እንፈልጋቸው!', om: 'Haa barbaannu!' }), nums([[290, '1'], [560, '2']], 200)),
-    () => scene3d('six-bricks-4', lbl({ en: 'BY THE POT', am: 'በድስቱ አጠገብ', om: 'Okkotee bira' }), nums([[470, '3'], [530, '4'], [590, '5']], 210)),
-    () => scene3d('six-bricks-5', lbl({ en: 'SILLY TIBO!', am: 'ቲቦ!', om: 'Tiboo!' }), nums([[600, '6']], 190), bigQ(700, 170, 64)),
-    () => scene3d('six-bricks-6', lbl({ en: 'COUNT WITH US', am: 'አብረን እንቁጠር', om: 'Waliin haa lakkoofnu' }), nums([[180, '1'], [300, '2'], [420, '3'], [540, '4'], [660, '5'], [760, '6']], 140)),
+  'gebeta': [
+    () => scene3d('gebeta-1', lbl({ en: "GRANDMA'S GEBETA", am: 'የእማማ ገበጣ', om: 'Gabata Akkoo' }), sparkle(520, 330, 1.2), sparkle(640, 300)),
+    () => scene3d('gebeta-2', lbl({ en: 'TWO ROWS OF SIX', am: 'ሁለት ረድፍ፣ ስድስት ስድስት', om: 'Tarree lama, jaha jaha' }, 30), nums([[300, '1'], [370, '2'], [440, '3'], [510, '4'], [580, '5'], [650, '6']], 410)),
+    () => scene3d('gebeta-3', lbl({ en: 'FOUR IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አራት', om: 'Boolla hundatti afur' }, 30), nums([[460, '1'], [520, '2'], [580, '3'], [640, '4']], 200)),
+    () => scene3d('gebeta-4', lbl({ en: 'ONE IN EACH PIT', am: 'በእያንዳንዱ ጉድጓድ አንድ', om: 'Boolla hundatti tokko' }, 30), arrow(360, 300, 560, 300), sparkle(600, 260)),
+    () => scene3d('gebeta-5', lbl({ en: 'SILLY TIBO!', am: 'አይ ቲቦ!', om: 'Yaa Tiboo!' }), bigQ(690, 170, 64), sparkle(610, 220)),
+    () => scene3d('gebeta-6', lbl({ en: 'FAIR SHARES', am: 'እኩል ድርሻ', om: 'Qooda walqixa' }), mark(true, 640, 160), sparkle(560, 120), sparkle(720, 110)),
   ],
   'lost-calf': [
     () => scene3d('lost-calf-1', lbl({ en: 'ONE CALF IS MISSING!', am: 'አንዲት ጥጃ ጠፍታለች!', om: 'Jabbiin tokko bade!' }, 30), bigQ(690, 170)),

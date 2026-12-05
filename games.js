@@ -1,41 +1,42 @@
 // ---------- The 13 games (titles, colours) and the curriculum each one practises ----------
-// Content owner: games.js. Titles are { en, am, om }.
-// Each game wears one brick colour. c = button colour dark enough for white text (AA).
+// Content owner: games.js. Every child-facing line is { en, am, om } and is a first draft for native review.
+// Each game wears one cap colour. c = button colour dark enough for white text (AA).
+const L = (en, am, om) => ({ en, am, om });
 const GAMES = [
-  { id: 'copy', t: 'Copy the Model', k: 'sky', c: '#01579B', d: 'Look, remember, build' },
-  { id: 'cattle', t: 'Count the Cattle', k: 'o', c: '#B34700', d: 'Count in Maa, Swahili, English' },
-  { id: 'beads', t: 'Bead Patterns', k: 'r', c: '#B71C1C', d: 'What comes next?' },
-  { id: 'colour', t: 'Colour Hunt', k: 'y', c: '#6B5200', d: 'Find the colour' },
-  { id: 'market', t: "Ruth's Market", k: 'b', c: '#0D47A1', d: 'Pay with shillings' },
-  { id: 'code', t: 'Code the Cow', k: 'g', c: '#1B5E20', d: 'Arrow cards, find the water' },
+  { id: 'copy', t: L("Copy Grandma's Tower", 'የእማማን ቁልል እንቅዳ', 'Tuullaa Akkoo Garagalchi'), k: 'sky', c: '#01579B', d: L('Look, remember, build', 'እንመልከት፣ እናስታውስ፣ እንገንባ', 'Ilaali, yaadadhu, ijaari') },
+  { id: 'cattle', t: L('Count the Cattle', 'ከብቶቹን እንቁጠር', "Loon Lakkaa'i"), k: 'o', c: '#B34700', d: L('Count cows and gebeta seeds', 'ላሞችንና የገበጣ ዘሮችን እንቁጠር', "Loonii fi sanyii gabataa lakkaa'i") },
+  { id: 'beads', t: L('Basket Patterns', 'የመሶብ ጥለቶች', 'Fakkii Mosobaa'), k: 'r', c: '#B71C1C', d: L('What comes next?', 'ቀጥሎ ምን ይመጣል?', 'Itti aansee maaltu dhufa?') },
+  { id: 'colour', t: L('Colour Hunt', 'ቀለም ፍለጋ', 'Barbaacha Halluu'), k: 'y', c: '#6B5200', d: L('Find the colour', 'ቀለሙን እንፈልግ', 'Halluu barbaadi') },
+  { id: 'market', t: L("Bontu's Market", 'የቦንቱ ገበያ', 'Gabaa Bontuu'), k: 'b', c: '#0D47A1', d: L('Pay in whole birr', 'በሙሉ ብር እንክፈል', 'Qarshii guutuun kaffali') },
+  { id: 'code', t: L('Code the Cow', 'ላሟን በኮድ እንምራ', "Sa'a Koodiin Geessi"), k: 'g', c: '#1B5E20', d: L('Arrow cards to the well', 'በቀስት ካርዶች ወደ ውሃ ጉድጓዱ', 'Kaardii xiyyaatiin gara eelaatti') },
+  // Literacy and numeracy
+  { id: 'silabi', t: L('Word Builder', 'ቃል እንገንባ', 'Jecha Ijaari'), k: 'r', c: '#B71C1C', d: L('Build words from letters', 'ቃላትን ከፊደላት እንገንባ', 'Jechoota qubeedhaan ijaari') },
+  { id: 'letters', t: L('First Sounds', 'የመጀመሪያ ድምፆች', 'Sagalee Jalqabaa'), k: 'sky', c: '#01579B', d: L('Which picture starts with...?', 'በየትኛው ድምፅ ይጀምራል?', 'Maaliin jalqaba?') },
+  { id: 'herd', t: L('The Herd Comes and Goes', 'መንጋው ይመጣል ይሄዳል', 'Horiin Dhufa, Deemas'), k: 'o', c: '#B34700', d: L('Add and take away', 'መደመርና መቀነስ', "Ida'uu fi hir'isuu") },
+  { id: 'firewood', t: L('Tens and Ones', 'አሥሮችና አንዶች', 'Kudhanootaa fi Tokkoota'), k: 'y', c: '#6B5200', d: L('Bundles of 10 sticks', 'የ10 እንጨት ጥቅሎች', 'Hidhaa qoraanii 10') },
   // Mama and child games, shown on the Mama page
-  // CBE literacy and numeracy
-  { id: 'silabi', t: 'Silabi za Nyumbani', k: 'r', c: '#B71C1C', d: 'Build Kiswahili words' },
-  { id: 'letters', t: 'Letter Sounds', k: 'sky', c: '#01579B', d: 'Which picture starts with...?' },
-  { id: 'herd', t: 'The Herd Comes and Goes', k: 'o', c: '#B34700', d: 'Add and take away' },
-  { id: 'firewood', t: "Mama's Firewood", k: 'y', c: '#6B5200', d: 'Tens and ones' },
-  { id: 'harvest', t: 'Sort the Harvest', k: 'g', c: '#1B5E20', d: 'Beans, maize, stones', mama: true },
-  { id: 'milk', t: 'Milking Time', k: 'sky', c: '#01579B', d: 'Fill the cups, then stop', mama: true },
-  { id: 'drum', t: 'Drum Echo', k: 'r', c: '#B71C1C', d: 'Listen and play it back', mama: true },
+  { id: 'harvest', t: L('Sort the Harvest', 'እህሉን እንለይ', 'Midhaan Addaan Baasi'), k: 'g', c: '#1B5E20', d: L('Beans, maize, stones', 'ባቄላ፣ በቆሎ፣ ድንጋይ', 'Baaqelaa, boqqolloo, dhagaa'), mama: true },
+  { id: 'milk', t: L('Milking Time', 'የማለቢያ ሰዓት', 'Yeroo Elmaa'), k: 'sky', c: '#01579B', d: L('Fill the cups, then stop', 'ኩባያዎቹን ሞልተን እናቁም', 'Kubbaayyaa guuti, achii dhaabi'), mama: true },
+  { id: 'drum', t: L('Kebero Echo', 'የከበሮ ማሚቶ', 'Sagalee Dibbee Deebisi'), k: 'r', c: '#B71C1C', d: L('Listen and play it back', 'አዳምጠን መልሰን እንምታ', "Dhaggeeffadhuu deebisii rukuti"), mama: true },
 ];
-// Which part of the Kenyan CBE each game practises (lower primary uses "Activities" names).
+// Which part of the Ethiopian General Education Curriculum Framework each game practises.
 const CBE = {
-  copy: 'PP1-PP2 Mathematical Activities: visual memory, matching and patterns',
-  cattle: 'PP1-Grade 1 Mathematical Activities: counting and number recognition 1-10',
-  beads: 'PP1-Grade 2 Mathematical Activities: patterns',
-  colour: 'PP1-PP2 Language Activities: colour words in English, Kiswahili and Maa',
-  market: 'Grade 1-3 Mathematical Activities: money (Kenyan coins), adding',
-  code: 'Logical thinking: sequencing and fixing mistakes (supports Mathematical Activities)',
-  harvest: 'PP1-PP2 Mathematical Activities: sorting, grouping and counting',
-  milk: 'PP2-Grade 1 Mathematical Activities: counting, more and less (capacity)',
-  drum: 'PP1-PP2 Language Activities: listening and auditory memory',
-  silabi: 'Grade 1-2 Kiswahili Language Activities: kusoma silabi na maneno',
-  letters: 'PP2-Grade 1 English Language Activities: letter-sound recognition',
-  herd: 'Grade 1-2 Mathematical Activities: addition and subtraction within 10, then 20',
-  firewood: 'Grade 2-3 Mathematical Activities: place value (tens and ones)',
+  copy: L('KG1 to Grade 1 Mathematics (shape and space), Performing and Visual Arts: visual memory', 'ከKG1 እስከ 1ኛ ክፍል ሂሳብ (ቅርፅና ቦታ)፣ ክዋኔና የእይታ ጥበባት: የእይታ ትውስታ', 'KG1 hanga Kutaa 1 Herrega (boca fi bakka), Aartii Agarsiisaa fi Mul\'ataa: yaadannoo ijaa'),
+  cattle: L('KG1 to KG2 Mathematics: counting and numbers 1 to 10', 'ከKG1 እስከ KG2 ሂሳብ: መቁጠርና ቁጥሮች ከ1 እስከ 10', 'KG1 hanga KG2 Herrega: lakkaa\'uu fi lakkoofsota 1 hanga 10'),
+  beads: L('KG2 to Grade 2 Mathematics: patterns', 'ከKG2 እስከ 2ኛ ክፍል ሂሳብ: ጥለቶች', 'KG2 hanga Kutaa 2 Herrega: fakkiiwwan irra deddeebi\'an'),
+  colour: L('KG1 to KG2 First Language: colour words', 'ከKG1 እስከ KG2 የመጀመሪያ ቋንቋ: የቀለም ቃላት', 'KG1 hanga KG2 Afaan Dhalootaa: jechoota halluu'),
+  market: L('Grade 1 to 3 Mathematics: money (birr) and adding', 'ከ1ኛ እስከ 3ኛ ክፍል ሂሳብ: ገንዘብ (ብር) እና መደመር', 'Kutaa 1 hanga 3 Herrega: maallaqa (qarshii) fi ida\'uu'),
+  code: L('KG2 to Grade 3 Mathematics: position, direction and order', 'ከKG2 እስከ 3ኛ ክፍል ሂሳብ: ቦታ፣ አቅጣጫና ቅደም ተከተል', 'KG2 hanga Kutaa 3 Herrega: bakka, kallattii fi tartiiba'),
+  silabi: L('KG2 to Grade 2 First Language: building words (fidel or Qubee)', 'ከKG2 እስከ 2ኛ ክፍል የመጀመሪያ ቋንቋ: ቃል መገንባት (ፊደል)', 'KG2 hanga Kutaa 2 Afaan Dhalootaa: jecha ijaaruu (Qubee)'),
+  letters: L('KG1 to Grade 1 First Language: first sounds and letters', 'ከKG1 እስከ 1ኛ ክፍል የመጀመሪያ ቋንቋ: የመጀመሪያ ድምፆችና ፊደላት', 'KG1 hanga Kutaa 1 Afaan Dhalootaa: sagalee jalqabaa fi qubee'),
+  herd: L('Grade 1 to 2 Mathematics: adding and taking away within 10, then 20', 'ከ1ኛ እስከ 2ኛ ክፍል ሂሳብ: እስከ 10፣ ከዚያ እስከ 20 መደመርና መቀነስ', 'Kutaa 1 hanga 2 Herrega: hanga 10, achii hanga 20 ida\'uu fi hir\'isuu'),
+  firewood: L('Grade 1 to 3 Mathematics: place value (tens and ones)', 'ከ1ኛ እስከ 3ኛ ክፍል ሂሳብ: የቦታ ዋጋ (አሥሮችና አንዶች)', 'Kutaa 1 hanga 3 Herrega: gatii bakkaa (kudhanootaa fi tokkoota)'),
+  harvest: L('KG1 to Grade 1 Environmental Science and Mathematics: sorting', 'ከKG1 እስከ 1ኛ ክፍል አካባቢ ሳይንስና ሂሳብ: መለየትና መመደብ', 'KG1 hanga Kutaa 1 Saayinsii Naannoo fi Herrega: addaan baasuu'),
+  milk: L('KG2 to Grade 2 Mathematics: counting, more and less', 'ከKG2 እስከ 2ኛ ክፍል ሂሳብ: መቁጠር፣ ብዙና ትንሽ', 'KG2 hanga Kutaa 2 Herrega: lakkaa\'uu, baay\'ee fi xiqqaa'),
+  drum: L('KG1 to Grade 2 Performing and Visual Arts: listening and memory', 'ከKG1 እስከ 2ኛ ክፍል ክዋኔና የእይታ ጥበባት: ማዳመጥና ትውስታ', 'KG1 hanga Kutaa 2 Aartii Agarsiisaa fi Mul\'ataa: dhaggeeffachuu fi yaadannoo'),
 };
 
-// Six animated games set in the Maasai Mara life. Each mount(el, api) draws into el.
+// Thirteen animated games set in everyday Ethiopian home, farm and market life. Each mount(el, api) draws into el.
 // Shared motion language (Playful): pop / drop-squash / hop / wiggle / flyTo / burst, ease-out-back.
 // Every timer checks el.isConnected, so nothing keeps talking after the child leaves the page.
 
@@ -46,12 +47,179 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const restart = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 const pickNew = (arr, last) => { let x; do x = arr[rnd(0, arr.length - 1)]; while (arr.length > 1 && x === last); return x; };
 
+// ---------- Bottle caps: the play material (same six colours as before) ----------
+const CAPS = [
+  { k: 'r', hex: '#E53935', t: L('red', 'ቀይ', 'diimaa') },
+  { k: 'o', hex: '#FB8C00', t: L('orange', 'ብርቱካናማ', 'burtukaanii') },
+  { k: 'g', hex: '#43A047', t: L('green', 'አረንጓዴ', 'magariisa') },
+  { k: 'b', hex: '#1E88E5', t: L('blue', 'ሰማያዊ', 'cuquliisa') },
+  { k: 'p', hex: '#29B6F6', t: L('sky blue', 'ፈዛዛ ሰማያዊ', 'cuquliisa ifaa') },
+  { k: 'y', hex: '#FDD835', t: L('yellow', 'ቢጫ', 'keelloo') },
+];
+const CAP = Object.fromEntries(CAPS.map(c => [c.k, c]));
+// A cap seen from above: crimped edge, a lighter rim, a small shine.
+const capSVG = hex => `<svg viewBox="0 0 40 40" aria-hidden="true" style="display:block;width:100%;height:100%"><circle cx="20" cy="20" r="18.5" fill="${hex}" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-dasharray="2.2 1.4"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="14.5" cy="14" r="3" fill="rgba(255,255,255,.4)"/></svg>`;
+const capEl = (k, cls = '') => `<div class="cap ${cls}" data-k="${k}" style="width:50px;height:50px;margin-top:4px">${capSVG(CAP[k].hex)}</div>`;
+const capLook = hex => `background:${hex};box-shadow:inset 0 0 0 5px rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.25)`;
+
+// Number words 1 to 20 for the counting games (digits are always shown too).
+const NUMW = {
+  en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'],
+  am: ['አንድ', 'ሁለት', 'ሦስት', 'አራት', 'አምስት', 'ስድስት', 'ሰባት', 'ስምንት', 'ዘጠኝ', 'አሥር', 'አሥራ አንድ', 'አሥራ ሁለት', 'አሥራ ሦስት', 'አሥራ አራት', 'አሥራ አምስት', 'አሥራ ስድስት', 'አሥራ ሰባት', 'አሥራ ስምንት', 'አሥራ ዘጠኝ', 'ሃያ'],
+  om: ['tokko', 'lama', 'sadii', 'afur', 'shan', 'jaha', 'torba', 'saddeet', 'sagal', 'kudhan', 'kudha tokko', 'kudha lama', 'kudha sadii', 'kudha afur', 'kudha shan', 'kudha jaha', 'kudha torba', 'kudha saddeet', 'kudha sagal', 'digdama'],
+};
+const numWord = n => (NUMW[LANG] || NUMW.en)[n - 1] || String(n);
+const numShow = n => `<b style="font-size:1.6em">${n}</b> · ${esc(numWord(n))}`;
+
+// ---------- Button labels (shown, not spoken) ----------
+const BTN = {
+  undo: L('↩ Back', '↩ ወደ ኋላ', '↩ Deebisi'),
+  hear: L('🔊 Hear again', '🔊 እንደገና እንስማ', '🔊 Ammas dhaggeeffadhu'),
+  grandmaTower: L("Grandma's tower", 'የእማማ ቁልል', 'Tuullaa Akkoo'),
+  myTower: L('My tower', 'የእኔ ቁልል', 'Tuullaa koo'),
+  nextTower: L('Next tower →', 'ቀጣይ ቁልል →', 'Tuullaa itti aanu →'),
+  sameTower: L('Try the same tower', 'ያንኑ ቁልል እንሞክር', "Tuullaa sana irra deebi'i"),
+  finishPattern: L("🧺 Finish Mama's pattern", '🧺 የእማዬን ጥለት እንጨርስ', '🧺 Fakkii Aayyoo xumuri'),
+  ownPattern: L('🎨 Make my own', '🎨 የራሴን ልሥራ', '🎨 Kan koo hojjadhu'),
+  capBowl: L("Mama's bowl of bottle caps:", 'የእማዬ የክዳን ሳህን:', 'Gabatee cufaa qaruuraa Aayyoo:'),
+  another: L('Make another', 'ሌላ እንሥራ', 'Kan biraa hojjadhu'),
+  morning: L('This morning the herd went out:', 'ዛሬ ጠዋት የወጣው መንጋ:', "Horii har'a ganama bahe:"),
+  birr: L('birr', 'ብር', 'qarshii'),
+  gave: L('You gave:', 'የሰጠነው:', 'Kan kennite:'),
+  takeBack: L('Take the money back', 'ገንዘቡን እንመልስ', 'Maallaqa deebifadhu'),
+  pay: L('Pay Bontu', 'ለቦንቱ እንክፈል', 'Bontuuf kaffali'),
+  playPrice: L('Play prices, just for the game.', 'የጨዋታ ዋጋ ብቻ ነው።', 'Gatii taphaa qofa.'),
+  yourCode: L('Your code: tap the arrows', 'ኮዳችን: ቀስቶቹን እንንካ', 'Koodii kee: xiyya tuqi'),
+  clear: L('Clear', 'ሁሉንም እናጥፋ', 'Haqi'),
+  run: L('▶ Run code', '▶ እንሞክር', '▶ Hojjechiisi'),
+  nextField: L('Next field →', 'ቀጣይ ሜዳ →', 'Dirree itti aanu →'),
+  left: L('Left on the tray:', 'በትሪው ላይ የቀሩ:', 'Gabatee irratti kan hafe:'),
+  moreHarvest: L('More harvest →', 'ተጨማሪ እህል →', 'Midhaan dabalataa →'),
+  stop: L('✋ Stop! Done', '✋ በቃ! ጨረስን', '✋ Dhaabi! Xumureera'),
+  milkCow: L('Milk the cow', 'ላሟን እናልብ', "Sa'a elmi"),
+  cup: L('cup', 'ኩባያ', 'kubbaayyaa'),
+  bigSide: L('Big side', 'ትልቁ ጎን', 'Gama guddaa'),
+  smallSide: L('Small side', 'ትንሹ ጎን', 'Gama xiqqaa'),
+  hearDrum: L('🔁 Hear it again', '🔁 እንደገና እንስማ', '🔁 Ammas dhaggeeffadhu'),
+  tens: L('Tens', 'አሥሮች', 'Kudhanoota'),
+  ones: L('Ones', 'አንዶች', 'Tokkoota'),
+  add10: L('➕ Bundle of 10', '➕ የ10 ጥቅል', '➕ Hidhaa 10'),
+  add1: L('➕ 1 stick', '➕ 1 እንጨት', '➕ Qoraan 1'),
+  restart: L('↩ Start again', '↩ እንደገና እንጀምር', "↩ Irra deebi'ii jalqabi"),
+  give: L('✅ Give Mama the firewood', '✅ እንጨቱን ለእማዬ እንስጥ', '✅ Qoraan Aayyootti kenni'),
+  have: L('We have:', 'ያለን:', 'Kan qabnu:'),
+  free: L('Free play', 'ነፃ ጨዋታ', 'Taphoo bilisaa'),
+  more: L('More / Less', 'ብዙ / ትንሽ', "Baay'ee / Xiqqaa"),
+  DIR: { up: L('up', 'ወደ ላይ', 'ol'), down: L('down', 'ወደ ታች', 'gad'), left: L('left', 'ወደ ግራ', 'bitaa'), right: L('right', 'ወደ ቀኝ', 'mirga') },
+};
+
+// ---------- Spoken lines, by game (these go to the voice studio) ----------
+const SAY = {
+  copy: {
+    look: L('Look at my tower. Remember the colours!', 'ቁልሌን ተመልከቱ። ቀለሞቹን አስታውሱ!', 'Tuullaa koo ilaalaa. Halluuwwan yaadadhaa!'),
+    build: L('Now you build it! Bottom cap first.', 'አሁን እናንተ ገንቡ! ከታች ካለው ክዳን ጀምሩ።', 'Amma isin ijaaraa! Cufaa jalaatiin jalqabaa.'),
+    win: L('A perfect copy! Well done!', 'ልክ እንደ እኔ! ጎበዝ!', "Akkuma kan koo! Baay'ee gaarii!"),
+    wrong: L('Nearly there. Look at the shaking caps.', 'ልትደርሱ ነው። የሚነቃነቁትን ክዳኖች ተመልከቱ።', "Dhihaattaniittu. Cufaawwan sochoo'an ilaalaa."),
+  },
+  cattle: {
+    come: L('The cows are coming home. Watch!', 'ላሞቹ ወደ ቤት እየመጡ ነው። እንመልከት!', 'Loon gara manaa dhufaa jiru. Ilaali!'),
+    touch: L('Touch each cow and count with me.', 'እያንዳንዷን ላም እየነካን አብረን እንቁጠር።', "Sa'a tokkoon tokkoon tuqiitii na waliin lakkaa'i."),
+    howMany: L('How many cows came home?', 'ስንት ላሞች ወደ ቤት መጡ?', 'Loon meeqatu gara manaa dhufe?'),
+    again: L('Count again. Touch each cow.', 'እንደገና እንቁጠር። እያንዳንዷን እንንካ።', "Irra deebi'ii lakkaa'i. Tokkoon tokkoon tuqi."),
+    home: L('They are all home. Well done!', 'ሁሉም ቤት ገቡ። ጎበዝ!', "Hundi isaanii mana galan. Baay'ee gaarii!"),
+    morning: L('Look at the herd this morning.', 'የጠዋቱን መንጋ እንመልከት።', 'Horii ganamaa ilaali.'),
+    nowHome: L('Now they come home. Watch!', 'አሁን ወደ ቤት ይመለሳሉ። እንመልከት!', "Amma gara manaa deebi'u. Ilaali!"),
+    which: L('Oh no! Which cow did not come home?', 'ውይ! የትኛዋ ላም አልተመለሰችም?', "Wayyoo! Sa'a kamtu hin deebine?"),
+    isHome: L('That one is home. Look again!', 'እሷ ቤት ናት። እንደገና እንመልከት!', 'Isheen mana jirti. Ammas ilaali!'),
+    found: L('You found the lost cow!', 'የጠፋችውን ላም አገኘናት!', "Sa'a badde argatte!"),
+    gebeta: L("Let's play gebeta! Pick a pit with seeds.", 'ገበጣ እንጫወት! ዘር ያለበት ጉድጓድ እንምረጥ።', 'Haa gabataa taphannu! Boolla sanyii qabu filadhu.'),
+    sow: L('One seed in each pit. Count with me!', 'በየጉድጓዱ አንድ አንድ ዘር። አብረን እንቁጠር!', "Boolla hundatti sanyii tokko. Na waliin lakkaa'i!"),
+    sowAsk: L('How many seeds did we sow?', 'ስንት ዘሮች ዘራን?', 'Sanyii meeqa facaafne?'),
+    sowWin: L('Yes! One seed for each pit.', 'አዎ! ለእያንዳንዱ ጉድጓድ አንድ ዘር።', 'Eeyyee! Boolla tokkoof sanyii tokko.'),
+    sowAgain: L('Count the pits that got a seed.', 'ዘር ያገኙትን ጉድጓዶች እንቁጠር።', "Boolla sanyii argate lakkaa'i."),
+  },
+  beads: {
+    next: L('A pattern for my basket. Which cap comes next?', 'ለመሶቤ የሚሆን ጥለት። ቀጥሎ የትኛው ክዳን ይመጣል?', 'Fakkii mosoba kootiif. Itti aansee cufaan kam dhufa?'),
+    win: L('Yes! The pattern goes round and round.', 'አዎ! ጥለቱ ይደጋገማል።', "Eeyyee! Fakkiin sun irra deddeebi'a."),
+    wrong: L('That cap does not fit. Say the pattern with me.', 'ይህ ክዳን አይገጥምም። ጥለቱን አብረን እንበል።', 'Cufaan kun hin galu. Fakkii sana na waliin jedhi.'),
+    free: L('Make your own pattern. Every pattern is beautiful!', 'የራሳችንን ጥለት እንሥራ። ሁሉም ጥለት ያምራል!', 'Fakkii mataa keetii hojjadhu. Fakkiin hundi bareedaa dha!'),
+    freeDone: L('Beautiful! Show your pattern to Mama!', 'ያምራል! ጥለቱን ለእማዬ እናሳይ!', 'Bareedaa! Fakkii kee Aayyootti agarsiisi!'),
+  },
+  colour: {
+    find: L('Find this colour at the market!', 'ይህን ቀለም በገበያው እንፈልግ!', 'Halluu kana gabaa keessaa barbaadi!'),
+    yes: L('Yes! Thank you!', 'አዎ! አመሰግናለሁ!', 'Eeyyee! Galatoomi!'),
+  },
+  market: {
+    welcome: L('Welcome to my stall!', 'ወደ ሱቄ እንኳን ደህና መጣችሁ!', 'Suuqii kootti baga nagaan dhuftan!'),
+    pay: L('Pay the exact money, please.', 'እባካችሁ ልክ የሆነውን ገንዘብ ክፈሉ።', 'Maaloo maallaqa sirrii kaffalaa.'),
+    tooMuch: L('That is too much! Here is your money back.', 'ይሄ በዛ! ገንዘቡን መልሼ እሰጣለሁ።', "Kun baay'ee dha! Maallaqa kee siif deebisa."),
+    exact: L('Exactly right! Now press Pay Bontu.', 'ልክ ነው! አሁን "ለቦንቱ እንክፈል" እንንካ።', 'Sirrii dha! Amma "Bontuuf kaffali" tuqi.'),
+    short: L('Not enough yet. Add more money.', 'ገና አልበቃም። ተጨማሪ ገንዘብ እንጨምር።', 'Ammallee hin geenye. Maallaqa dabali.'),
+    thanks: L('Thank you! Come again!', 'አመሰግናለሁ! በድጋሚ ኑ!', 'Galatoomaa! Ammas dhufaa!'),
+  },
+  code: {
+    thirsty: L('The cow is thirsty! Lead her to the well.', 'ላሟ ተጠምታለች! ወደ ውሃ ጉድጓዱ እንምራት።', "Sa'a dheebotteetti! Gara eelaatti geessi."),
+    bug: L('A bug! Fix the code and run again.', 'ስህተት አለ! ኮዱን አስተካክለን እንደገና እንሞክር።', 'Dogoggora! Koodii sirreessiitii ammas yaali.'),
+    tree: L('A tree is in the way.', 'ዛፍ መንገዱን ዘግቷል።', 'Mukni karaa cufeera.'),
+    out: L('That is outside the field.', 'ያ ከሜዳው ውጭ ነው።', 'Sun dirree alaa dha.'),
+    win: L('Your code worked! That is what programmers do!', 'ኮዳችን ሠራ! ፕሮግራመሮች እንዲህ ይሠራሉ!', 'Koodiin kee hojjete! Sagantaa barreessitoonni akkas hojjetu!'),
+    more: L('The cow is still thirsty. Add more steps.', 'ላሟ አሁንም ተጠምታለች። ተጨማሪ እርምጃ እንጨምር።', "Sa'aan ammallee dheebotteetti. Tarkaanfii dabali."),
+  },
+  harvest: {
+    intro: L('Help Mama sort the harvest! One basket for each.', 'እማዬን እንርዳ! እህሉን በየቅርጫቱ እንለይ።', 'Aayyoo gargaari! Midhaan gundoo gundootti addaan baasi.'),
+    find: L('Find its own basket.', 'የራሱን ቅርጫት እንፈልግ።', 'Gundoo isaa barbaadi.'),
+    done: L('All sorted! Now count them again with Mama!', 'ሁሉም ተለየ! አሁን ከእማዬ ጋር እንደገና እንቁጠር!', "Hundi addaan bahe! Amma Aayyoo waliin irra deebi'ii lakkaa'i!"),
+  },
+  milk: {
+    need: L('Fill this many cups, then press Stop.', 'ይህን ያህል ኩባያ እንሙላ፣ ከዚያ እናቁም።', 'Kubbaayyaa hammana guuti, achii dhaabi.'),
+    win: L('Exactly right! You stopped at the right time!', 'ልክ ነው! በትክክለኛው ጊዜ አቆምን!', 'Sirrii! Yeroo sirriitti dhaabde!'),
+    notYet: L('Not yet! Fill some more.', 'ገና ነው! ትንሽ እንጨምር።', 'Ammallee! Dabalataan guuti.'),
+    tooMany: L('Too many! Tap the last cup to pour back.', 'በዛ! የመጨረሻውን ኩባያ ነክተን እንመልስ።', "Baay'ee dha! Kubbaayyaa dhumaa tuqiitii deebisi."),
+    more: L('Which cup has more milk?', 'የትኛው ኩባያ ብዙ ወተት አለው?', "Kubbaayyaa kamtu aannan baay'ee qaba?"),
+    less: L('Which cup has less milk?', 'የትኛው ኩባያ ትንሽ ወተት አለው?', 'Kubbaayyaa kamtu aannan xiqqaa qaba?'),
+    yesMore: L('Yes! That cup has more milk.', 'አዎ! ያ ኩባያ ብዙ ወተት አለው።', "Eeyyee! Kubbaayyaan sun aannan baay'ee qaba."),
+    yesLess: L('Yes! That cup has less milk.', 'አዎ! ያ ኩባያ ትንሽ ወተት አለው።', 'Eeyyee! Kubbaayyaan sun aannan xiqqaa qaba.'),
+    look: L('Look again. Compare the milk.', 'እንደገና እንመልከት። ወተቱን እናወዳድር።', 'Ammas ilaali. Aannan wal bira qabi.'),
+  },
+  drum: {
+    listen: L("Listen to Mama's kebero.", 'የእማዬን ከበሮ እናዳምጥ።', 'Dibbee Aayyoo dhaggeeffadhu.'),
+    turn: L('Your turn! Big side or small side?', 'አሁን የእኛ ተራ! ትልቁ ጎን ወይስ ትንሹ?', 'Amma kan keeti! Gama guddaa moo xiqqaa?'),
+    almost: L('Almost! Listen again carefully.', 'ልንደርስ ነበር! በጥንቃቄ እንደገና እናዳምጥ።', 'Dhihaatte! Ammas of eeggannaan dhaggeeffadhu.'),
+    win: L('You played it just like Mama!', 'ልክ እንደ እማዬ ተጫወትን!', 'Akkuma Aayyoo rukutte!'),
+  },
+  silabi: {
+    build: L('Build the word for this picture.', 'ለዚህ ሥዕል ቃሉን እንገንባ።', 'Jecha suuraa kanaa ijaari.'),
+    tap: L('Tap the letters in order.', 'ፊደሎቹን በተራ እንንካ።', 'Qubee duraa duubaan tuqi.'),
+    win: L('Well done! You built the word!', 'ጎበዝ! ቃሉን ገነባን!', "Baay'ee gaarii! Jecha ijaarte!"),
+    wrong: L('Listen again, then try again.', 'እንደገና እናዳምጥ፣ ከዚያ እንሞክር።', 'Ammas dhaggeeffadhuu yaali.'),
+  },
+  letters: {
+    ask: L('Which picture starts with this sound?', 'በዚህ ድምፅ የሚጀምረው የትኛው ሥዕል ነው?', 'Suuraan sagalee kanaan jalqabu kami?'),
+    wrong: L('Listen to the first sound again.', 'የመጀመሪያውን ድምፅ እንደገና እናዳምጥ።', 'Sagalee jalqabaa ammas dhaggeeffadhu.'),
+    win: L('Yes! That is the first sound.', 'አዎ! የመጀመሪያው ድምፅ ይሄ ነው።', 'Eeyyee! Sagaleen jalqabaa kana.'),
+  },
+  herd: {
+    count: L('Count the cows in the pen.', 'በበረቱ ያሉትን ላሞች እንቁጠር።', "Loon moonaa keessa jiran lakkaa'i."),
+    come: L('More cows come home!', 'ተጨማሪ ላሞች ወደ ቤት መጡ!', 'Loon dabalataa gara manaa dhufan!'),
+    go: L('Some cows go to the river to drink.', 'አንዳንድ ላሞች ውሃ ለመጠጣት ወደ ወንዝ ሄዱ።', 'Loon tokko tokko bishaan dhuguuf gara lagaa deeman.'),
+    ask: L('How many cows are in the pen now?', 'አሁን በበረቱ ስንት ላሞች አሉ?', 'Amma loon meeqatu moonaa keessa jira?'),
+    again: L('Count the cows again.', 'ላሞቹን እንደገና እንቁጠር።', "Loon irra deebi'ii lakkaa'i."),
+    win: L('Yes! Well done!', 'አዎ! ጎበዝ!', "Eeyyee! Baay'ee gaarii!"),
+  },
+  firewood: {
+    need: L('Mama needs this many sticks. Use bundles of ten.', 'እማዬ ይህን ያህል እንጨት ትፈልጋለች። የአሥር ጥቅሎችን እንጠቀም።', 'Aayyoon qoraan hammana barbaaddi. Hidhaa kudhanii fayyadami.'),
+    win: L('Yes! Tens and ones make the number.', 'አዎ! አሥሮችና አንዶች ቁጥሩን ሠሩ።', 'Eeyyee! Kudhanootaa fi tokkoonni lakkoofsa sana guutan.'),
+    short: L('Not enough yet. Look at the tens and ones.', 'ገና አልበቃም። አሥሮቹንና አንዶቹን እንመልከት።', 'Ammallee hin geenye. Kudhanootaa fi tokkoota ilaali.'),
+    over: L('Too many sticks! Look at the tens and ones.', 'እንጨቱ በዛ! አሥሮቹንና አንዶቹን እንመልከት።', "Qoraan baay'ate! Kudhanootaa fi tokkoota ilaali."),
+  },
+};
+
 // ---------- motion primitives ----------
 function burst(x, y, n = 12) {
   if (REDUCED) return;
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i'), a = (i / n) * Math.PI * 2, d = 50 + Math.random() * 60;
-    p.className = 'spark'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = BRICKS[i % 6].hex;
+    p.className = 'spark'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = CAPS[i % 6].hex;
     document.body.appendChild(p);
     p.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(.2)`, opacity: 0 }],
       { duration: 600, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => p.remove();
@@ -75,9 +243,9 @@ function flyTo(node, target, { dur = 520, lift = 90, endScale = .7 } = {}) {
   return anim.finished.then(() => g.remove(), () => g.remove());
 }
 
-// Talk in sequence. Each part is a string (English), an { en, am, om } line, or { word: 'n3' } for a word
-// Mama recorded in her own voice. English lines are read aloud; Amharic and Afaan Oromoo lines are on
-// screen already (in the speech bubble), so they only take a short pause, unless Mama recorded the word.
+// Talk in sequence. Each part is a string, an { en, am, om } line, or { word: 'n3' } for a word a grown-up
+// recorded. Lines go through sayLine(): a recording in the reader's language if there is one, else the
+// English phone voice in English mode, else a short pause (the text is already in the bubble).
 async function talk(parts) {
   const id = talk.id = (talk.id || 0) + 1;
   stopSpeech(); // a new line always replaces the old one: never two voices at once
@@ -86,79 +254,103 @@ async function talk(parts) {
     if (SND.quietIn) await wait(SND.quietIn + 120); // let a chime or moo finish before speaking
     if (talk.id !== id) return;
     await new Promise(res => {
-      const line = p && p.word ? '' : T(p);
-      const t = setTimeout(res, p && p.word ? 4000 : Math.max(2500, String(line).length * 110 + 1500)); // safety net
+      const t = setTimeout(res, p && p.word ? 4000 : Math.max(2500, plain(T(p)).length * 110 + 1500)); // safety net
       const done = () => { clearTimeout(t); res(); };
-      if (p && p.word) REC.play(recKey(p.word)).then(a => { if (a) { a.onended = done; a.onerror = done; } else if (LANG === 'en' && WORDS[p.word]) speak(WORDS[p.word].en, 'en', done); else done(); });
-      else speak(typeof p === 'string' ? p : (p.en || ''), 'en', done);
+      if (p && p.word) REC.play(recKey(p.word)).then(a => { if (a) { a.onended = done; a.onerror = done; } else if (LANG === 'en' && typeof WORDS !== 'undefined' && WORDS[p.word]) speak(WORDS[p.word].en, 'en', done); else done(); });
+      else sayLine(p, done);
     });
   }
 }
 
 // ---------- the stage every game shares ----------
 const HOSTS = {
-  koko: () => AV('koko', 'Koko', '#e1f5fe'),
-  mama: () => AV('mama', 'Mama', '#ffe0cc'),
-  ruth: () => AV('ruth', 'Ruth', '#e3f2fd'),
-  naserian: () => AV('girl', 'Naserian', '#e8f5e9'),
+  grandma: ['koko', L('Grandma', 'እማማ', 'Akkoo'), '#e1f5fe'],
+  mama: ['mama', L('Mama', 'እማዬ', 'Aayyoo'), '#ffe0cc'],
+  bontu: ['ruth', 'Bontu', '#e3f2fd'],
+  selam: ['girl', 'Selam', '#e8f5e9'],
+  obsa: ['boy', 'Obsa', '#fff3e0'],
 };
-function stage(el, host, scene, name) {
+// Tibo the lamb's moods, done with the Web Animations API so no stylesheet is needed.
+const LAMB_MOVES = {
+  happy: [[{ transform: 'none' }, { transform: 'translateY(-26px) rotate(-10deg)' }, { transform: 'translateY(-10px) rotate(8deg)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.34,1.56,.64,1)' }],
+  think: [[{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }], { duration: 1600, iterations: 2 }],
+  cheer: [[{ transform: 'none' }, { transform: 'translateY(-18px)' }, { transform: 'none' }], { duration: 600, iterations: 2 }],
+};
+const FENCE = '<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:36px;background:repeating-linear-gradient(100deg,transparent 0 9px,#6d4c41 9px 13px,transparent 13px 22px)"></div>';
+function stage(el, host, scene) {
+  const [av, name, bg] = HOSTS[host];
   el.innerHTML = `<div class="stage ${scene}">
     ${bgSunny()}
     <div class="hud"><span class="lvl" data-lvl></span><span data-stars class="pips"></span></div>
-    <div class="host"><div class="host-av">${HOSTS[host]()}</div><div class="bubble" data-bubble aria-live="polite"><b>${name}</b><span></span></div></div>
+    <div class="host"><div class="host-av">${AV(av, esc(T(name)), bg)}</div><div class="bubble" data-bubble aria-live="polite"><b>${esc(T(name))}</b><span></span> <span data-rec></span></div></div>
     <div class="arena" data-arena></div>
-    <div class="kerri" data-kerri title="Kerri">${lambSVG()}</div>
+    <div data-lamb title="Tibo" style="position:absolute;right:12px;bottom:10px;width:clamp(60px,12vw,78px);transform-origin:bottom center;z-index:2">${lambSVG()}</div>
   </div>`;
   const q = s => el.querySelector(s);
   const st = {
     arena: q('[data-arena]'),
     live: () => el.isConnected,
-    // Show text in the bubble, then speak the parts.
-    say(text, parts) {
+    // Show a line in the bubble (plus extra html such as a number), a record button for grown-ups, then speak.
+    say(line, parts = [line], extra = '') {
       const b = q('[data-bubble] span'); if (!b) return Promise.resolve();
-      b.innerHTML = text; restart(q('[data-bubble]'), 'pop'); restart(q('.host-av'), 'nod');
+      b.innerHTML = T(line) + (extra ? ' ' + extra : '');
+      const r = q('[data-rec]'); if (r) r.innerHTML = recBtn(line);
+      restart(q('[data-bubble]'), 'pop'); restart(q('.host-av'), 'nod');
       return parts ? talk(parts) : Promise.resolve();
     },
-    kerri(mood) { const k = q('[data-kerri]'); if (!k) return; k.className = 'kerri'; void k.offsetWidth; k.classList.add(mood); },
-    hud(level, label = 'Level') { const l = q('[data-lvl]'); if (l) l.textContent = `${label} ${level}`; },
+    lamb(mood) { const k = q('[data-lamb]'); if (!k || REDUCED || !k.animate || !LAMB_MOVES[mood]) return; k.animate(...LAMB_MOVES[mood]); },
+    hud(level, label = tr('level')) { const l = q('[data-lvl]'); if (l) l.textContent = `${label} ${level}`; },
     win() { const s = q('[data-stars]'); if (s) { s.textContent = '⭐'.repeat(Math.min(++st.k, 10)); restart(s, 'pop'); } },
     k: 0,
   };
   return st;
 }
-const brickEl = (k, cls = '') => `<div class="db ${cls}" style="--c:${BRICK[k].hex}" data-k="${k}"></div>`;
 const cowSVG = col => cowImg(col);
 const COATS = [
-  { c: '#8d5524', en: 'brown', sw: 'kahawia' }, { c: '#f2efe6', en: 'white', sw: 'mweupe', maa: 'white' },
-  { c: '#2b1d16', en: 'black', sw: 'mweusi', maa: 'black' }, { c: '#c1592c', en: 'red', sw: 'mwekundu', maa: 'red' },
-  { c: '#9e9e9e', en: 'grey', sw: 'kijivu' },
+  { c: '#8d5524', t: L('brown', 'ቡናማ', 'magaala') }, { c: '#f2efe6', t: L('white', 'ነጭ', 'adii') },
+  { c: '#2b1d16', t: L('black', 'ጥቁር', 'gurraacha') }, { c: '#c1592c', t: L('red', 'ቀይ', 'diimaa') },
+  { c: '#9e9e9e', t: L('grey', 'ግራጫ', 'daalacha') },
 ];
+// Market goods at play prices (whole birr). Level 1 costs up to 10, level 2 from 11 to 20.
+const ITEMS1 = [
+  { icon: '🧂', t: L('salt', 'ጨው', 'soogidda'), price: 2 }, { icon: '🍌', t: L('banana', 'ሙዝ', 'muuzii'), price: 3 },
+  { icon: '🍅', t: L('tomato', 'ቲማቲም', 'timaatimii'), price: 4 }, { icon: '🍞', t: L('bread', 'ዳቦ', 'daabboo'), price: 5 },
+  { icon: '🧅', t: L('onion', 'ሽንኩርት', 'qullubbii'), price: 6 }, { icon: '🥚', t: L('egg', 'እንቁላል', 'hanqaaquu'), price: 7 },
+  { icon: '🌽', t: L('maize cob', 'በቆሎ', 'boqqolloo'), price: 8 }, { icon: '🥑', t: L('avocado', 'አቮካዶ', 'avokaadoo'), price: 9 },
+  { icon: '🥭', t: L('mango', 'ማንጎ', 'maangoo'), price: 10 },
+];
+const ITEMS2 = [
+  { icon: '🍋', t: L('lemons', 'ሎሚ', 'loomii'), price: 11 }, { icon: '🥛', t: L('cup of milk', 'አንድ ኩባያ ወተት', 'kubbaayyaa aannanii'), price: 12 },
+  { icon: '🌶️', t: L('chillies', 'ቃሪያ', 'mimmixa'), price: 13 }, { icon: '🥔', t: L('potatoes', 'ድንች', 'dinnicha'), price: 14 },
+  { icon: '☕', t: L('coffee beans', 'ቡና', 'buna'), price: 15 }, { icon: '🍊', t: L('oranges', 'ብርቱካን', 'burtukaana'), price: 16 },
+  { icon: '🥕', t: L('carrots', 'ካሮት', 'kaarotii'), price: 17 }, { icon: '🍯', t: L('honey', 'ማር', 'damma'), price: 20 },
+];
+// 1 birr is a coin; 5 and 10 birr are notes. Note colours here are for play, not copies of real notes.
+const NOTE = { 5: 'background:linear-gradient(135deg,#c8e6c9,#66bb6a);border-color:#2e7d32;color:#1b5e20', 10: 'background:linear-gradient(135deg,#f8bbd0,#e57373);border-color:#c62828;color:#7f0000' };
 
 const GAME_MOUNT = {
-  // ---------- 1. Copy Koko's Tower: look, remember, rebuild ----------
+  // ---------- 1. Copy Grandma's Tower: look, remember, rebuild with bottle caps ----------
   copy(el, api) {
-    const st = stage(el, 'koko', 's-home', 'Koko');
+    const st = stage(el, 'grandma', 's-home'), S_ = SAY.copy;
     let level = [1, 3, 5][(api.tier || 1) - 1], target = [], mine = [], busy = true, wins = 0;
     async function show(fresh = true) {
       busy = true; mine = [];
-      if (fresh) target = shuffle(BRICKS.map(b => b.k)).slice(0, Math.min(level + 1, 6));
-      st.hud(level); st.kerri('think');
+      if (fresh) target = shuffle(CAPS.map(b => b.k)).slice(0, Math.min(level + 1, 6));
+      st.hud(level); st.lamb('think');
       st.arena.innerHTML = `<div class="towers">
-          <div class="tw"><div class="dtower" data-t></div><div class="cloth-cover" data-cover></div><small>Koko's tower</small></div>
-          <div class="tw"><div class="dtower" data-m></div><small>Your tower</small></div></div>
+          <div class="tw"><div class="dtower" data-t></div><div class="cloth-cover" data-cover></div><small>${T(BTN.grandmaTower)}</small></div>
+          <div class="tw"><div class="dtower" data-m></div><small>${T(BTN.myTower)}</small></div></div>
         <div class="timer"><i data-timer></i></div>
-        <div class="palette" data-pal>${BRICKS.map(b => `<button class="db-btn" data-k="${b.k}" aria-label="${b.name} brick" disabled>${brickEl(b.k)}</button>`).join('')}</div>
-        <div class="row center"><button class="btn alt" data-undo>↩ Undo</button></div>`;
-      st.say('<b>Tadua!</b> Look at my tower. Remember the colours!', [{ maa: 'look' }, { en: 'Look at my tower. Remember the colours!' }]);
-      const T = el.querySelector('[data-t]');
-      for (const k of target) { if (!st.live()) return; T.insertAdjacentHTML('beforeend', brickEl(k, 'drop-in')); SND.play('brick'); await wait(260); }
+        <div class="palette" data-pal>${CAPS.map(b => `<button class="db-btn" data-k="${b.k}" aria-label="${esc(T(b.t))}" disabled>${capEl(b.k)}</button>`).join('')}</div>
+        <div class="row center"><button class="btn alt" data-undo>${T(BTN.undo)}</button></div>`;
+      st.say(S_.look);
+      const tw = el.querySelector('[data-t]');
+      for (const k of target) { if (!st.live()) return; tw.insertAdjacentHTML('beforeend', capEl(k, 'drop-in')); SND.play('clink'); await wait(260); }
       const secs = Math.max(3, 6 - Math.floor(level / 2)), bar = el.querySelector('[data-timer]');
       bar.style.transition = `transform ${secs}s linear`; requestAnimationFrame(() => bar.style.transform = 'scaleX(0)');
       await wait(secs * 1000); if (!st.live()) return;
       el.querySelector('[data-cover]').classList.add('down'); SND.play('whoosh');
-      st.say('Now you build it! Bottom brick first.', [{ en: 'Now you build it! Bottom brick first.' }]);
-      st.kerri('cheer');
+      st.say(S_.build); st.lamb('cheer');
       el.querySelectorAll('[data-pal] button').forEach((b, i) => { b.disabled = false; b.style.animationDelay = i * 40 + 'ms'; restart(b, 'pop'); });
       busy = false;
       el.querySelectorAll('[data-pal] button').forEach(b => b.onclick = () => add(b.dataset.k));
@@ -166,162 +358,203 @@ const GAME_MOUNT = {
     }
     function add(k) {
       if (busy || mine.length >= target.length) return;
-      mine.push(k); SND.play('brick');
-      el.querySelector('[data-m]').insertAdjacentHTML('beforeend', brickEl(k, 'drop-in'));
-      talk([{ sw: BRICK[k].sw }]);
+      mine.push(k); SND.play('clink');
+      el.querySelector('[data-m]').insertAdjacentHTML('beforeend', capEl(k, 'drop-in'));
+      talk([CAP[k].t]);
       if (mine.length === target.length) check();
     }
     async function check() {
       busy = true; await wait(450); if (!st.live()) return;
       el.querySelector('[data-cover]').classList.remove('down'); SND.play('whoosh'); await wait(500);
-      const ok = mine.join() === target.join(), M = [...el.querySelectorAll('[data-m] .db')];
+      const ok = mine.join() === target.join(), M = [...el.querySelectorAll('[data-m] .cap')];
       if (ok) {
-        [...el.querySelectorAll('.dtower .db')].forEach((b, i) => { b.style.animationDelay = (i % 6) * 50 + 'ms'; restart(b, 'hop'); });
-        burstAt(el.querySelector('[data-m]')); SND.play('cheer'); st.kerri('happy');
-        api.star(); api.played(); st.win(++wins); level++; if (level >= 4) api.badge('memory');
-        st.say('Eeh! <b>Sidai oleng!</b> A perfect copy. Hongera!', [{ maa: 'good' }, { en: 'Eeh! A perfect copy. Hongera!' }]);
-        nextBtn('Next tower →', () => show(true));
+        [...el.querySelectorAll('.dtower .cap')].forEach((b, i) => { b.style.animationDelay = (i % 6) * 50 + 'ms'; restart(b, 'hop'); });
+        burstAt(el.querySelector('[data-m]')); SND.play('cheer'); st.lamb('happy');
+        api.star(1, `⭐ ${T(S_.win)}`); api.played(); st.win(++wins); level++; if (level >= 4) api.badge('memory');
+        st.say(S_.win);
+        nextBtn(BTN.nextTower, () => show(true));
       } else {
-        M.forEach((b, i) => { if (mine[i] !== target[i]) restart(b, 'wiggle'), b.classList.add('wrong'); });
-        SND.play('no'); st.kerri('think');
-        st.say('Pole! Nearly there. Look at the shaking bricks. <b>Jaribu tena</b>, unaweza!', [{ en: 'Pole! Nearly there.' }, { sw: 'Jaribu tena, unaweza!' }]);
-        nextBtn('Try the same tower', () => show(false));
+        M.forEach((b, i) => { if (mine[i] !== target[i]) { restart(b, 'wiggle'); b.style.outline = '3px dashed var(--r)'; b.style.borderRadius = '50%'; } });
+        SND.play('no'); st.lamb('think');
+        st.say(S_.wrong, [S_.wrong, tr('tryAgain')]);
+        nextBtn(BTN.sameTower, () => show(false));
       }
     }
-    function nextBtn(label, fn) { el.querySelector('[data-pal]').innerHTML = `<button class="btn big pop">${label}</button>`; el.querySelector('[data-pal] .btn').onclick = fn; }
+    function nextBtn(label, fn) { el.querySelector('[data-pal]').innerHTML = `<button class="btn big pop">${T(label)}</button>`; el.querySelector('[data-pal] .btn').onclick = fn; }
     show();
   },
 
-  // ---------- 2. Count the Cattle home at dusk: one-to-one counting in Maa ----------
+  // ---------- 2. Count the Cattle: one-to-one counting, a missing-cow round and a gebeta sowing round ----------
   cattle(el, api) {
-    const st = stage(el, 'mama', 's-dusk', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-dusk'), S_ = SAY.cattle;
     let wins = [0, 3, 6][(api.tier || 1) - 1], rounds = 0, busy = false;
     const max = () => wins < 3 ? 3 : wins < 6 ? 5 : 10;
-    const field = () => `<div class="field"><div class="boma-fence"></div><div class="herd" data-h></div></div><div class="choices" data-c></div>`;
-    async function walkIn(H, coat, i, label) {
-      H.insertAdjacentHTML('beforeend', `<button class="cowb" style="--d:${i}" aria-label="${label}">${cowSVG(coat.c)}<span class="num"></span></button>`);
+    const field = () => `<div class="field">${FENCE}<div class="herd" data-h></div></div><div class="choices" data-c></div>`;
+    async function walkIn(H, coat, i) {
+      H.insertAdjacentHTML('beforeend', `<button class="cowb" style="--d:${i}" aria-label="${esc(T(coat.t))}">${cowSVG(coat.c)}<span class="num"></span></button>`);
       const c = H.lastElementChild;
       if (!REDUCED) c.animate([{ transform: 'translateX(140vw)' }, { transform: 'translateX(0)' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' });
       c.classList.add('walking'); setTimeout(() => c.classList.remove('walking'), 900);
       if (i % 2 === 0) SND.play('bell');
       return c;
     }
+    // Shared answer buttons: n is right; on a right answer run win().
+    function choices(n, wrongLine, win) {
+      const C = el.querySelector('[data-c]'), opts = shuffle([n, ...shuffle([n - 2, n - 1, n + 1, n + 2].filter(v => v >= 1 && v <= 20)).slice(0, 2)]);
+      C.innerHTML = opts.map((o, i) => `<button class="pop" style="animation-delay:${i * 60}ms" data-n="${o}">${o}</button>`).join('');
+      C.querySelectorAll('button').forEach(b => b.onclick = async () => {
+        if (busy) return;
+        if (+b.dataset.n !== n) { restart(b, 'wiggle'); SND.play('no'); st.say(wrongLine); return; }
+        busy = true; burstAt(b); win();
+      });
+    }
     async function round() {
       rounds++; busy = true; st.hud(max() === 3 ? 1 : max() === 5 ? 2 : 3);
       if (rounds % 4 === 0 && wins >= 2) return missing();
-      const n = rnd(1, max()); st.arena.innerHTML = field(); st.kerri('think');
-      st.say('The <b>inkishu</b> are coming home! Watch them come in.', [{ en: 'The cows are coming home. Watch!' }]);
+      if (rounds % 4 === 2 && wins >= 1) return gebeta();
+      const n = rnd(1, max()); st.arena.innerHTML = field(); st.lamb('think');
+      st.say(S_.come);
       const H = el.querySelector('[data-h]');
-      for (let i = 0; i < n; i++) { if (!st.live()) return; await walkIn(H, COATS[i % COATS.length], i, 'cow'); await wait(380); }
+      for (let i = 0; i < n; i++) { if (!st.live()) return; await walkIn(H, COATS[i % COATS.length], i); await wait(380); }
       await wait(500); if (!st.live()) return;
-      st.say('Touch each cow and count with me: <b>Nabo, Are, Uni...</b>', [{ en: 'Touch each cow and count with me.' }]);
+      st.say(S_.touch);
       let c = 0; busy = false;
       H.querySelectorAll('.cowb').forEach(b => b.onclick = () => {
         if (busy || b.classList.contains('counted')) return;
         c++; b.classList.add('counted'); b.querySelector('.num').textContent = c; restart(b, 'nod'); SND.play('pop');
-        const w = NUMBERS[c - 1]; st.say(`<b>${w.maa}</b> · ${w.sw} · ${w.en}`, [{ maa: 'n' + c }]);
+        st.say(numWord(c), [{ word: 'n' + c }], `<b>${c}</b>`);
         if (c === n) setTimeout(() => ask(n), 900);
       });
     }
     function ask(n) {
       if (!st.live()) return;
-      const C = el.querySelector('[data-c]'), opts = shuffle([n, ...shuffle([n - 2, n - 1, n + 1, n + 2].filter(v => v >= 1 && v <= 10)).slice(0, 2)]);
-      C.innerHTML = opts.map((o, i) => `<button class="pop" style="animation-delay:${i * 60}ms" data-n="${o}">${o}</button>`).join('');
-      st.say('So, how many cows came home?', [{ en: 'So, how many cows came home?' }]);
-      C.querySelectorAll('button').forEach(b => b.onclick = async () => {
-        if (busy) return;
-        if (+b.dataset.n !== n) { restart(b, 'wiggle'); SND.play('no'); st.say('Count again, touch each cow.', [{ sw: 'Hesabu tena.' }]); return; }
-        busy = true; const w = NUMBERS[n - 1];
+      st.say(S_.howMany);
+      choices(n, S_.again, async () => {
         el.querySelectorAll('.cowb').forEach((x, i) => { x.style.animationDelay = i * 50 + 'ms'; restart(x, 'hop'); });
-        SND.play('moo'); burstAt(b); st.kerri('happy'); st.win(++wins);
-        api.star(1, `⭐ ${w.maa}! ${w.sw}! ${w.en}!`); api.played(); api.bump('cattle', 5, 'cattle');
-        await st.say(`<b>${w.maa}!</b> ${w.sw}! ${w.en} cows are home. <b>Sidai oleng!</b>`, [{ maa: 'n' + n }, { sw: w.sw + '!' }, { maa: 'good' }]);
+        SND.play('moo'); st.lamb('happy'); st.win(++wins);
+        api.star(1, `⭐ ${n} · ${numWord(n)}`); api.played(); api.bump('cattle', 5, 'cattle');
+        await st.say(S_.home, [{ word: 'n' + n }, S_.home], numShow(n));
         if (st.live()) round();
       });
     }
     // Herders check for missing cows by their coat colour.
     async function missing() {
       const k = Math.min(3 + Math.floor(wins / 4), 5), herd = shuffle(COATS).slice(0, k), lost = herd[rnd(0, k - 1)];
-      st.arena.innerHTML = `<p class="small mute center">This morning the herd went out:</p><div class="herd mini">${herd.map(h => `<span>${cowSVG(h.c)}</span>`).join('')}</div>${field()}`;
-      st.kerri('think');
-      st.say('Look at this morning\'s herd. Now they come home...', [{ en: 'Look at the herd this morning. Now they come home.' }]);
+      st.arena.innerHTML = `<p class="small mute center">${T(BTN.morning)}</p><div class="herd mini">${herd.map(h => `<span>${cowSVG(h.c)}</span>`).join('')}</div>${field()}`;
+      st.lamb('think'); st.say(S_.morning);
       await wait(2200); if (!st.live()) return;
+      st.say(S_.nowHome);
       const H = el.querySelector('[data-h]');
-      for (const [i, h] of herd.filter(h => h !== lost).entries()) { if (!st.live()) return; await walkIn(H, h, i, h.en + ' cow'); await wait(400); }
+      for (const [i, h] of herd.filter(h => h !== lost).entries()) { if (!st.live()) return; await walkIn(H, h, i); await wait(400); }
       await wait(400); if (!st.live()) return;
-      st.say('Oh no! Which cow did <b>not</b> come home?', [{ en: 'Oh no! Which cow did not come home?' }]);
+      st.say(S_.which);
       const C = el.querySelector('[data-c]');
-      C.innerHTML = herd.map(h => `<button class="cow-pick pop" data-c="${h.c}" aria-label="${h.en} cow">${cowSVG(h.c)}</button>`).join('');
+      C.innerHTML = herd.map(h => `<button class="cow-pick pop" data-c="${h.c}" aria-label="${esc(T(h.t))}">${cowSVG(h.c)}</button>`).join('');
       busy = false;
       C.querySelectorAll('button').forEach(b => b.onclick = async () => {
         if (busy) return;
-        if (b.dataset.c !== lost.c) { restart(b, 'wiggle'); SND.play('no'); st.say('That one is home. Look again!', [{ en: 'That one is home. Look again!' }]); return; }
+        if (b.dataset.c !== lost.c) { restart(b, 'wiggle'); SND.play('no'); st.say(S_.isHome); return; }
         busy = true; C.innerHTML = '';
-        await walkIn(H, lost, 9, 'found cow'); SND.play('moo'); st.kerri('happy'); st.win(++wins);
-        api.star(2, `⭐⭐ You found the ${lost.en} cow!`); api.played();
-        await st.say(`You found the <b>${lost.en}</b> cow! ${lost.maa ? MAA[lost.maa].w + ' · ' : ''}${lost.sw}.`, [{ en: `You found the ${lost.en} cow!` }, { maa: 'good' }]);
+        await walkIn(H, lost, 9); SND.play('moo'); st.lamb('happy'); st.win(++wins);
+        api.star(2, `⭐⭐ ${T(S_.found)}`); api.played();
+        await st.say(S_.found, [S_.found, lost.t], `<b>${esc(T(lost.t))}</b>`);
         if (st.live()) round();
       });
+    }
+    // Gebeta: two rows of six pits. Seeds from the chosen pit are sown one per pit, anticlockwise.
+    // Pits 0 to 5 are the child's row (left to right); 6 to 11 are the far row (right to left).
+    function gebeta() {
+      const most = max() === 3 ? 3 : max() === 5 ? 5 : 8;
+      const pits = Array.from({ length: 12 }, (_, i) => i < 6 ? rnd(1, most) : rnd(1, 3));
+      const pitBtn = i => `<button data-p="${i}" aria-label="${pits[i]}" style="width:48px;height:48px;border-radius:50%;border:0;background:#6d4c41;box-shadow:inset 0 4px 8px rgba(0,0,0,.55);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:6px;overflow:hidden">${'<i style="width:8px;height:8px;border-radius:50%;background:#f5deb3"></i>'.repeat(pits[i])}</button>`;
+      const order = [11, 10, 9, 8, 7, 6, 0, 1, 2, 3, 4, 5];
+      const draw = () => { el.querySelector('[data-board]').innerHTML = order.map(pitBtn).join(''); };
+      st.arena.innerHTML = `<div data-board style="background:#a1887f;border-radius:24px;padding:10px;display:grid;grid-template-columns:repeat(6,auto);gap:8px;justify-content:center;width:max-content;max-width:100%;margin:10px auto"></div>
+        <div class="sum-line center" data-count></div><div class="choices" data-c></div>`;
+      draw(); st.lamb('think'); st.say(S_.gebeta); busy = false;
+      el.querySelector('[data-board]').onclick = async e => {
+        const b = e.target.closest('[data-p]'); if (busy || !b || +b.dataset.p > 5) return;
+        busy = true; const p = +b.dataset.p, n = pits[p]; pits[p] = 0; draw(); SND.play('whoosh');
+        st.say(S_.sow);
+        await wait(1200);
+        for (let s = 1; s <= n; s++) {
+          if (!st.live()) return;
+          const i = (p + s) % 12; pits[i]++; draw();
+          const pit = el.querySelector(`[data-p="${i}"]`); restart(pit, 'pop'); pit.style.outline = '3px solid #FDD835';
+          SND.play('pop'); talk([{ word: 'n' + s }]); el.querySelector('[data-count]').innerHTML = numShow(s);
+          await wait(800);
+        }
+        if (!st.live()) return;
+        el.querySelector('[data-count]').innerHTML = '';
+        st.say(S_.sowAsk); busy = false;
+        choices(n, S_.sowAgain, async () => {
+          SND.play('cheer'); st.lamb('happy'); st.win(++wins);
+          api.star(1, `⭐ ${n} · ${numWord(n)}`); api.played(); api.bump('cattle', 5, 'cattle');
+          await st.say(S_.sowWin, [{ word: 'n' + n }, S_.sowWin], numShow(n));
+          if (st.live()) round();
+        });
+      };
     }
     round();
   },
 
-  // ---------- 3. Mama's Collar: finish the bead pattern, or make your own ----------
+  // ---------- 3. Basket Patterns: finish the bottle-cap pattern on Mama's mesob, or make your own ----------
   beads(el, api) {
-    const st = stage(el, 'mama', 's-shade', 'Yeyo (Mama)');
-    const C = ['#E53935', '#ffffff', '#1E88E5', '#FDD835', '#43A047', '#FB8C00'];
-    const NAME = { '#E53935': 'red', '#ffffff': 'white', '#1E88E5': 'blue', '#FDD835': 'yellow', '#43A047': 'green', '#FB8C00': 'orange' };
+    const st = stage(el, 'mama', 's-shade'), S_ = SAY.beads;
+    const C = CAPS.map(c => c.hex), NAME = Object.fromEntries(CAPS.map(c => [c.hex, c.t]));
     const KINDS = ['AB', 'AB', 'AAB', 'ABB', 'ABC', 'ABC'];
     let wins = [0, 4, 8][(api.tier || 1) - 1], busy = false, mode = 'pattern';
     const pos = (i, n) => { const t = Math.PI * (i + .5) / n; return `left:${50 - 44 * Math.cos(t)}%;top:${8 + 72 * Math.sin(t)}%`; };
-    const head = () => `<div class="chips center"><button class="chip ${mode === 'pattern' ? 'on' : ''}" data-m="pattern">📿 Finish Mama's pattern</button><button class="chip ${mode === 'free' ? 'on' : ''}" data-m="free">🎨 Make my own collar</button></div>`;
+    const rim = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="string"><path d="M6 8 Q50 150 94 8" fill="none" stroke="#a1887f" stroke-width="3" stroke-dasharray="3 2"/></svg>';
+    const head = () => `<div class="chips center"><button class="chip ${mode === 'pattern' ? 'on' : ''}" data-m="pattern">${T(BTN.finishPattern)}</button><button class="chip ${mode === 'free' ? 'on' : ''}" data-m="free">${T(BTN.ownPattern)}</button></div>`;
     const bindHead = () => el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; mode === 'free' ? free() : round(); });
+    const bowlCap = c => `<button class="bbead" style="${capLook(c)}" data-c="${c}" aria-label="${esc(T(NAME[c]))}"></button>`;
     function round() {
-      busy = false; st.kerri('think');
+      busy = false; st.lamb('think');
       const lvl = Math.min(Math.floor(wins / 2), KINDS.length - 1), kind = KINDS[lvl], cols = shuffle(C).slice(0, 3);
       st.hud(lvl + 1);
       const unit = kind.split('').map(ch => cols[ch.charCodeAt(0) - 65]), n = Math.max(9, unit.length * 3 + 1);
       const seq = Array.from({ length: n }, (_, i) => unit[i % unit.length]);
       const gap = wins >= 8 ? rnd(2, n - 3) : n - 1, ans = seq[gap];
       const opts = shuffle([...new Set([ans, ...shuffle(C)])].slice(0, 3)); if (!opts.includes(ans)) opts[0] = ans;
-      st.arena.innerHTML = head() + `<div class="collar"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="string"><path d="M6 8 Q50 150 94 8" fill="none" stroke="#6d4c41" stroke-width=".8"/></svg>
-        ${seq.map((c, i) => `<span class="cbead ${i === gap ? 'q' : 'drop-in'}" style="${pos(i, n)};${i === gap ? '' : `background:${c};animation-delay:${i * 45}ms`}" data-i="${i}">${i === gap ? '?' : ''}</span>`).join('')}</div>
-        <p class="center small mute">Mama's bowl of <b>isaen</b> (beads):</p><div class="bowl">${opts.map(c => `<button class="bbead" style="background:${c}" data-c="${c}" aria-label="${NAME[c]} bead"></button>`).join('')}</div>`;
+      st.arena.innerHTML = head() + `<div class="collar">${rim}
+        ${seq.map((c, i) => `<span class="cbead ${i === gap ? 'q' : 'drop-in'}" style="${pos(i, n)};${i === gap ? '' : `${capLook(c)};animation-delay:${i * 45}ms`}" data-i="${i}">${i === gap ? '?' : ''}</span>`).join('')}</div>
+        <p class="center small mute">${T(BTN.capBowl)}</p><div class="bowl">${opts.map(bowlCap).join('')}</div>`;
       bindHead();
       seq.forEach((_, i) => i < 6 && setTimeout(() => st.live() && SND.play('clink'), i * 90));
-      st.say('I am making a collar for the ceremony. Which bead comes next?', [{ en: 'Which bead comes next?' }]);
+      st.say(S_.next);
       const slot = el.querySelector('.cbead.q');
       el.querySelectorAll('.bbead').forEach(b => b.onclick = async () => {
         if (busy) return; busy = true;
         await flyTo(b, slot, { endScale: .9 }); if (!st.live()) return;
         if (b.dataset.c === ans) {
-          slot.classList.remove('q'); slot.textContent = ''; slot.style.background = ans; restart(slot, 'snap'); SND.play('clink');
+          slot.classList.remove('q'); slot.textContent = ''; slot.style.cssText += ';' + capLook(ans); restart(slot, 'snap'); SND.play('clink');
           el.querySelectorAll('.cbead').forEach((x, i) => { x.style.animationDelay = i * 40 + 'ms'; restart(x, 'hop'); });
-          burstAt(slot); SND.play('cheer'); st.kerri('happy'); st.win(++wins);
-          api.star(1, '⭐ Beautiful beadwork!'); api.played(); api.bump('beads', 5, 'beads');
-          await st.say('<b>Sidai oleng!</b> Hongera! The pattern goes round and round.', [{ maa: 'good' }, { sw: 'Hongera!' }]);
+          burstAt(slot); SND.play('cheer'); st.lamb('happy'); st.win(++wins);
+          api.star(1, `⭐ ${T(S_.win)}`); api.played(); api.bump('beads', 5, 'beads');
+          await st.say(S_.win);
           if (st.live() && mode === 'pattern') round();
         } else {
-          restart(b, 'wiggle'); SND.play('no'); st.kerri('think'); busy = false;
-          st.say('That bead does not fit. Say the pattern out loud with me.', [{ en: 'Say the pattern out loud with me.' }]);
+          restart(b, 'wiggle'); SND.play('no'); st.lamb('think'); busy = false;
+          st.say(S_.wrong);
         }
       });
     }
     function free() {
-      const beads = []; st.hud('Free', ''); st.kerri('happy');
-      st.arena.innerHTML = head() + `<div class="collar" data-col><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="string"><path d="M6 8 Q50 150 94 8" fill="none" stroke="#6d4c41" stroke-width=".8"/></svg></div>
-        <div class="bowl">${C.map(c => `<button class="bbead" style="background:${c}" data-c="${c}" aria-label="${NAME[c]} bead"></button>`).join('')}</div>`;
+      const caps = []; st.hud('🎨', ''); st.lamb('happy');
+      st.arena.innerHTML = head() + `<div class="collar" data-col>${rim}</div><div class="bowl">${C.map(bowlCap).join('')}</div>`;
       bindHead();
-      st.say('Make your own collar. Every collar is beautiful!', [{ en: 'Make your own collar. Every collar is beautiful!' }]);
+      st.say(S_.free);
       const N = 13, col = el.querySelector('[data-col]');
       el.querySelectorAll('.bbead').forEach(b => b.onclick = () => {
-        if (beads.length >= N) return;
-        beads.push(b.dataset.c); col.insertAdjacentHTML('beforeend', `<span class="cbead drop-in" style="${pos(beads.length - 1, N)};background:${b.dataset.c}"></span>`); SND.play('clink');
-        if (beads.length === N) {
-          SND.play('cheer'); burstAt(col); st.kerri('happy');
-          api.star(1, '⭐ What a collar!'); api.played();
-          st.say('<b>Sidai oleng!</b> Show your collar to Mama!', [{ maa: 'good' }, { en: 'Show your collar to Mama!' }]);
-          col.insertAdjacentHTML('afterend', '<div class="center"><button class="btn pop" data-again>Make another</button></div>');
+        if (caps.length >= N) return;
+        caps.push(b.dataset.c); col.insertAdjacentHTML('beforeend', `<span class="cbead drop-in" style="${pos(caps.length - 1, N)};${capLook(b.dataset.c)}"></span>`); SND.play('clink');
+        talk([NAME[b.dataset.c]]);
+        if (caps.length === N) {
+          SND.play('cheer'); burstAt(col); st.lamb('happy');
+          api.star(1, `⭐ ${T(S_.freeDone)}`); api.played();
+          st.say(S_.freeDone);
+          col.insertAdjacentHTML('afterend', `<div class="center"><button class="btn pop" data-again>${T(BTN.another)}</button></div>`);
           el.querySelector('[data-again]').onclick = free;
         }
       });
@@ -329,100 +562,91 @@ const GAME_MOUNT = {
     round();
   },
 
-  // ---------- 4. Talek Market Colour Hunt: find the shuka Mama asks for ----------
+  // ---------- 4. Colour Hunt: find the netela scarf of the colour Mama names ----------
   colour(el, api) {
-    const st = stage(el, 'mama', 's-market', 'Yeyo (Mama)');
-    const EXTRA = [{ k: 'w', name: 'White', sw: 'Nyeupe', hex: '#f5f5f5', maa: 'white' }, { k: 'k', name: 'Black', sw: 'Nyeusi', hex: '#222', maa: 'black' }];
-    const ALL = [...BRICKS.map(b => ({ ...b, maa: BRICK_MAA[b.k] })), ...EXTRA];
-    let lang = 'en', found = [0, 4, 8][(api.tier || 1) - 1], busy = false, last;
+    const st = stage(el, 'mama', 's-market'), S_ = SAY.colour;
+    const ALL = [...CAPS, { k: 'w', hex: '#f5f5f5', t: L('white', 'ነጭ', 'adii') }, { k: 'k', hex: '#222', t: L('black', 'ጥቁር', 'gurraacha') }];
+    let found = [0, 4, 8][(api.tier || 1) - 1], busy = false, last;
+    const all3 = c => ['om', 'am', 'en'].map(k => c.t[k]).join(' · ');
     function round() {
-      busy = false; st.kerri('think');
-      const pool = lang === 'maa' ? ALL.filter(c => c.maa) : ALL.slice(0, 6);
-      const n = lang === 'maa' ? 3 : found < 4 ? 3 : found < 8 ? 4 : 6;
-      const target = pickNew(pool, last); last = target;
+      busy = false; st.lamb('think');
+      const n = found < 4 ? 3 : found < 8 ? 4 : 6;
+      const target = pickNew(ALL, last); last = target;
       const show = shuffle([target, ...shuffle(ALL.filter(c => c !== target)).slice(0, n - 1)]);
-      const word = lang === 'en' ? target.name : lang === 'sw' ? target.sw : (MAA[target.maa].w || '🔊');
       st.hud(found < 4 ? 1 : found < 8 ? 2 : 3);
-      st.arena.innerHTML = `<div class="chips center">${[['en', 'English'], ['sw', 'Kiswahili'], ['maa', 'Maa']].map(([k, t]) => `<button class="chip ${lang === k ? 'on' : ''}" data-l="${k}">${t}</button>`).join('')}</div>
-        <div class="line"><div class="rope"></div>${show.map((c, i) => `<button class="cloth" style="--cc:${c.hex};animation-delay:${-i * .7}s" data-k="${c.k}" aria-label="${c.name} shuka">${c.k === 'k' || c.k === 'w' ? '' : ''}</button>`).join('')}</div>
+      st.arena.innerHTML = `<div class="line"><div class="rope"></div>${show.map((c, i) => `<button class="cloth" style="--cc:${c.hex};animation-delay:${-i * .7}s" data-k="${c.k}" aria-label="${esc(T(c.t))}"></button>`).join('')}</div>
         <div class="basket" data-basket aria-hidden="true">🧺</div>`;
-      el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; round(); });
-      const ask = lang === 'en' ? [{ en: 'Please find the ' + word + ' shuka' }] : lang === 'sw' ? [{ sw: 'Tafadhali tafuta shuka ' + word.toLowerCase() }] : [{ maa: target.maa }];
-      st.say(`Go to Talek market and find the <b class="word">${word}</b> shuka! <button class="listen" data-again>🔊</button>`, ask);
-      el.querySelector('[data-again]').onclick = () => talk(ask);
+      const ask = [S_.find, target.t];
+      st.say(S_.find, ask, `<b class="word">${esc(T(target.t))}</b> <button class="listen" data-again>🔊</button>`);
+      el.querySelector('[data-again]').onclick = () => { hush(); talk(ask); };
       el.querySelectorAll('.cloth').forEach(b => b.onclick = async () => {
         if (busy) return;
         const c = ALL.find(x => x.k === b.dataset.k);
-        if (c !== target) {
-          restart(b, 'wiggle'); SND.play('no'); el.querySelector('.word')?.classList.add('hint');
-          talk(lang === 'en' ? [{ en: 'That is ' + c.name }] : lang === 'sw' || !c.maa ? [{ sw: 'Hiyo ni ' + c.sw.toLowerCase() }] : [{ maa: c.maa }]);
-          return;
-        }
+        if (c !== target) { restart(b, 'wiggle'); SND.play('no'); el.querySelector('.word')?.classList.add('hint'); talk([c.t]); return; }
         busy = true; SND.play('pop');
         await flyTo(b, el.querySelector('[data-basket]')); if (!st.live()) return;
-        b.style.visibility = 'hidden'; restart(el.querySelector('[data-basket]'), 'squash'); SND.play('cheer'); st.kerri('happy'); st.win(++found);
-        api.star(1, `⭐ ${target.name} · ${target.sw}`); api.played(); api.bump('colour', 6, 'colour');
-        await st.say(`<b>${target.name}</b> · ${target.sw}${target.maa && MAA[target.maa].w ? ' · ' + MAA[target.maa].w : ''}. Asante!`, [{ sw: 'Asante sana!' }]);
+        b.style.visibility = 'hidden'; restart(el.querySelector('[data-basket]'), 'squash'); SND.play('cheer'); st.lamb('happy'); st.win(++found);
+        api.star(1, `⭐ ${all3(target)}`); api.played(); api.bump('colour', 6, 'colour');
+        await st.say(S_.yes, [target.t, S_.yes], `<br><b>${esc(all3(target))}</b>`);
         if (st.live()) round();
       });
     }
     round();
   },
 
-  // ---------- 5. Ruth's Market Stall: pay the exact price with Kenyan coins ----------
+  // ---------- 5. Bontu's Market: pay the exact play price in whole birr ----------
   market(el, api) {
-    const st = stage(el, 'ruth', 's-stall', 'Ruth');
-    const L1 = [['🍬', 'Sweet (pipi)', 2], ['🧅', 'Onion', 5], ['🍅', 'Tomato', 10], ['🍩', 'Mandazi', 10], ['🍌', 'Banana', 5], ['🧂', 'Salt', 10]];
-    const L2 = [['🥚', 'Egg', 15], ['🍵', 'Tea leaves', 20], ['🌽', 'Roast maize', 20], ['🥛', 'Cup of milk', 30], ['🍚', 'Cup of sugar', 25]];
+    const st = stage(el, 'bontu', 's-stall'), S_ = SAY.market, birr = T(BTN.birr);
     let wins = [0, 2, 3][(api.tier || 1) - 1], busy = false, last;
     function round() {
-      busy = false; st.kerri('think');
-      const big = wins >= 3, coins = big ? [1, 5, 10, 20] : [1, 5];
-      const item = pickNew(big ? [...L1, ...L2] : L1, last); last = item;
-      const [icon, name, price] = item; let paid = [];
+      busy = false; st.lamb('think');
+      const big = wins >= 3, money = big ? [1, 5, 10] : [1, 5];
+      const item = pickNew(big ? [...ITEMS1, ...ITEMS2] : ITEMS1, last); last = item;
+      const { icon, price } = item; let paid = [];
       st.hud(big ? 2 : 1);
-      st.arena.innerHTML = `<div class="stall"><div class="awning"></div><div class="goods"><span class="item float">${icon}</span><span class="price-tag">KSh ${price}</span></div><div class="tray" data-tray></div></div>
-        <h3 class="center">You gave: <span data-sum>0</span> / ${price} shillings</h3>
-        <div class="coins">${coins.map(c => `<button class="coin ${c >= 10 ? 's' : ''}" data-c="${c}" aria-label="${c} shillings">${c}<small>KSh</small></button>`).join('')}</div>
-        <div class="row center"><button class="btn alt" data-back>Take back coins</button><button class="btn" data-pay>Pay Ruth</button></div><div class="basket small-basket" data-basket aria-hidden="true">🧺</div>`;
-      st.say(`Karibu! <b>${name}</b> is ${price} shillings. Pay me the exact money, please.`, [{ en: `Karibu! ${name} is ${price} shillings.` }]);
+      st.arena.innerHTML = `<div class="stall"><div class="awning"></div><div class="goods"><span class="item float">${icon}</span><span class="price-tag">${price} ${birr}</span></div><div class="tray" data-tray></div></div>
+        <p class="center small mute">${T(BTN.playPrice)}</p>
+        <h3 class="center">${T(BTN.gave)} <span data-sum>0</span> / ${price} ${birr}</h3>
+        <div class="coins">${money.map(c => `<button class="coin" data-c="${c}" aria-label="${c} ${birr}" style="${c >= 5 ? NOTE[c] + ';border-radius:10px;width:100px;height:60px' : ''}">${c}<small>${birr}</small></button>`).join('')}</div>
+        <div class="row center"><button class="btn alt" data-back>${T(BTN.takeBack)}</button><button class="btn" data-pay>${T(BTN.pay)}</button></div><div class="basket small-basket" data-basket aria-hidden="true">🧺</div>`;
+      st.say(S_.welcome, [S_.welcome, item.t, { word: 'n' + price }, S_.pay], `<b>${esc(T(item.t))}</b>: ${price} ${birr}. ${T(S_.pay)}`);
       const tray = el.querySelector('[data-tray]'), sumEl = el.querySelector('[data-sum]');
       const sum = () => paid.reduce((a, b) => a + b, 0);
       const update = () => {
         const s = sum(); sumEl.textContent = s; restart(sumEl, 'pop');
         sumEl.style.color = s > price ? 'var(--r)' : s === price ? 'var(--g)' : 'var(--brand)';
-        st.kerri(s === price ? 'happy' : 'think');
+        st.lamb(s === price ? 'happy' : 'think');
       };
       el.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
         if (busy) return; const v = +b.dataset.c;
         SND.play('coin'); paid.push(v); update();
-        flyTo(b, tray, { endScale: .5, dur: 450 }).then(() => { if (!st.live()) return; tray.insertAdjacentHTML('beforeend', `<span class="mini-coin ${v >= 10 ? 's' : ''} pop">${v}</span>`); });
+        flyTo(b, tray, { endScale: .5, dur: 450 }).then(() => { if (!st.live()) return; tray.insertAdjacentHTML('beforeend', `<span class="mini-coin pop" style="${v >= 5 ? NOTE[v] + ';border-radius:5px;width:46px' : ''}">${v}</span>`); });
         if (sum() > price) {
           busy = true; await wait(650); if (!st.live()) return;
-          st.say(`Aii, that is too much! That is ${sum()}. Ruth gives your coin back.`, [{ en: 'Aii, that is too much! Here is your coin back.' }]);
+          st.say(S_.tooMuch);
           const back = tray.lastElementChild; paid.pop();
           if (back) { await flyTo(back, b, { endScale: 1 }); back.remove(); }
           SND.play('no'); update(); busy = false;
-        } else if (sum() === price) st.say('Sawa sawa! Exactly right. Now press <b>Pay Ruth</b>.', [{ en: 'Sawa sawa! Exactly right. Now press Pay Ruth.' }]);
+        } else if (sum() === price) st.say(S_.exact);
       });
       el.querySelector('[data-back]').onclick = () => { if (busy) return; paid = []; tray.innerHTML = ''; update(); SND.play('whoosh'); };
       el.querySelector('[data-pay]').onclick = async () => {
         if (busy) return; const s = sum();
-        if (s !== price) { restart(el.querySelector('[data-pay]'), 'wiggle'); SND.play('no'); st.say(s < price ? `Not enough. You need <b>${price - s}</b> more.` : 'Too much!', [{ en: s < price ? `Not enough. You need ${price - s} more.` : 'Too much!' }]); return; }
+        if (s !== price) { restart(el.querySelector('[data-pay]'), 'wiggle'); SND.play('no'); st.say(s < price ? S_.short : S_.tooMuch, undefined, s < price ? `<b>+${price - s}</b>` : ''); return; }
         busy = true; SND.play('coin');
         await flyTo(el.querySelector('.item'), el.querySelector('[data-basket]'), { lift: 120 }); if (!st.live()) return;
-        restart(el.querySelector('[data-basket]'), 'squash'); burstAt(el.querySelector('[data-basket]')); SND.play('cheer'); st.kerri('happy'); st.win(++wins);
-        api.star(1, '⭐ Asante! Exact money!'); api.played(); api.bump('market', 4, 'market');
-        await st.say('<b>Asante sana!</b> Karibu tena!', [{ sw: 'Asante sana! Karibu tena!' }]);
+        restart(el.querySelector('[data-basket]'), 'squash'); burstAt(el.querySelector('[data-basket]')); SND.play('cheer'); st.lamb('happy'); st.win(++wins);
+        api.star(1, `⭐ ${price} ${birr}`); api.played(); api.bump('market', 4, 'market');
+        await st.say(S_.thanks);
         if (st.live()) round();
       };
     }
     round();
   },
 
-  // ---------- 6. Code the Cow: unplugged-style coding with arrow cards ----------
+  // ---------- 6. Code the Cow: arrow cards lead the cow to the singing well ----------
   code(el, api) {
-    const st = stage(el, 'naserian', 's-grass', 'Naserian');
+    const st = stage(el, 'obsa', 's-grass'), S_ = SAY.code;
     const DIR = { up: [0, -1, '⬆️'], down: [0, 1, '⬇️'], left: [-1, 0, '⬅️'], right: [1, 0, '➡️'] };
     let level = [1, 3, 5][(api.tier || 1) - 1], wins = 0, busy = false, prog = [], map;
     const key = (x, y) => x + ',' + y;
@@ -437,19 +661,20 @@ const GAME_MOUNT = {
         if (seen.has(key(...goal))) return { n, start, goal, trees };
       }
     }
+    const hint = () => `<span class="mute small">${T(BTN.yourCode)}</span>`;
     function round(fresh = true) {
-      busy = false; prog = []; if (fresh) map = makeMap(); st.hud(level); st.kerri('think');
+      busy = false; prog = []; if (fresh) map = makeMap(); st.hud(level); st.lamb('think');
       const { n, start, goal, trees } = map;
       let cells = '';
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) cells += `<div class="cell">${trees.has(key(x, y)) ? '<span class="tree sway2">🌳</span>' : key(x, y) === key(...goal) ? '<span class="trough">💧</span>' : ''}</div>`;
       st.arena.innerHTML = `<div class="grid-wrap"><div class="cgrid" style="--n:${n}">${cells}<div class="cow-tok" data-cow>${cowSVG('#8d5524')}</div></div></div>
-        <div class="program" data-prog aria-label="Your code"><span class="mute small">Your code: tap the arrows</span></div>
-        <div class="cards">${Object.entries(DIR).map(([k, d]) => `<button class="card-btn" data-d="${k}" aria-label="${k}">${d[2]}</button>`).join('')}</div>
-        <div class="row center"><button class="btn alt" data-undo>↩ Undo</button><button class="btn alt" data-clear>Clear</button><button class="btn" data-run>▶ Run code</button></div>`;
+        <div class="program" data-prog aria-label="${esc(T(BTN.yourCode))}">${hint()}</div>
+        <div class="cards">${Object.entries(DIR).map(([k, d]) => `<button class="card-btn" data-d="${k}" aria-label="${esc(T(BTN.DIR[k]))}">${d[2]}</button>`).join('')}</div>
+        <div class="row center"><button class="btn alt" data-undo>${T(BTN.undo)}</button><button class="btn alt" data-clear>${T(BTN.clear)}</button><button class="btn" data-run>${T(BTN.run)}</button></div>`;
       place(...start, false);
-      st.say('The cow is thirsty! Give her steps to reach the <b>enkare</b> (water). Watch out for trees!', [{ en: 'The cow is thirsty! Give her steps to reach the water.' }, { maa: 'water' }]);
+      st.say(S_.thirsty);
       const P = el.querySelector('[data-prog]');
-      const draw = () => { P.innerHTML = prog.length ? prog.map((d, i) => `<span class="pcard pop" data-i="${i}">${DIR[d][2]}</span>`).join('') : '<span class="mute small">Your code: tap the arrows</span>'; };
+      const draw = () => { P.innerHTML = prog.length ? prog.map((d, i) => `<span class="pcard pop" data-i="${i}">${DIR[d][2]}</span>`).join('') : hint(); };
       el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { if (busy || prog.length >= 14) return; prog.push(b.dataset.d); SND.play('tap'); draw(); });
       el.querySelector('[data-undo]').onclick = () => { if (busy) return; prog.pop(); draw(); };
       el.querySelector('[data-clear]').onclick = () => { if (busy) return; prog = []; draw(); place(...start); };
@@ -469,20 +694,21 @@ const GAME_MOUNT = {
         cards.forEach(c => c.classList.remove('now')); cards[i].classList.add('now');
         const [dx, dy] = DIR[prog[i]], nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= n || ny >= n || trees.has(key(nx, ny))) {
-          cards[i].classList.add('bug'); restart(cowEl, 'wiggle'); SND.play('no'); st.kerri('think');
-          st.say(`Pole! A <b>bug</b> at step ${i + 1}! ${trees.has(key(nx, ny)) ? 'A tree is in the way.' : 'That is outside the field.'} Fix the code and run again.`, [{ en: 'Pole! A bug. Fix the code and run again.' }]);
+          cards[i].classList.add('bug'); restart(cowEl, 'wiggle'); SND.play('no'); st.lamb('think');
+          const why = trees.has(key(nx, ny)) ? S_.tree : S_.out;
+          st.say(S_.bug, [S_.bug, why], `<b>${i + 1}</b> · ${T(why)}`);
           busy = false; return;
         }
         x = nx; y = ny; place(x, y); SND.play('tap'); await wait(450);
       }
       if (key(x, y) === key(...goal)) {
-        restart(cowEl, 'hop'); SND.play('moo'); burstAt(cowEl); st.kerri('happy'); st.win(++wins); level++;
-        api.star(1, '⭐ You coded the cow to the water!'); api.played(); api.bump('code', 3, 'coder');
-        await st.say(`<b>Sidai oleng!</b> Your code worked in ${prog.length} steps. That is what programmers do!`, [{ maa: 'good' }, { en: 'Your code worked! That is what programmers do!' }]);
-        if (st.live()) el.querySelector('.cards').innerHTML = '<button class="btn big pop" data-next>Next field →</button>', el.querySelector('[data-next]').onclick = () => round(true);
+        restart(cowEl, 'hop'); SND.play('moo'); burstAt(cowEl); st.lamb('happy'); st.win(++wins); level++;
+        api.star(1, `⭐ ${T(S_.win)}`); api.played(); api.bump('code', 3, 'coder');
+        await st.say(S_.win);
+        if (st.live()) el.querySelector('.cards').innerHTML = `<button class="btn big pop" data-next>${T(BTN.nextField)}</button>`, el.querySelector('[data-next]').onclick = () => round(true);
       } else {
-        st.kerri('think'); SND.play('no');
-        st.say('The cow is still thirsty. Add more steps to reach the water.', [{ en: 'The cow is still thirsty. Add more steps.' }]);
+        st.lamb('think'); SND.play('no');
+        st.say(S_.more);
         busy = false;
       }
     }
@@ -492,18 +718,18 @@ const GAME_MOUNT = {
 
   // ---------- 7. Sort the Harvest: tap the right basket for each thing on Mama's tray ----------
   harvest(el, api) {
-    const st = stage(el, 'mama', 's-shade', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-shade'), S_ = SAY.harvest;
     let level = [1, 2, 3][(api.tier || 1) - 1], wins = 0, busy = true;
     function round() {
       busy = true;
       const kinds = level < 2 ? ['bean', 'maize'] : ['bean', 'maize', 'stone'];
       const items = shuffle(Array.from({ length: 4 + level * 2 }, (_, i) => kinds[i % kinds.length]));
       const counts = Object.fromEntries(kinds.map(k => [k, 0]));
-      st.hud(level); st.kerri('think');
+      st.hud(level); st.lamb('think');
       st.arena.innerHTML = `<div class="tray-row"><div class="mama-tray"></div><div class="drop-zone" data-zone></div></div>
-        <div class="baskets">${kinds.map(k => `<button class="basket-b" data-k="${k}" aria-label="${HARVEST[k].t} basket">${basketSVG(k)}<span class="bcount">0</span></button>`).join('')}</div>
-        <p class="small mute center">Left on the tray: <b data-left>${items.length}</b></p>`;
-      st.say('Help Mama sort the harvest! Put each one in its own basket.', [{ en: 'Help Mama sort the harvest! Put each one in its own basket.' }]);
+        <div class="baskets">${kinds.map(k => `<button class="basket-b" data-k="${k}" aria-label="${esc(T(HARVEST[k].t))}">${basketSVG(k)}<span class="bcount">0</span></button>`).join('')}</div>
+        <p class="small mute center">${T(BTN.left)} <b data-left>${items.length}</b></p>`;
+      st.say(S_.intro);
       const zone = el.querySelector('[data-zone]');
       let idx = 0;
       const next = () => {
@@ -515,22 +741,22 @@ const GAME_MOUNT = {
       el.querySelectorAll('.basket-b').forEach(b => b.onclick = async () => {
         const item = zone.firstElementChild; if (busy || !item) return;
         const k = item.dataset.k;
-        if (b.dataset.k !== k) { restart(b, 'wiggle'); SND.play('no'); talk([{ en: `That is ${HARVEST[k].t}. Find the ${HARVEST[k].t} basket.` }]); return; }
+        if (b.dataset.k !== k) { restart(b, 'wiggle'); SND.play('no'); talk([HARVEST[k].t, S_.find]); return; }
         busy = true; await flyTo(item, b, { endScale: .35 }); if (!st.live()) return;
         item.remove(); counts[k]++; b.querySelector('.bcount').textContent = counts[k];
-        restart(b, 'squash'); SND.play('pop'); talk([{ maa: 'n' + counts[k] }]);
+        restart(b, 'squash'); SND.play('pop'); talk([{ word: 'n' + counts[k] }]);
         el.querySelector('[data-left]').textContent = items.length - ++idx;
         setTimeout(next, 450);
       });
       setTimeout(next, 900);
       async function done() {
-        busy = true; st.kerri('happy'); SND.play('cheer'); burstAt(el.querySelector('.baskets')); st.win(++wins);
+        busy = true; st.lamb('happy'); SND.play('cheer'); burstAt(el.querySelector('.baskets')); st.win(++wins);
         el.querySelectorAll('.basket-b').forEach((b, i) => { b.style.animationDelay = i * 80 + 'ms'; restart(b, 'hop'); });
-        api.star(1, '⭐ The harvest is sorted!'); api.played(); api.bump('together', 5, 'together');
-        const said = kinds.map(k => `${counts[k]} ${HARVEST[k].t}`).join(', ');
+        api.star(1, `⭐ ${T(S_.done)}`); api.played(); api.bump('together', 5, 'together');
+        const said = kinds.map(k => `${counts[k]} ${esc(T(HARVEST[k].t))}`).join(', ');
         level = Math.max(level, Math.min(3, 1 + Math.floor(wins / 2)));
-        await st.say(`<b>Sidai oleng!</b> ${said}. Now count them again with Mama!`, [{ maa: 'good' }, { en: said + '. Now count them again with Mama!' }]);
-        if (st.live()) { el.querySelector('[data-zone]').innerHTML = '<button class="btn big pop" data-more>More harvest →</button>'; el.querySelector('[data-more]').onclick = round; }
+        await st.say(S_.done, undefined, `<br><b>${said}</b>`);
+        if (st.live()) { el.querySelector('[data-zone]').innerHTML = `<button class="btn big pop" data-more>${T(BTN.moreHarvest)}</button>`; el.querySelector('[data-more]').onclick = round; }
       }
     }
     round();
@@ -538,17 +764,17 @@ const GAME_MOUNT = {
 
   // ---------- 8. Milking Time: fill exactly the cups Mama asks for, then STOP ----------
   milk(el, api) {
-    const st = stage(el, 'mama', 's-home', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-home'), S_ = SAY.milk;
     let wins = [0, 3, 6][(api.tier || 1) - 1], busy = false, rounds = 0;
-    const cupsHTML = (n, fills = []) => Array.from({ length: n }, (_, i) => `<button class="cup" data-i="${i}" aria-label="cup ${i + 1}"><i style="height:${fills[i] || 0}%"></i></button>`).join('');
+    const cupsHTML = (n, fills = []) => Array.from({ length: n }, (_, i) => `<button class="cup" data-i="${i}" aria-label="${esc(T(BTN.cup))} ${i + 1}"><i style="height:${fills[i] || 0}%"></i></button>`).join('');
     function round() {
-      rounds++; busy = false; st.kerri('think');
+      rounds++; busy = false; st.lamb('think');
       if (wins >= 2 && rounds % 3 === 0) return compare();
       const max = wins < 3 ? 5 : 10, n = rnd(1, max), total = max;
       st.hud(max === 5 ? 1 : 2);
-      st.arena.innerHTML = `<div class="milk-scene"><button class="cow-btn" data-cow aria-label="Milk the cow">${cowImg('#f2efe6', 'cow')}</button><div class="cups">${cupsHTML(total)}</div></div>
-        <div class="row center"><button class="btn big" data-done>✋ Stop! Done</button></div>`;
-      st.say(`Mama needs <b>${n}</b> ${n === 1 ? 'cup' : 'cups'} of <b>kule</b> (milk). Tap the cow to fill each cup, then press <b>Stop</b>.`, [{ en: `Mama needs ${n} ${n === 1 ? 'cup' : 'cups'} of milk. Tap the cow to fill each cup. Then press stop.` }, { maa: 'milk' }]);
+      st.arena.innerHTML = `<div class="milk-scene"><button class="cow-btn" data-cow aria-label="${esc(T(BTN.milkCow))}">${cowImg('#f2efe6', 'cow')}</button><div class="cups">${cupsHTML(total)}</div></div>
+        <div class="row center"><button class="btn big" data-done>${T(BTN.stop)}</button></div>`;
+      st.say(S_.need, [S_.need, { word: 'n' + n }], `<b style="font-size:1.6em">${n}</b> 🥛`);
       let filled = 0;
       const cups = [...el.querySelectorAll('.cup')], cowB = el.querySelector('[data-cow]');
       cowB.onclick = async () => {
@@ -557,7 +783,7 @@ const GAME_MOUNT = {
         const drop = document.createElement('span'); drop.className = 'milk-drop'; cowB.appendChild(drop);
         await flyTo(drop, cups[filled], { dur: 380, lift: 30, endScale: .6 }); drop.remove(); if (!st.live()) return;
         cups[filled].classList.add('full'); filled++;
-        const w = NUMBERS[filled - 1]; st.say(`<b>${w.maa}</b> · ${w.sw} · ${w.en}`, [{ maa: 'n' + filled }]);
+        st.say(numWord(filled), [{ word: 'n' + filled }], `<b>${filled}</b>`);
       };
       // Tap the last full cup to pour it back.
       cups.forEach((c, i) => c.onclick = () => { if (busy || i !== filled - 1) return; c.classList.remove('full'); filled--; SND.play('whoosh'); });
@@ -565,68 +791,69 @@ const GAME_MOUNT = {
         if (busy) return;
         if (filled === n) {
           busy = true; cups.slice(0, n).forEach((c, i) => { c.style.animationDelay = i * 60 + 'ms'; restart(c, 'hop'); });
-          SND.play('moo'); st.kerri('happy'); burstAt(el.querySelector('.cups')); st.win(++wins);
-          api.star(1, `⭐ ${n} cups, exactly!`); api.played(); api.bump('together', 5, 'together');
-          await st.say(`<b>Sidai oleng!</b> ${n} ${n === 1 ? 'cup' : 'cups'}, exactly what Mama needed. You stopped at the right time!`, [{ maa: 'good' }, { en: `${n}, exactly! You stopped at the right time!` }]);
+          SND.play('moo'); st.lamb('happy'); burstAt(el.querySelector('.cups')); st.win(++wins);
+          api.star(1, `⭐ ${n} 🥛`); api.played(); api.bump('together', 5, 'together');
+          await st.say(S_.win, [{ word: 'n' + n }, S_.win], numShow(n));
           if (st.live()) round();
-        } else if (filled < n) { restart(el.querySelector('[data-done]'), 'wiggle'); SND.play('no'); st.say(`Not yet! Mama needs <b>${n}</b>. We have ${filled}. Fill ${n - filled} more.`, [{ en: `Not yet. We need ${n - filled} more.` }]); }
-        else { cups.slice(n, filled).forEach(c => restart(c, 'wiggle')); SND.play('no'); st.say(`Too many! Mama asked for <b>${n}</b>. Tap the last cup to pour milk back.`, [{ en: `Too many! Mama asked for ${n}. Pour some back.` }]); }
+        } else if (filled < n) { restart(el.querySelector('[data-done]'), 'wiggle'); SND.play('no'); st.say(S_.notYet, undefined, `<b>${filled} / ${n}</b>`); }
+        else { cups.slice(n, filled).forEach(c => restart(c, 'wiggle')); SND.play('no'); st.say(S_.tooMany, undefined, `<b>${filled} / ${n}</b>`); }
       };
     }
     // Comparing: which cup has more (or less) milk?
     function compare() {
-      st.hud('More/Less', '');
+      st.hud(T(BTN.more), '');
       const a = rnd(20, 90); let b = rnd(20, 90); while (Math.abs(a - b) < 25) b = rnd(15, 95);
-      const ask = wins >= 5 && Math.random() < .5 ? 'LESS' : 'MORE', want = ask === 'MORE' ? (a > b ? 0 : 1) : (a < b ? 0 : 1);
+      const less = wins >= 5 && Math.random() < .5, want = less ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
       st.arena.innerHTML = `<div class="cups big-cups">${cupsHTML(2, [a, b])}</div>`;
-      st.say(`Which cup has <b>${ask.toLowerCase()}</b> milk?`, [{ en: `Which cup has ${ask.toLowerCase()} milk?` }]);
+      st.say(less ? S_.less : S_.more);
       el.querySelectorAll('.cup').forEach(c => { c.classList.add('full-auto'); c.onclick = async () => {
         if (busy) return;
-        if (+c.dataset.i !== want) { restart(c, 'wiggle'); SND.play('no'); talk([{ en: 'Look again. Compare the milk.' }]); return; }
-        busy = true; restart(c, 'hop'); SND.play('cheer'); st.kerri('happy'); burstAt(c); st.win(++wins);
-        api.star(1, `⭐ That cup has ${ask.toLowerCase()}!`); api.played(); api.bump('together', 5, 'together');
-        await st.say(`Yes! That cup has <b>${ask.toLowerCase()}</b> milk.`, [{ en: `Yes! That cup has ${ask.toLowerCase()} milk.` }]);
+        if (+c.dataset.i !== want) { restart(c, 'wiggle'); SND.play('no'); talk([S_.look]); return; }
+        busy = true; restart(c, 'hop'); SND.play('cheer'); st.lamb('happy'); burstAt(c); st.win(++wins);
+        const yes = less ? S_.yesLess : S_.yesMore;
+        api.star(1, `⭐ ${T(yes)}`); api.played(); api.bump('together', 5, 'together');
+        await st.say(yes);
         if (st.live()) round();
       }; });
     }
     round();
   },
 
-  // ---------- 9. Drum Echo: listen to Mama's drum, play it back (no reading at all) ----------
+  // ---------- 9. Kebero Echo: listen to Mama's two-tone drum, play it back (no reading at all) ----------
   drum(el, api) {
-    const st = stage(el, 'mama', 's-dusk', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-dusk'), S_ = SAY.drum;
     let len = [2, 4, 6][(api.tier || 1) - 1], wins = 0, busy = true, seq = [], input = [];
     const hit = k => { const d = el.querySelector(`[data-d="${k}"]`); if (!d) return; restart(d, 'squash'); SND.play(k === 'L' ? 'drum' : 'drumHi'); };
     async function playSeq() {
-      busy = true; st.kerri('think');
-      st.say('Listen to Mama’s drum...', [{ en: 'Listen to Mama’s drum.' }]);
+      busy = true; st.lamb('think');
+      st.say(S_.listen);
       await wait(1500);
       for (const k of seq) { if (!st.live()) return; hit(k); await wait(650); }
       if (!st.live()) return;
       input = []; busy = false;
-      st.say('Your turn! Play it back. <b>Big drum</b> or <b>small drum</b>?', [{ en: 'Your turn! Play it back.' }]);
+      st.say(S_.turn);
     }
     function round() {
       st.hud(len - 1);
       seq = Array.from({ length: len }, () => Math.random() < .5 ? 'L' : 'H');
-      st.arena.innerHTML = `<div class="drums">${['L', 'H'].map(k => `<button class="drum-b ${k === 'L' ? 'big' : 'small'}" data-d="${k}" aria-label="${k === 'L' ? 'Big drum' : 'Small drum'}">${drumSVG(k)}</button>`).join('')}</div>
-        <div class="row center"><button class="btn alt" data-again>🔁 Hear it again</button></div><div class="beats" data-beats>${seq.map(() => '<i></i>').join('')}</div>`;
+      st.arena.innerHTML = `<div class="drums">${['L', 'H'].map(k => `<button class="drum-b ${k === 'L' ? 'big' : 'small'}" data-d="${k}" aria-label="${esc(T(k === 'L' ? BTN.bigSide : BTN.smallSide))}">${drumSVG(k)}</button>`).join('')}</div>
+        <div class="row center"><button class="btn alt" data-again>${T(BTN.hearDrum)}</button></div><div class="beats" data-beats>${seq.map(() => '<i></i>').join('')}</div>`;
       el.querySelector('[data-again]').onclick = () => { if (!busy) playSeq(); };
       el.querySelectorAll('.drum-b').forEach(d => d.onclick = async () => {
         if (busy) { hit(d.dataset.d); return; } // free play while Mama is playing is fine, it just does not count
         hit(d.dataset.d); input.push(d.dataset.d);
         const dots = el.querySelectorAll('[data-beats] i'); dots[input.length - 1]?.classList.add('on');
         if (input[input.length - 1] !== seq[input.length - 1]) {
-          busy = true; SND.play('no'); st.kerri('think');
-          await st.say('Almost! Listen again carefully.', [{ en: 'Almost! Listen again carefully.' }]);
+          busy = true; SND.play('no'); st.lamb('think');
+          await st.say(S_.almost);
           dots.forEach(x => x.classList.remove('on'));
           if (st.live()) playSeq(); return;
         }
         if (input.length === seq.length) {
-          busy = true; SND.play('cheer'); st.kerri('happy'); burstAt(el.querySelector('.drums')); st.win(++wins);
-          api.star(1, '⭐ Perfect echo!'); api.played(); api.bump('together', 5, 'together');
+          busy = true; SND.play('cheer'); st.lamb('happy'); burstAt(el.querySelector('.drums')); st.win(++wins);
+          api.star(1, `⭐ ${T(S_.win)}`); api.played(); api.bump('together', 5, 'together');
           len = Math.min(6, len + 1);
-          await st.say('<b>Sidai oleng!</b> You played it just like Mama!', [{ maa: 'good' }, { en: 'You played it just like Mama!' }]);
+          await st.say(S_.win);
           if (st.live()) round();
         }
       });
@@ -634,28 +861,28 @@ const GAME_MOUNT = {
     }
     round();
   },
-  // ===== CBE literacy and numeracy games (PP1 to Grade 3) =====
+  // ===== Literacy and numeracy games (KG1 to Grade 3) =====
 
-  // ---------- 10. Silabi za Nyumbani: build Kiswahili words from syllables ----------
-  // CBE: Kiswahili Language Activities, Grade 1-2, kusoma silabi na maneno.
+  // ---------- 10. Word Builder: fidel syllables (am), Qubee letters (om), English letters (en) ----------
   silabi(el, api) {
-    const st = stage(el, 'mama', 's-home', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-home'), S_ = SAY.silabi, lang = BUILD[LANG] ? LANG : 'en', list = BUILD[lang];
+    const short = w => w.s.length <= (lang === 'om' ? 4 : lang === 'am' ? 2 : 3);
     let wins = [0, 4, 7][(api.tier || 1) - 1], busy = false, last;
     function round() {
-      busy = false; st.kerri('think');
-      const pool = WORDS_SW.filter(w => wins < 4 ? w.s.length === 2 : true);
+      busy = false; st.lamb('think');
+      const pool = list.filter(w => wins < 4 ? short(w) : true);
       const w = pickNew(pool, last); last = w;
-      const extras = shuffle(['ka', 'pi', 'lo', 'ne', 'ru', 'se', 'wa', 'bo'].filter(x => !w.s.includes(x))).slice(0, Math.min(3, 1 + Math.floor(wins / 3)));
+      const extras = shuffle(EXTRA_TILES[lang].filter(x => !w.s.includes(x))).slice(0, Math.min(3, 1 + Math.floor(wins / 3)));
       const tiles = shuffle([...w.s, ...extras]);
       let built = [];
-      st.hud(w.s.length === 2 ? 1 : 2);
+      st.hud(short(w) ? 1 : 2);
       st.arena.innerHTML = `<div class="word-pic">${pic(w.pic)}</div>
-        <div class="slots">${w.s.map((_, i) => `<span class="slot" data-i="${i}"></span>`).join('')}</div>
-        <div class="syl-tiles">${tiles.map((s, i) => `<button class="syl" data-s="${s}" data-t="${i}">${s}</button>`).join('')}</div>
-        <div class="row center"><button class="btn alt" data-undo>↩ Rudi</button><button class="listen" data-hear>🔊 Sikiliza tena</button></div>`;
-      const ask = () => talk([{ sw: `Jenga neno: ${w.w}. ${w.s.join(', ')}.` }]);
-      st.say(`Jenga neno! <b>Build the word</b> for this picture. Tap the syllables in order.`, [{ sw: 'Jenga neno.' }, { sw: w.w }]);
-      el.querySelector('[data-hear]').onclick = ask;
+        <div class="slots">${w.s.map((_, i) => `<span class="slot" data-i="${i}" lang="${lang}"></span>`).join('')}</div>
+        <div class="syl-tiles">${tiles.map((s, i) => `<button class="syl" data-s="${esc(s)}" data-t="${i}" lang="${lang}">${esc(s)}</button>`).join('')}</div>
+        <div class="row center"><button class="btn alt" data-undo>${T(BTN.undo)}</button><button class="listen" data-hear>${T(BTN.hear)}</button></div>`;
+      const word = { [lang]: w.w };
+      st.say(S_.build, [S_.build, word], T(S_.tap));
+      el.querySelector('[data-hear]').onclick = () => { hush(); talk([word]); };
       el.querySelector('[data-undo]').onclick = () => {
         if (busy || !built.length) return; const b = built.pop(); b.btn.disabled = false; b.btn.classList.remove('used');
         el.querySelectorAll('.slot')[built.length].textContent = ''; SND.play('tap');
@@ -663,7 +890,7 @@ const GAME_MOUNT = {
       el.querySelectorAll('.syl').forEach(b => b.onclick = async () => {
         if (busy || b.disabled) return;
         const slot = el.querySelectorAll('.slot')[built.length]; if (!slot) return;
-        SND.play('pop'); talk([{ sw: b.dataset.s }]);
+        SND.play('pop'); talk([{ [lang]: b.dataset.s }]);
         await flyTo(b, slot, { dur: 320, lift: 40, endScale: 1 }); if (!st.live()) return;
         slot.textContent = b.dataset.s; restart(slot, 'snap'); b.disabled = true; b.classList.add('used');
         built.push({ s: b.dataset.s, btn: b });
@@ -671,15 +898,15 @@ const GAME_MOUNT = {
       });
       async function check() {
         busy = true;
-        if (built.map(x => x.s).join('') === w.s.join('')) {
+        if (built.map(x => x.s).join('|') === w.s.join('|')) {
           el.querySelectorAll('.slot').forEach((s, i) => { s.style.animationDelay = i * 80 + 'ms'; restart(s, 'hop'); });
-          SND.play('cheer'); st.kerri('happy'); burstAt(el.querySelector('.slots')); st.win(++wins);
+          SND.play('cheer'); st.lamb('happy'); burstAt(el.querySelector('.slots')); st.win(++wins);
           api.star(1, `⭐ ${w.w}!`); api.played(); api.bump('readers', 8, 'reader');
-          await st.say(`<b>Hongera!</b> ${w.s.join(' + ')} = <b>${w.w}</b> (${w.en}).`, [{ sw: `Hongera! ${w.w}.` }]);
+          await st.say(S_.win, [word, S_.win], `<br><b lang="${lang}">${esc(w.s.join(' + '))} = ${esc(w.w)}</b>`);
           if (st.live()) round();
         } else {
-          SND.play('no'); st.kerri('think'); el.querySelectorAll('.slot').forEach(s => restart(s, 'wiggle'));
-          await st.say('Karibu! Sikiliza tena, then try again.', [{ sw: 'Karibu! Sikiliza tena.' }, { sw: w.s.join(', ') }]);
+          SND.play('no'); st.lamb('think'); el.querySelectorAll('.slot').forEach(s => restart(s, 'wiggle'));
+          await st.say(S_.wrong, [S_.wrong, word]);
           built.forEach(x => { x.btn.disabled = false; x.btn.classList.remove('used'); }); built = [];
           el.querySelectorAll('.slot').forEach(s => s.textContent = ''); busy = false;
         }
@@ -688,67 +915,66 @@ const GAME_MOUNT = {
     round();
   },
 
-  // ---------- 11. Letter Sounds at the Boma: which picture starts with this letter? ----------
-  // CBE: English Language Activities, PP2 to Grade 1, letter-sound recognition.
+  // ---------- 11. First Sounds: which picture starts with this letter? ----------
   letters(el, api) {
-    const st = stage(el, 'naserian', 's-grass', 'Naserian');
+    const st = stage(el, 'selam', 's-grass'), S_ = SAY.letters, lang = FIRST[LANG] ? LANG : 'en', list = FIRST[lang];
     let wins = [0, 4, 6][(api.tier || 1) - 1], busy = false, last;
+    const big = l => lang === 'am' ? l : `${l}<small>${l[0].toUpperCase() + l.slice(1)}</small>`;
     function round() {
-      busy = false; st.kerri('think');
-      const target = pickNew(WORDS_EN, last); last = target;
-      const opts = shuffle([target, ...shuffle(WORDS_EN.filter(w => w.w[0] !== target.w[0])).slice(0, wins < 4 ? 1 : 2)]);
+      busy = false; st.lamb('think');
+      const target = pickNew(list, last); last = target;
+      const opts = shuffle([target, ...shuffle(list.filter(w => w.l !== target.l)).slice(0, wins < 4 ? 1 : 2)]);
       st.hud(wins < 4 ? 1 : 2);
-      st.arena.innerHTML = `<div class="big-letter">${target.w[0]}<small>${target.w[0].toUpperCase()}</small></div>
-        <div class="pics">${opts.map(o => `<button class="pic-b" data-w="${o.w}" aria-label="${o.w}">${pic(o.pic)}<span>${o.w}</span></button>`).join('')}</div>
-        <div class="row center"><button class="listen" data-hear>🔊 Hear again</button></div>`;
-      const ask = () => talk([{ en: `Find the picture that starts with the letter ${target.w[0].toUpperCase()}.` }]);
-      st.say(`Which picture starts with <b>${target.w[0]}</b>?`, [{ en: `Which picture starts with the letter ${target.w[0].toUpperCase()}?` }]);
-      el.querySelector('[data-hear]').onclick = ask;
+      st.arena.innerHTML = `<div class="big-letter" lang="${lang}">${big(target.l)}</div>
+        <div class="pics">${opts.map(o => `<button class="pic-b" data-w="${esc(o.w)}" aria-label="${esc(o.w)}">${pic(o.pic)}<span lang="${lang}">${esc(o.w)}</span></button>`).join('')}</div>
+        <div class="row center"><button class="listen" data-hear>${T(BTN.hear)}</button></div>`;
+      const sound = { [lang]: target.l }, ask = [sound, S_.ask];
+      st.say(S_.ask, ask, `<b lang="${lang}">${esc(target.l)}</b>`);
+      el.querySelector('[data-hear]').onclick = () => { hush(); talk(ask); };
       el.querySelectorAll('.pic-b').forEach(b => b.onclick = async () => {
         if (busy) return;
-        if (b.dataset.w !== target.w) { restart(b, 'wiggle'); SND.play('no'); talk([{ en: `That is ${b.dataset.w}. ${b.dataset.w} starts with ${b.dataset.w[0].toUpperCase()}.` }]); return; }
-        busy = true; b.classList.add('right'); restart(b, 'hop'); SND.play('cheer'); st.kerri('happy'); burstAt(b); st.win(++wins);
-        api.star(1, `⭐ ${target.w[0]} for ${target.w}!`); api.played(); api.bump('readers', 8, 'reader');
-        await st.say(`Yes! <b>${target.w[0]}</b> is for <b>${target.w}</b>.`, [{ en: `Yes! ${target.w[0].toUpperCase()} is for ${target.w}.` }]);
+        if (b.dataset.w !== target.w) { restart(b, 'wiggle'); SND.play('no'); talk([{ [lang]: b.dataset.w }, S_.wrong, sound]); return; }
+        busy = true; b.classList.add('right'); restart(b, 'hop'); SND.play('cheer'); st.lamb('happy'); burstAt(b); st.win(++wins);
+        api.star(1, `⭐ ${target.l} · ${target.w}`); api.played(); api.bump('readers', 8, 'reader');
+        await st.say(S_.win, [sound, { [lang]: target.w }, S_.win], `<b lang="${lang}">${esc(target.l)} · ${esc(target.w)}</b>`);
         if (st.live()) round();
       });
     }
     round();
   },
 
-  // ---------- 12. Mama's Firewood: make numbers with bundles of ten and single sticks ----------
-  // CBE: Mathematical Activities, Grade 2-3, place value (tens and ones).
+  // ---------- 12. Tens and Ones: make numbers with bundles of ten eucalyptus sticks and single sticks ----------
   firewood(el, api) {
-    const st = stage(el, 'mama', 's-home', 'Yeyo (Mama)');
+    const st = stage(el, 'mama', 's-home'), S_ = SAY.firewood;
     let wins = [0, 3, 6][(api.tier || 1) - 1], busy = false;
     function round() {
-      busy = false; st.kerri('think');
-      const max = wins < 3 ? 29 : wins < 6 ? 59 : 99, n = rnd(11, max), T = Math.floor(n / 10), O = n % 10;
+      busy = false; st.lamb('think');
+      const max = wins < 3 ? 29 : wins < 6 ? 59 : 99, n = rnd(11, max), nT = Math.floor(n / 10), nO = n % 10;
       let tens = 0, ones = 0;
       st.hud(max === 29 ? 1 : max === 59 ? 2 : 3);
       st.arena.innerHTML = `<div class="target-num">${n}</div>
-        <div class="wood"><div class="wood-col"><b>Tens · Makumi</b><div class="bundles" data-tens></div></div><div class="wood-col"><b>Ones · Mamoja</b><div class="sticks" data-ones></div></div></div>
-        <div class="row center"><button class="btn alt" data-add10>➕ Bundle of 10</button><button class="btn alt" data-add1>➕ 1 stick</button><button class="btn alt" data-clear>↩ Start again</button></div>
-        <h3 class="center">You have: <span data-have>0</span></h3>
-        <div class="row center"><button class="btn big" data-done>✅ Give Mama the firewood</button></div>`;
-      st.say(`Mama needs <b>${n}</b> sticks for the fire. Use bundles of ten and single sticks.`, [{ en: `Mama needs ${n} sticks for the fire.` }, { sw: `Vijiti ${swNum(n)}.` }]);
+        <div class="wood"><div class="wood-col"><b>${T(BTN.tens)}</b><div class="bundles" data-tens></div></div><div class="wood-col"><b>${T(BTN.ones)}</b><div class="sticks" data-ones></div></div></div>
+        <div class="row center"><button class="btn alt" data-add10>${T(BTN.add10)}</button><button class="btn alt" data-add1>${T(BTN.add1)}</button><button class="btn alt" data-clear>${T(BTN.restart)}</button></div>
+        <h3 class="center">${T(BTN.have)} <span data-have>0</span></h3>
+        <div class="row center"><button class="btn big" data-done>${T(BTN.give)}</button></div>`;
+      st.say(S_.need, undefined, `<b style="font-size:1.6em">${n}</b>`);
       const B = el.querySelector('[data-tens]'), Os = el.querySelector('[data-ones]');
-      const upd = () => { el.querySelector('[data-have]').textContent = `${tens} tens + ${ones} ones = ${tens * 10 + ones}`; };
-      el.querySelector('[data-add10]').onclick = () => { if (busy || tens >= 9) return; tens++; B.insertAdjacentHTML('beforeend', `<span class="bundle drop-in">${BUNDLE}</span>`); SND.play('brick'); upd(); };
+      const upd = () => { el.querySelector('[data-have]').textContent = `${tens} × 10 + ${ones} = ${tens * 10 + ones}`; };
+      el.querySelector('[data-add10]').onclick = () => { if (busy || tens >= 9) return; tens++; B.insertAdjacentHTML('beforeend', `<span class="bundle drop-in">${BUNDLE}</span>`); SND.play('tap'); upd(); };
       el.querySelector('[data-add1]').onclick = () => { if (busy || ones >= 9) return; ones++; Os.insertAdjacentHTML('beforeend', `<span class="stick drop-in">${STICK}</span>`); SND.play('tap'); upd(); };
       el.querySelector('[data-clear]').onclick = () => { if (busy) return; tens = ones = 0; B.innerHTML = Os.innerHTML = ''; upd(); SND.play('whoosh'); };
       el.querySelector('[data-done]').onclick = async () => {
         if (busy) return;
-        if (tens === T && ones === O) {
-          busy = true; SND.play('cheer'); st.kerri('happy'); burstAt(el.querySelector('.wood')); st.win(++wins);
+        const sum = `<b>${n} = ${nT} × 10 + ${nO}</b>`;
+        if (tens === nT && ones === nO) {
+          busy = true; SND.play('cheer'); st.lamb('happy'); burstAt(el.querySelector('.wood')); st.win(++wins);
           el.querySelectorAll('.bundle, .stick').forEach((x, i) => { x.style.animationDelay = i * 40 + 'ms'; restart(x, 'hop'); });
-          api.star(1, `⭐ ${T} tens and ${O} ones make ${n}!`); api.played(); api.bump('counters', 8, 'counter');
-          await st.say(`<b>Sidai oleng!</b> ${T} tens and ${O} ones make <b>${n}</b>. ${swNum(n)}!`, [{ maa: 'good' }, { en: `${T} tens and ${O} ones make ${n}.` }, { sw: swNum(n) }]);
+          api.star(1, `⭐ ${n} = ${nT} × 10 + ${nO}`); api.played(); api.bump('counters', 8, 'counter');
+          await st.say(S_.win, undefined, '<br>' + sum);
           if (st.live()) round();
         } else {
           SND.play('no'); restart(el.querySelector('[data-done]'), 'wiggle');
-          const have = tens * 10 + ones;
-          st.say(have < n ? `Not enough yet. ${n} is <b>${T}</b> tens and <b>${O}</b> ones.` : `Too many sticks! ${n} is <b>${T}</b> tens and <b>${O}</b> ones.`, [{ en: `${n} is ${T} tens and ${O} ones.` }]);
+          st.say(tens * 10 + ones < n ? S_.short : S_.over, undefined, '<br>' + sum);
         }
       };
       upd();
@@ -757,46 +983,45 @@ const GAME_MOUNT = {
   },
 
   // ---------- 13. The Herd Comes and Goes: add and take away ----------
-  // CBE: Mathematical Activities, Grade 1-2, addition and subtraction within 10, then 20.
   herd(el, api) {
-    const st = stage(el, 'naserian', 's-dusk', 'Naserian');
+    const st = stage(el, 'obsa', 's-dusk'), S_ = SAY.herd;
     let wins = [0, 3, 5][(api.tier || 1) - 1], busy = false;
-    const COWS = ['#8d5524', '#f2efe6', '#2b1d16', '#c1592c', '#9e9e9e'];
+    const COWS = COATS.map(c => c.c);
     async function round() {
-      busy = true; st.kerri('think');
+      busy = true; st.lamb('think');
       const max = wins < 5 ? 10 : 20, add = Math.random() < .5;
       const a = add ? rnd(1, max - 2) : rnd(3, max), b = add ? rnd(1, Math.min(9, max - a)) : rnd(1, Math.min(9, a - 1)), ans = add ? a + b : a - b;
       st.hud(max === 10 ? 1 : 2);
-      st.arena.innerHTML = `<div class="field"><div class="boma-fence"></div><div class="herd small-herd" data-h></div></div>
+      st.arena.innerHTML = `<div class="field">${FENCE}<div class="herd small-herd" data-h></div></div>
         <div class="sum-line" data-sum></div><div class="choices" data-c></div>`;
-      const H = el.querySelector('[data-h]');
-      const addCow = i => { H.insertAdjacentHTML('beforeend', `<span class="hc drop-in">${cowImg(COWS[i % COWS.length])}</span>`); };
-      for (let i = 0; i < a; i++) addCow(i);
-      st.say(`There are <b>${a}</b> cows in the boma.`, [{ en: `There are ${a} cows in the boma.` }, ...(a <= 10 ? [{ maa: 'n' + a }] : [])]);
-      await wait(2200); if (!st.live()) return;
+      const H = el.querySelector('[data-h]'), sumEl = el.querySelector('[data-sum]');
+      for (let i = 0; i < a; i++) H.insertAdjacentHTML('beforeend', `<span class="hc drop-in">${cowImg(COWS[i % COWS.length])}</span>`);
+      sumEl.innerHTML = `${a}`;
+      st.say(S_.count, [S_.count, { word: 'n' + a }], `<b>${a}</b>`);
+      await wait(2600); if (!st.live()) return;
       if (add) {
-        st.say(`<b>${b}</b> more cows come home!`, [{ en: `${b} more cows come home!` }]);
+        st.say(S_.come, undefined, `<b>+ ${b}</b>`); sumEl.innerHTML = `${a} + ${b}`;
         for (let i = 0; i < b; i++) { if (!st.live()) return; H.insertAdjacentHTML('beforeend', `<span class="hc walk-in-h">${cowImg(COWS[(a + i) % COWS.length])}</span>`); SND.play('bell'); await wait(350); }
       } else {
-        st.say(`<b>${b}</b> cows go to the river to drink.`, [{ en: `${b} cows go to the river to drink.` }]);
+        st.say(S_.go, undefined, `<b>− ${b}</b>`); sumEl.innerHTML = `${a} − ${b}`;
         const all = [...H.children];
-        for (let i = 0; i < b; i++) { if (!st.live()) return; const c = all[all.length - 1 - i]; c.classList.add('walk-out-h'); SND.play('moo'); await wait(380); }
+        for (let i = 0; i < b; i++) { if (!st.live()) return; all[all.length - 1 - i].classList.add('walk-out-h'); SND.play('moo'); await wait(380); }
         await wait(500); all.slice(-b).forEach(c => c.remove());
       }
       if (!st.live()) return;
-      el.querySelector('[data-sum]').innerHTML = `${a} ${add ? '+' : '−'} ${b} = <b>?</b>`;
-      st.say('How many cows are in the boma now?', [{ en: 'How many cows are in the boma now?' }]);
+      sumEl.innerHTML = `${a} ${add ? '+' : '−'} ${b} = <b>?</b>`;
+      st.say(S_.ask);
       const opts = shuffle([ans, ...shuffle([ans - 2, ans - 1, ans + 1, ans + 2].filter(v => v >= 0 && v <= 20)).slice(0, 2)]);
       const C = el.querySelector('[data-c]');
       C.innerHTML = opts.map(o => `<button class="pop" data-n="${o}">${o}</button>`).join('');
       busy = false;
       C.querySelectorAll('button').forEach(btn => btn.onclick = async () => {
         if (busy) return;
-        if (+btn.dataset.n !== ans) { restart(btn, 'wiggle'); SND.play('no'); talk([{ en: 'Count the cows again.' }]); return; }
-        busy = true; el.querySelector('[data-sum]').innerHTML = `${a} ${add ? '+' : '−'} ${b} = <b>${ans}</b>`;
-        SND.play('cheer'); st.kerri('happy'); burstAt(btn); st.win(++wins);
-        api.star(1, `⭐ ${a} ${add ? '+' : '-'} ${b} = ${ans}`); api.played(); api.bump('counters', 8, 'counter');
-        await st.say(`<b>Sidai oleng!</b> ${a} ${add ? 'plus' : 'take away'} ${b} is <b>${ans}</b>.`, [{ maa: 'good' }, { en: `${a} ${add ? 'plus' : 'take away'} ${b} is ${ans}.` }]);
+        if (+btn.dataset.n !== ans) { restart(btn, 'wiggle'); SND.play('no'); st.say(S_.again); return; }
+        busy = true; sumEl.innerHTML = `${a} ${add ? '+' : '−'} ${b} = <b>${ans}</b>`;
+        SND.play('cheer'); st.lamb('happy'); burstAt(btn); st.win(++wins);
+        api.star(1, `⭐ ${a} ${add ? '+' : '−'} ${b} = ${ans}`); api.played(); api.bump('counters', 8, 'counter');
+        await st.say(S_.win, [{ word: 'n' + ans }, S_.win], numShow(ans));
         if (st.live()) round();
       });
     }
@@ -807,40 +1032,80 @@ const GAME_MOUNT = {
 // ---------- Art for the Mama games (same outlined explainer style) ----------
 const p3d = (src, alt = '') => `<img class="p3d" src="assets/${src}.webp" alt="${alt}" decoding="async" draggable="false">`;
 // 3D renders (tools/props3d.js): harvest items, baskets, drums.
-const HARVEST = { bean: { t: 'beans', svg: p3d('hv-bean') }, maize: { t: 'maize', svg: p3d('hv-maize') }, stone: { t: 'stones', svg: p3d('hv-stone') } };
-const basketSVG = k => p3d('basket-' + k, HARVEST[k].t + ' basket');
-const drumSVG = k => p3d('drum-' + k, k === 'L' ? 'low drum' : 'high drum');// ---------- Words and pictures for the CBE games (things a child in the Maasai Mara sees every day) ----------
-// Kiswahili words split into syllables (silabi), as taught in Grade 1 Kiswahili.
-const WORDS_SW = [
-  { w: 'mama', s: ['ma', 'ma'], en: 'mother', pic: 'mama' }, { w: 'baba', s: ['ba', 'ba'], en: 'father', pic: 'baba' },
-  { w: 'maji', s: ['ma', 'ji'], en: 'water', pic: 'water' }, { w: 'jua', s: ['ju', 'a'], en: 'sun', pic: 'sun' },
-  { w: 'moto', s: ['mo', 'to'], en: 'fire', pic: 'fire' }, { w: 'shuka', s: ['shu', 'ka'], en: 'shuka cloth', pic: 'shuka' },
-  { w: 'ngoma', s: ['ngo', 'ma'], en: 'drum', pic: 'drum' }, { w: 'mbuzi', s: ['mbu', 'zi'], en: 'goat', pic: 'goat' },
-  { w: 'tofali', s: ['to', 'fa', 'li'], en: 'brick', pic: 'brick' }, { w: 'mahindi', s: ['ma', 'hi', 'ndi'], en: 'maize', pic: 'maize' },
-  { w: 'shanga', s: ['sha', 'nga'], en: 'beads', pic: 'beads' }, { w: 'kikombe', s: ['ki', 'ko', 'mbe'], en: 'cup', pic: 'cup' },
-];
-// English words for letter sounds.
-const WORDS_EN = [
-  { w: 'cow', pic: 'cow' }, { w: 'goat', pic: 'goat' }, { w: 'hut', pic: 'hut' }, { w: 'tree', pic: 'tree' },
-  { w: 'drum', pic: 'drum' }, { w: 'maize', pic: 'maize' }, { w: 'beads', pic: 'beads' }, { w: 'sun', pic: 'sun' },
-  { w: 'water', pic: 'water' }, { w: 'fire', pic: 'fire' }, { w: 'cup', pic: 'cup' }, { w: 'lamb', pic: 'lamb' },
-];
-// Swahili number words up to 99, for read-aloud.
-function swNum(n) {
-  const one = ['', 'moja', 'mbili', 'tatu', 'nne', 'tano', 'sita', 'saba', 'nane', 'tisa'];
-  const ten = ['', 'kumi', 'ishirini', 'thelathini', 'arobaini', 'hamsini', 'sitini', 'sabini', 'themanini', 'tisini'];
-  const t = Math.floor(n / 10), o = n % 10;
-  return t ? ten[t] + (o ? ' na ' + one[o] : '') : one[o];
-}
+const HARVEST = { bean: { t: L('beans', 'ባቄላ', 'baaqelaa'), svg: p3d('hv-bean') }, maize: { t: L('maize', 'በቆሎ', 'boqqolloo'), svg: p3d('hv-maize') }, stone: { t: L('stones', 'ድንጋዮች', 'dhagaa'), svg: p3d('hv-stone') } };
+const basketSVG = k => p3d('basket-' + k, '');
+const drumSVG = k => p3d('drum-' + k, '');
+
+// ---------- Words and pictures for the literacy games, one list per script ----------
+// am: fidel syllables (ቤ+ት = ቤት). Gemination is not written, so audio carries it.
+// om: Qubee letters. Digraphs (ch dh ny ph sh) are one tile; long vowels (aa ee ii oo uu) are one tile;
+//     a doubled consonant is two tiles; the glottal stop ' is its own tile.
+// en: simple English words, one letter per tile.
+const BUILD = {
+  am: [
+    { w: 'ቤት', s: ['ቤ', 'ት'], pic: 'hut' }, { w: 'በግ', s: ['በ', 'ግ'], pic: 'lamb' }, { w: 'ላም', s: ['ላ', 'ም'], pic: 'cow' },
+    { w: 'ውሃ', s: ['ው', 'ሃ'], pic: 'water' }, { w: 'ዛፍ', s: ['ዛ', 'ፍ'], pic: 'tree' }, { w: 'እሳት', s: ['እ', 'ሳ', 'ት'], pic: 'fire' },
+    { w: 'ፀሐይ', s: ['ፀ', 'ሐ', 'ይ'], pic: 'sun' }, { w: 'ፍየል', s: ['ፍ', 'የ', 'ል'], pic: 'goat' }, { w: 'በቆሎ', s: ['በ', 'ቆ', 'ሎ'], pic: 'maize' },
+    { w: 'ከበሮ', s: ['ከ', 'በ', 'ሮ'], pic: 'drum' }, { w: 'እናት', s: ['እ', 'ና', 'ት'], pic: 'mama' }, { w: 'አባት', s: ['አ', 'ባ', 'ት'], pic: 'baba' },
+    { w: 'ኩባያ', s: ['ኩ', 'ባ', 'ያ'], pic: 'cup' },
+  ],
+  om: [
+    { w: 'mana', s: ['m', 'a', 'n', 'a'], pic: 'hut' }, { w: 'aduu', s: ['a', 'd', 'uu'], pic: 'sun' }, { w: 'muka', s: ['m', 'u', 'k', 'a'], pic: 'tree' },
+    { w: "sa'a", s: ['s', 'a', "'", 'a'], pic: 'cow' }, { w: 'hoolaa', s: ['h', 'oo', 'l', 'aa'], pic: 'lamb' }, { w: "re'ee", s: ['r', 'e', "'", 'ee'], pic: 'goat' },
+    { w: 'haadha', s: ['h', 'aa', 'dh', 'a'], pic: 'mama' }, { w: 'abbaa', s: ['a', 'b', 'b', 'aa'], pic: 'baba' }, { w: 'dhagaa', s: ['dh', 'a', 'g', 'aa'], pic: 'stone' },
+    { w: 'bishaan', s: ['b', 'i', 'sh', 'aa', 'n'], pic: 'water' }, { w: 'dibbee', s: ['d', 'i', 'b', 'b', 'ee'], pic: 'drum' }, { w: 'ibidda', s: ['i', 'b', 'i', 'd', 'd', 'a'], pic: 'fire' },
+  ],
+  en: [
+    { w: 'cow', s: ['c', 'o', 'w'], pic: 'cow' }, { w: 'sun', s: ['s', 'u', 'n'], pic: 'sun' }, { w: 'cup', s: ['c', 'u', 'p'], pic: 'cup' },
+    { w: 'hut', s: ['h', 'u', 't'], pic: 'hut' }, { w: 'goat', s: ['g', 'o', 'a', 't'], pic: 'goat' }, { w: 'tree', s: ['t', 'r', 'e', 'e'], pic: 'tree' },
+    { w: 'drum', s: ['d', 'r', 'u', 'm'], pic: 'drum' }, { w: 'fire', s: ['f', 'i', 'r', 'e'], pic: 'fire' }, { w: 'lamb', s: ['l', 'a', 'm', 'b'], pic: 'lamb' },
+  ],
+};
+const EXTRA_TILES = { am: ['ለ', 'መ', 'ሰ', 'ነ', 'ገ', 'ሞ', 'ሉ', 'ዳ'], om: ['t', 'l', 'k', 'ch', 'ny', 'ph', 'o', 'ii', 'r', 'x'], en: ['a', 'b', 'e', 'k', 'm', 's', 'p', 'i'] };
+// First sounds. am: the first-order letter of the word's first syllable row (ላም starts in the ለ row).
+// om: the first Qubee letter, digraphs included. en: the first letter.
+const FIRST = {
+  am: [
+    { w: 'ላም', l: 'ለ', pic: 'cow' }, { w: 'በግ', l: 'በ', pic: 'lamb' }, { w: 'ዛፍ', l: 'ዘ', pic: 'tree' }, { w: 'ፍየል', l: 'ፈ', pic: 'goat' },
+    { w: 'ከበሮ', l: 'ከ', pic: 'drum' }, { w: 'ውሃ', l: 'ወ', pic: 'water' }, { w: 'ፀሐይ', l: 'ፀ', pic: 'sun' }, { w: 'እሳት', l: 'አ', pic: 'fire' },
+    { w: 'ድንጋይ', l: 'ደ', pic: 'stone' }, { w: 'ቤት', l: 'በ', pic: 'hut' },
+  ],
+  om: [
+    { w: 'mana', l: 'm', pic: 'hut' }, { w: 'bishaan', l: 'b', pic: 'water' }, { w: "sa'a", l: 's', pic: 'cow' }, { w: 'hoolaa', l: 'h', pic: 'lamb' },
+    { w: "re'ee", l: 'r', pic: 'goat' }, { w: 'aduu', l: 'a', pic: 'sun' }, { w: 'dibbee', l: 'd', pic: 'drum' }, { w: 'ibidda', l: 'i', pic: 'fire' },
+    { w: 'dhagaa', l: 'dh', pic: 'stone' }, { w: 'muka', l: 'm', pic: 'tree' },
+  ],
+  en: [
+    { w: 'cow', l: 'c', pic: 'cow' }, { w: 'goat', l: 'g', pic: 'goat' }, { w: 'hut', l: 'h', pic: 'hut' }, { w: 'tree', l: 't', pic: 'tree' },
+    { w: 'drum', l: 'd', pic: 'drum' }, { w: 'maize', l: 'm', pic: 'maize' }, { w: 'sun', l: 's', pic: 'sun' }, { w: 'water', l: 'w', pic: 'water' },
+    { w: 'fire', l: 'f', pic: 'fire' }, { w: 'lamb', l: 'l', pic: 'lamb' }, { w: 'cup', l: 'c', pic: 'cup' }, { w: 'stone', l: 's', pic: 'stone' },
+  ],
+};
 const box = (vb, inner) => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
-// Word pictures: 3D renders, plus the 3D cow, Kerri and the cast portraits.
-const PIC3D = { goat: 'pic-goat', hut: 'pic-hut', tree: 'pic-tree', drum: 'drum-L', maize: 'hv-maize', beads: 'pic-beads', sun: 'pic-sun', water: 'pic-water', fire: 'pic-fire', cup: 'pic-cup', shuka: 'pic-shuka', brick: 'pic-brick' };
+// Word pictures: 3D renders, plus the 3D cow, Tibo and the cast portraits.
+const PIC3D = { goat: 'pic-goat', hut: 'pic-hut', tree: 'pic-tree', drum: 'drum-L', maize: 'hv-maize', sun: 'pic-sun', water: 'pic-water', fire: 'pic-fire', cup: 'pic-cup', stone: 'hv-stone' };
 function pic(name) {
   if (name === 'cow') return cowImg('#8d5524');
   if (name === 'lamb') return lambSVG();
-  if (name === 'mama') return AV('mama', 'mama', '#ffe9d6');
-  if (name === 'baba') return AV('man', 'baba', '#e3f2fd');
-  return PIC3D[name] ? p3d(PIC3D[name], name) : '';
+  if (name === 'mama') return AV('mama', '', '#ffe9d6');
+  if (name === 'baba') return AV('man', '', '#e3f2fd');
+  return PIC3D[name] ? p3d(PIC3D[name], '') : '';
 }
 const STICK = p3d('stick');
 const BUNDLE = p3d('bundle');
+
+// ---------- Lines for the voice studio ----------
+// A flat array of every { en, am, om } line the games say, with each game's own list on it as a
+// property (GAME_LINES.copy ...), because the voice studio view groups lines by game.
+// Script words are { am: 'ቤት' } style lines, so each only shows in its own language.
+const GAME_LINES = (() => {
+  const words = lists => Object.entries(lists).flatMap(([k, l]) => [...new Set(l.map(x => x.w))].map(w => ({ [k]: w })));
+  const by = Object.fromEntries(GAMES.map(g => [g.id, Object.values(SAY[g.id] || {})]));
+  by.copy.push(...CAPS.map(c => c.t)); by.beads.push(...CAPS.map(c => c.t));
+  by.colour.push(...CAPS.map(c => c.t), L('white', 'ነጭ', 'adii'), L('black', 'ጥቁር', 'gurraacha'));
+  by.cattle.push(...COATS.map(c => c.t)); by.market.push(...[...ITEMS1, ...ITEMS2].map(i => i.t));
+  by.harvest.push(...Object.values(HARVEST).map(h => h.t));
+  by.silabi.push(...words(BUILD)); by.letters.push(...words(FIRST));
+  return Object.assign([...new Set(Object.values(by).flat())], by);
+})();
+if (typeof window !== 'undefined') window.GAME_LINES = GAME_LINES;

@@ -1,5 +1,5 @@
 # Builds the offline Android app (APK) from the website on every push to main,
-# and publishes it at: https://github.com/atindahhillary/gojo-mana-play/releases/download/app-latest/gojo-mana-play.apk
+# and publishes it at: https://github.com/atindahhillary/gojolearn/releases/download/app-latest/gojolearn.apk
 # Signing key: repository secrets KEYSTORE_B64 (base64 PKCS#12) and KEYSTORE_PASS. The key is never
 # created or stored by this workflow; the build stops if the secrets are missing.
 name: Android APK
@@ -58,9 +58,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk gojo-mana-play.apk
-          ls -la gojo-mana-play.apk
+          cp android/app/build/outputs/apk/release/app-release.apk gojolearn.apk
+          ls -la gojolearn.apk
           gh release view app-latest >/dev/null 2>&1 || gh release create app-latest --target "$GITHUB_SHA" \
             --title "Gojo Mana Play for Android" \
-            --notes "Offline Android app. Download gojo-mana-play.apk, open it on the phone and allow installing from this source. Share it by Bluetooth or Xender, no internet needed."
-          gh release upload app-latest gojo-mana-play.apk --clobber
+            --notes "Offline Android app. Download gojolearn.apk, open it on the phone and allow installing from this source. Share it by Bluetooth or Xender, no internet needed."
+          gh release upload app-latest gojolearn.apk --clobber
