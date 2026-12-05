@@ -25,7 +25,7 @@ import androidx.webkit.WebViewAssetLoader;
 import java.util.Locale;
 
 /**
- * Enkaji Play as an Android app. The whole website ships inside the APK (assets/www),
+ * Gojo Mana Play as an Android app. The whole website ships inside the APK (assets/www),
  * served from a private https origin so storage, IndexedDB and the microphone work.
  * Nothing is loaded from the internet. Android TextToSpeech stands in for the Web Speech API,
  * which Android WebView does not have.
@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         Window w = getWindow();
-        w.setStatusBarColor(Color.parseColor("#B71C1C"));
+        w.setStatusBarColor(Color.parseColor("#1B6E3A"));
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         public boolean speak(String text, String lang, String id) {
             if (!ttsReady) return false;
             android.speech.tts.Voice v = bestVoice(lang);
-            if (v == null) return false; // no East African voice: never fall back to a western one
+            if (v == null) return false;
             tts.setVoice(v);
             tts.setSpeechRate(0.9f);
             return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS;
@@ -120,12 +120,7 @@ public class MainActivity extends Activity {
             Locale l = v.getLocale();
             return l.getDisplayLanguage(Locale.ENGLISH) + (l.getCountry().isEmpty() ? "" : " (" + l.getDisplayCountry(Locale.ENGLISH) + ")");
         }
-        /** True when the phone has a Kenyan English or Swahili voice. */
-        @JavascriptInterface public boolean kenyan() {
-            android.speech.tts.Voice v = ttsReady ? bestVoice("en") : null;
-            return v != null && ("KE".equals(v.getLocale().getCountry()) || "sw".equals(v.getLocale().getLanguage()));
-        }
-        /** Opens the phone's text-to-speech settings so a Swahili or Kenyan voice can be added. */
+        /** Opens the phone's text-to-speech settings so another voice can be added. */
         @JavascriptInterface public void openVoiceSettings() {
             runOnUiThread(() -> {
                 try { startActivity(new android.content.Intent("com.android.settings.TTS_SETTINGS")); }
@@ -137,15 +132,14 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Kenyan accent first. English: Kenyan English, then Swahili or East African English. Never a western voice. Swahili: Kenyan Swahili, then any Swahili. Voices that work offline win ties.
+     * Same order as the website (sound.js): Ethiopian English first, then other African English, then any English.
+     * The app only asks for English speech (speak() in app.js). Offline voices win ties.
      */
     private android.speech.tts.Voice bestVoice(String lang) {
         java.util.Set<android.speech.tts.Voice> all;
         try { all = tts.getVoices(); } catch (Exception e) { return null; }
         if (all == null) return null;
-        String[][] order = "sw".equals(lang)
-                ? new String[][]{{"sw", "KE"}, {"sw", ""}}
-                : new String[][]{{"en", "KE"}, {"sw", "KE"}, {"en", "TZ"}, {"en", "UG"}, {"sw", ""}};
+        String[][] order = {{"en", "ET"}, {"en", "KE"}, {"en", "NG"}, {"en", "ZA"}, {"en", "GB"}, {"en", ""}};
         for (String[] want : order) {
             android.speech.tts.Voice best = null;
             for (android.speech.tts.Voice v : all) {

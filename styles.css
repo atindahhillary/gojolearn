@@ -551,3 +551,16 @@ button, .btn, .chip, .lang-b { white-space: normal; line-height: 1.2; text-align
 .stamp img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: linear-gradient(180deg, color-mix(in srgb, var(--sc) 22%, #fff), color-mix(in srgb, var(--sc) 45%, #fff)); border-radius: 2px; }
 .stamp figcaption { font-weight: 700; font-size: .86rem; text-align: center; padding-top: 6px; line-height: 1.25; }
 @media (max-width: 760px) { .stamps { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+/* ===== Phones: keep buttons and the bottom bar clear of the iPhone notch and home bar (viewport-fit=cover) ===== */
+.snd-btn { top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); }
+.install-top { top: calc(18px + env(safe-area-inset-top)); }
+#toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .side { height: calc(70px + env(safe-area-inset-bottom)); padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+  main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .install-top { top: calc(20px + env(safe-area-inset-top)); }
+  #toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+html { -webkit-text-size-adjust: 100%; } button, a { -webkit-tap-highlight-color: transparent; }
