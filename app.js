@@ -6,8 +6,9 @@ const today = () => new Date().toLocaleDateString('sv'); // local YYYY-MM-DD; to
 
 // ---------- Progress (stays in this browser only) ----------
 const DEF = { name: '', stars: 0, badges: [], days: [], played: {}, done: {}, count: {}, screen: {}, missions: {}, budget: 20 };
+const fresh = () => JSON.parse(JSON.stringify(DEF)); // deep copy: S must never share DEF's arrays and objects
 let S;
-try { S = { ...DEF, ...JSON.parse(localStorage.getItem('gojo') || '{}') }; } catch { S = { ...DEF }; }
+try { S = { ...fresh(), ...JSON.parse(localStorage.getItem('gojo') || '{}') }; } catch { S = fresh(); }
 const save = () => { try { localStorage.setItem('gojo', JSON.stringify(S)); } catch {} };
 if (S.lang) LANG = S.lang;
 { const old = 'many' + 'atta'; if (S.done[old]) { S.done['gojo-home'] = (S.done['gojo-home'] || 0) + S.done[old]; delete S.done[old]; } } // activity id renamed in v2
@@ -101,10 +102,12 @@ const SCREEN_ROUTES = ['game', 'story', 'lab'];
 const screenSecs = (d = today()) => (S.screen || {})[d] || 0;
 const screenLeft = () => Math.max(0, (S.budget || 20) * 60 + ((S.extra || {})[today()] || 0) - screenSecs());
 const onScreenRoute = () => { const r = location.hash.split('/')[1] || ''; return SCREEN_ROUTES.includes(r) && !(r === 'lab' && V.lab && V.lab.mode === 'offline'); };
-let moveNudgeAt = 0;
+let moveNudgeAt = 0, lastTick = 0;
 setInterval(() => {
   if (document.hidden) { moveNudgeAt = 0; return; }
   if (!onScreenRoute()) return;
+  if (Date.now() - lastTick > 60000) moveNudgeAt = 0;
+  lastTick = Date.now();
   if (screenLeft() <= 0) { screenBreak(); return; }
   S.screen = S.screen || {}; S.screen[today()] = screenSecs() + 5;
   // Keep only two weeks of minutes.
@@ -120,11 +123,15 @@ const screenMeter = () => { const left = Math.ceil(screenLeft() / 60), all = (S.
   return `<div id="screenMeter" class="screen-meter" role="status" title="${esc(tr('screenLeft'))}"><span>📱 ${tf('minsLeft', { n: left })}</span><i style="--p:${Math.min(100, 100 * left / all)}%"></i></div>`; };
 function grownUpHold(h, ms, done) {
   const down = new Set(); let t;
-  const stop = e => { if (e) down.delete(e.pointerId); clearTimeout(t); t = null; h.classList.remove('holding'); };
+  h.classList.add('hold'); h.style.setProperty('--hold', ms + 'ms');
+  const start = () => { if (t) return; h.classList.add('holding'); t = setTimeout(() => { stop(); done(); }, ms); };
+  const stop = e => { if (e && e.pointerId != null) down.delete(e.pointerId); clearTimeout(t); t = null; h.classList.remove('holding'); };
   h.addEventListener('pointerdown', e => { e.preventDefault(); down.add(e.pointerId);
     if (e.pointerType === 'touch' && down.size < 2) return;
-    if (t) return; h.classList.add('holding'); t = setTimeout(() => { stop(); done(); }, ms); });
+    start(); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+  h.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); start(); } });
+  h.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') stop(); });
   h.addEventListener('contextmenu', e => e.preventDefault());
 }
 // The overlay used for breaks and missions: one at a time.
@@ -287,9 +294,7 @@ document.addEventListener('click', e => {
 const budgetChips = () => `<div class="chips" role="group" aria-label="${esc(tr('budgetT'))}">${BUDGETS.map(b => `<button class="chip big-chip hold" data-budget="${b}" aria-pressed="${(S.budget || 20) === b}">${tf('mins', { n: b })}</button>`).join('')}</div><p class="small mute" style="margin:6px 0 0">✋ ${tr('holdBudget')}</p>`;
 function bindBudget() {
   document.querySelectorAll('[data-budget]').forEach(h => {
-    let t; const start = e => { e.preventDefault(); h.classList.add('holding'); t = setTimeout(() => { S.budget = +h.dataset.budget; save(); toast(`📱 ${tf('mins', { n: S.budget })}`); render(); }, 3000); };
-    const stop = () => { clearTimeout(t); h.classList.remove('holding'); };
-    h.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+    grownUpHold(h, 3000, () => { S.budget = +h.dataset.budget; save(); toast(`📱 ${tf('mins', { n: S.budget })}`); render(); });
     h.addEventListener('click', () => { if (!h.classList.contains('holding')) toast(tr('holdBudget')); });
   });
 }
@@ -444,7 +449,7 @@ V.mission = id => {
   <div class="sec"><h2>${tr('steps')}</h2></div>
   <ol class="steps" style="font-size:1.3rem">${(m.steps || []).map((s, i) => `<li style="--sc:${BRICKS[i % 6].hex}"><span>${esc(T(s))}</span>${voice(s)}</li>`).join('')}</ol>
   ${m.ask ? `<div class="sec"><h2>💬 ${tr('askChild')}</h2></div><div class="card row" style="justify-content:space-between"><p style="font-size:1.25rem;margin:0;flex:1"><b>${esc(T(m.ask))}</b></p>${voice(m.ask)}</div>` : ''}
-  <div class="center" style="margin:26px 0"><button class="btn big" id="weDid" style="font-size:1.5rem;min-height:64px;padding:14px 30px">🎉 ${tr('weDidIt')}</button><p class="small mute">${tr('grownUpTaps')}</p></div>`;
+  <div class="center" style="margin:26px 0"><button class="btn big hold" id="weDid" style="font-size:1.5rem;min-height:64px;padding:14px 30px">🎉 ${tr('weDidIt')}</button><p class="small mute">${tr('grownUpTaps')}</p></div>`;
 };
 V.mission.after = id => { const m = MISSIONS.find(x => x.id === id); if (!m) return; grownUpHold($('#weDid'), 1500, () => { missionDone(m.game, m.id); location.hash = '#/missions'; }); };
 
@@ -539,7 +544,8 @@ V.game.after = id => {
       : `<span class="lvl-bead" style="--bc:${L.bead}"></span> ${tf('beadNeeds', { l: tr(L.t) })}
         <span>📱 ${tf('screenWins', { n, g: LEVEL_GOAL })} <span aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(LEVEL_GOAL - n)}</span></span> ·
         <span>🌍 ${tf('missionsOf', { n: mi, g: tier })} <span aria-hidden="true">${'●'.repeat(mi)}${'○'.repeat(tier - mi)}</span></span>
-        <a href="#/missions/${id}">${tr('gameMissions')} →</a>`;
+        <a href="#/missions/${id}">${tr('gameMissions')} →</a>
+        ${((S.tiers || {})[id] || 0) < tier - 1 ? `<b>${tf('finishFirst', { l: tr(LEVELS[tier - 2].t) })}</b>` : ''}`;
   };
   prog();
   if (screenLeft() <= 0) screenBreak();
@@ -894,7 +900,7 @@ V.lab.after = id => {
     else { sim.innerHTML = `<p class="lab-loading">🌍 ${tr('building3d')}</p>`;
       import('./3d/labs3d.js').then(m => { if (!sim.isConnected) return; if (!m.canRun3D()) return go2d(); sim.innerHTML = ''; m.MOUNT3D[id](sim, api); }).catch(go2d); }
   }
-  if (screenLeft() <= 0) screenBreak();
+  if (screenLeft() <= 0 && V.lab.mode !== 'offline') screenBreak();
   const v2 = $('[data-view2d]'); if (v2) v2.onclick = () => { S.lab2d = !S.lab2d; save(); render(); };
   document.querySelectorAll('[data-pred]').forEach(b => b.onclick = () => { st.pred = +b.dataset.pred; save(); document.querySelectorAll('[data-pred]').forEach(x => x.setAttribute('aria-pressed', x === b)); SND.play('tap'); });
   document.querySelectorAll('[data-self]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.self.split(':').map(Number); st.self[i] = j; save(); document.querySelectorAll(`[data-self^="${i}:"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); SND.play('tap'); });
@@ -984,7 +990,7 @@ V.progress = () => {
 V.progress.after = () => {
   bindBudget();
   // Keeps language, place, budget and screen minutes (so a reset cannot buy more time): only the play record is cleared.
-  $('#reset').onclick = () => { if (confirm(tr('resetQ'))) { S = { ...(window.structuredClone ? structuredClone(DEF) : JSON.parse(JSON.stringify(DEF))), lang: S.lang, setting: S.setting, budget: S.budget, seen: true, screen: S.screen, extra: S.extra, extraUsed: S.extraUsed }; save(); render(); } };
+  $('#reset').onclick = () => { if (confirm(tr('resetQ'))) { S = { ...fresh(), lang: S.lang, setting: S.setting, budget: S.budget, seen: true, screen: S.screen, extra: S.extra, extraUsed: S.extraUsed }; save(); render(); } };
 };
 
 V.notfound = () => `<h1>${tr('notFound')}</h1><a class="btn" href="#/home">${tr('goHome')}</a>`;

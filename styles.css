@@ -520,8 +520,8 @@ img.cow3d { object-fit: contain; }
 .mission-chip:hover, .mission-chip:focus-visible { border-color: var(--eth-green); }
 .mission-chip .mc-ico { font-size: 1.8rem; flex: none; }
 .mission-chip small { display: block; color: #6b5a4c; font-weight: 600; }
-.btn.hold { position: relative; overflow: hidden; touch-action: none; user-select: none; }
-.btn.hold.holding::after { content: ''; position: absolute; inset: 0; background: rgba(27, 110, 58, .35); transform-origin: left; animation: holdfill 3s linear forwards; }
+.hold { position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.hold.holding::after { content: ''; position: absolute; inset: 0; background: rgba(27, 110, 58, .35); transform-origin: left; animation: holdfill var(--hold, 3s) linear forwards; }
 @keyframes holdfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ---------- Ethiopia theme additions ---------- */
