@@ -81,6 +81,28 @@ const bag = () => { const g = Gr(); g.add(new THREE.Mesh(new THREE.BoxGeometry(.
 // Woven milk container with a red leather lid.
 const gorfa = () => { const g = Gr(); g.add(ball(.22, matte('#c9a46a', .9), 0, .22, 0, 1, 1.15, 1)); const lid = new THREE.Mesh(new THREE.ConeGeometry(.1, .14, 16), matte('#8d3b2a', .8)); lid.position.y = .55; g.add(lid); return g; };
 const mat = (w = 3.4, d = 1.1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, .03, d), matte('#c9a46a', .95)); m.position.y = .015; m.receiveShadow = true; return m; };
+// A sheaf of cut teff: thin golden stalks gathered and tied with a twisted straw band, flaring above the tie into
+// fine, drooping seed heads.
+function sheaf() {
+  const g = Gr(), stalk = matte('#c9a24a', .8), head = matte('#a8743a', .85), tie = matte('#8a6a32', .9), up = new THREE.Vector3(0, 1, 0);
+  const seg = (a, b, r, m) => { const d = b.clone().sub(a), L = d.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(r * .75, r, L, 5), m);
+    c.position.copy(a).add(b).multiplyScalar(.5); c.quaternion.setFromUnitVectors(up, d.normalize()); c.castShadow = true; return c; };
+  const N = 70;
+  for (let i = 0; i < N; i++) {
+    const a = i * 2.39996, k = Math.sqrt((i + .5) / N), w = .9 + .2 * Math.sin(i * 7.3);
+    const base = new THREE.Vector3(Math.cos(a) * .14 * k, 0, Math.sin(a) * .14 * k);
+    const knot = new THREE.Vector3(Math.cos(a) * .045 * k, .42, Math.sin(a) * .045 * k);
+    const top = new THREE.Vector3(Math.cos(a) * .32 * k * w, .98 + .1 * Math.sin(i * 3.1) - .12 * k, Math.sin(a) * .32 * k * w);
+    g.add(seg(base, knot, .009, stalk), seg(knot, top, .008, stalk));
+    // the seed head: a loose spray that bends outwards and down
+    const out = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)); let prev = top;
+    for (let j = 1; j <= 5; j++) { const nxt = top.clone().addScaledVector(out, .05 * j * (.5 + k)).add(new THREE.Vector3(0, .05 * j - .018 * j * j, 0));
+      g.add(seg(prev, nxt, .005, head)); if (j > 1) g.add(ball(.014, head, nxt.x, nxt.y, nxt.z, 1, 1.6, 1)); prev = nxt; }
+  }
+  // twisted straw tie, wound twice
+  for (const [y, r] of [[.4, .07], [.45, .066]]) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .014, 8, 36), tie); t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t); }
+  return g;
+}
 const injeraDisc = (r = .5) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .025, 40), matte('#cdb08a', 1)); m.castShadow = true; return m; };
 const RY = ['#D7141A', '#FCDD09', '#D7141A', '#FCDD09'];
 // Sitting or kneeling on the ground.
@@ -168,13 +190,13 @@ export const PAGES = C => ({
     ['dawn', (s, A) => { s.add(at(field(), 0, 0, -.5)); for (const [x, z] of [[4, -6], [6, -7], [8, -6]]) s.add(at(eucalyptus(1.2), x, 0, z)); s.add(at(cow('#9a5a2a'), 4.6, 0, -2.4, .7, -1.2)); s.add(at(cow('#efe9dd'), 5.6, 0, -2.8, .7, -1.3));
       who2(s, C.man, -.6, .6, hold, .2, 1.3, basket()); who2(s, C.girl, 1.2, .8, wave, -.1, 1.1); }],
     ['day', (s, A) => { s.add(rain()); s.add(at(ball(1, matte('#3e2a1c', 1), 0, 0, 0, 1.6, .05, 1), -.4, 0, 1.2)); s.add(at(maize(.3, false), -.4, 0, 1.2)); s.add(at(hut(), 3.6, 0, -1, 1.4)); who2(s, C.girl, 3.2, .8, rest, -.3, 1.1); }],
-    ['day', (s, A) => { s.add(at(teff(10, 4, true), 0, 0, -1.5)); who2(s, C.man, -1.2, 1, hold, .2, 1.3, teff(.4, .25, true)); who2(s, C.girl, .6, 1.3, wave, 0, 1.1); who2(s, C.mama, 2.4, 1, rest, -.2); }],
+    ['day', (s, A) => { s.add(at(teff(10, 4, true), 0, 0, -1.5)); { const sh = at(sheaf(), .38, 0, 0, .7); sh.rotation.z = Math.PI / 2; const arm = new THREE.Group(); arm.add(sh); who2(s, C.man, -1.2, 1, hold, .2, 1.3, arm); } s.add(at(sheaf(), 3.7, 0, 1.7, 1.2, .4)); s.add(at(sheaf(), -3.3, 0, 1.9, 1.1, 1.3)); who2(s, C.girl, .6, 1.3, wave, 0, 1.1); who2(s, C.mama, 2.4, 1, rest, -.2); }],
     ['day', (s, A) => { s.add(at(hut(), 4.8, 0, -2.8, 1.2)); s.add(at(fire(), .2, 0, .9, .7)); s.add(at(mitad(true), .2, 0, .9, 1.4)); s.add(at(jebena(), 3.2, 0, 1.3, .9));
       who2(s, C.mama, -1.3, .3, point, .5); who2(s, C.man, 1.8, .2, hold, -.4, 1.3, injeraDisc(.45)); who2(s, C.girl, -3, 1.0, kneel, .5, 1.1); }],
     ['sunset', (s, A) => { s.add(at(mat(7.6, 1.2), .3, 0, 1.6)); const xs = [-2.5, -.63, 1.25, 3.13];
       { const b = Gr(); b.add(ball(.32, matte('#8d5a2b', .7), 0, .12, 0, 1, .45, 1)); for (let i = 0; i < 30; i++) b.add(ball(.025, gloss('#c9a46a'), Math.cos(i * 2.4) * .15 * Math.sqrt(i / 30), .22, Math.sin(i * 2.4) * .15 * Math.sqrt(i / 30))); s.add(at(b, xs[0], 0, 1.6, 1.9)); }
       { const pot = Gr(), pm = new THREE.Mesh(new THREE.CylinderGeometry(.28, .2, .4, 24), matte('#b5643c', .8)); pm.position.y = .2; pot.add(pm); pot.add(at(maize(.25, false), 0, .4, 0)); s.add(at(pot, xs[1], 0, 1.6, 1.5)); }
-      s.add(at(teff(.6, .4, true), xs[2], 0, 1.6, 2.2)); { const st = new THREE.Mesh(new THREE.CylinderGeometry(.42, .5, .3, 32), matte('#c99a55', .9)); st.position.set(xs[3], .15, 1.6); s.add(st); s.add(at(injeraDisc(.6), xs[3], .32, 1.6)); }
+      s.add(at(sheaf(), xs[2], 0, 1.6, 1.25, .3)); { const st = new THREE.Mesh(new THREE.CylinderGeometry(.42, .5, .3, 32), matte('#c99a55', .9)); st.position.set(xs[3], .15, 1.6); s.add(st); s.add(at(injeraDisc(.6), xs[3], .32, 1.6)); }
       for (let i = 0; i < 4; i++) s.add(at(counter('pebble'), -3.4 + i * .3, .02, 2.3, 1.6, i));
       who2(s, C.girl, .3, -1.2, point, .1, 1.0); who2(s, C.boy, 2.2, -1.2, point, -.1, 1.0); }],
   ],
