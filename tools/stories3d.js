@@ -103,6 +103,31 @@ function sheaf() {
   for (const [y, r] of [[.4, .07], [.45, .066]]) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .014, 8, 36), tie); t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t); }
   return g;
 }
+// A standing teff field: clumps of thin stalks with fine seed heads that bend over, like the sheaf before it is cut.
+// Drawn with two instanced meshes so a whole field of stalks stays cheap to render.
+function teffField(w = 10, d = 4, ripe = true, plants = 900) {
+  const rnd = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const stalkM = matte(ripe ? '#c9a24a' : '#7fae4a', .8), headM = matte(ripe ? '#a8743a' : '#9cbf5a', .85);
+  const segs = [], beads = [], up = new THREE.Vector3(0, 1, 0);
+  const seg = (a, b, r) => segs.push([a, b, r]);
+  for (let i = 0; i < plants; i++) {
+    const px = (rnd(i, 1) - .5) * w, pz = (rnd(i, 2) - .5) * d, h = (ripe ? .8 : .55) + rnd(i, 3) * .25;
+    for (let k = 0; k < 5; k++) {
+      const a = rnd(i, 4 + k) * 6.283, lean = .06 + rnd(i, 9 + k) * .1, out = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      const base = new THREE.Vector3(px + out.x * .02, 0, pz + out.z * .02), top = base.clone().addScaledVector(out, lean).setY(h * (.85 + .15 * rnd(i, 14 + k)));
+      seg(base, top, .007);
+      let prev = top; const droop = ripe ? .03 : .012;
+      for (let j = 1; j <= 4; j++) { const nxt = top.clone().addScaledVector(out, .045 * j).add(new THREE.Vector3(0, .04 * j - droop * j * j, 0)); seg(prev, nxt, .0045); if (j > 1) beads.push(nxt); prev = nxt; }
+    }
+  }
+  const g = Gr(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  const stalks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 4), stalkM, segs.length);
+  segs.forEach(([a, b, r], i) => { const dv = b.clone().sub(a), L = dv.length(); q.setFromUnitVectors(up, dv.normalize()); stalks.setMatrixAt(i, m4.compose(v.copy(a).add(b).multiplyScalar(.5), q, sc.set(r, L, r))); });
+  const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 4), headM, beads.length);
+  beads.forEach((b, i) => heads.setMatrixAt(i, m4.compose(b, q.identity(), sc.set(.012, .02, .012))));
+  for (const im of [stalks, heads]) { im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true; g.add(im); }
+  return g;
+}
 const injeraDisc = (r = .5) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .025, 40), matte('#cdb08a', 1)); m.castShadow = true; return m; };
 const RY = ['#D7141A', '#FCDD09', '#D7141A', '#FCDD09'];
 // Sitting or kneeling on the ground.
@@ -180,7 +205,7 @@ export const PAGES = C => ({
       who2(s, C.girl, -2.2, .6, hold, .3, 1.3, at(counter('bean'), 0, 0, 0, 1)); who2(s, C.koko, .9, -.5, point, -.2); s.add(at(RYM(), 4.4, 0, -.6, .8)); }],
   ],
   'teff-seed': [
-    ['day', (s, A) => { s.add(at(teff(6, 2, false), 0, 0, -2.5));
+    ['day', (s, A) => { s.add(at(teffField(7, 2.5, false, 450), 0, 0, -2.5));
       const hand = Gr(), sk = matte('#8a5030', .6); hand.add(ball(.42, sk, 0, 0, 0, 1, .32, 1.1));
       for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .32, 6, 12), sk); f.position.set(-.27 + i * .18, .02, -.55); f.rotation.x = Math.PI / 2 - .3; hand.add(f); }
       const th = new THREE.Mesh(new THREE.CapsuleGeometry(.08, .26, 6, 12), sk); th.position.set(.48, .02, -.05); th.rotation.set(Math.PI / 2, 0, .9); hand.add(th);
@@ -190,7 +215,7 @@ export const PAGES = C => ({
     ['dawn', (s, A) => { s.add(at(field(), 0, 0, -.5)); for (const [x, z] of [[4, -6], [6, -7], [8, -6]]) s.add(at(eucalyptus(1.2), x, 0, z)); s.add(at(cow('#9a5a2a'), 4.6, 0, -2.4, .7, -1.2)); s.add(at(cow('#efe9dd'), 5.6, 0, -2.8, .7, -1.3));
       who2(s, C.man, -.6, .6, hold, .2, 1.3, basket()); who2(s, C.girl, 1.2, .8, wave, -.1, 1.1); }],
     ['day', (s, A) => { s.add(rain()); s.add(at(ball(1, matte('#3e2a1c', 1), 0, 0, 0, 1.6, .05, 1), -.4, 0, 1.2)); s.add(at(maize(.3, false), -.4, 0, 1.2)); s.add(at(hut(), 3.6, 0, -1, 1.4)); who2(s, C.girl, 3.2, .8, rest, -.3, 1.1); }],
-    ['day', (s, A) => { s.add(at(teff(10, 4, true), 0, 0, -1.5)); { const sh = at(sheaf(), .38, 0, 0, .7); sh.rotation.z = Math.PI / 2; const arm = new THREE.Group(); arm.add(sh); who2(s, C.man, -1.2, 1, hold, .2, 1.3, arm); } s.add(at(sheaf(), 3.7, 0, 1.7, 1.2, .4)); s.add(at(sheaf(), -3.3, 0, 1.9, 1.1, 1.3)); who2(s, C.girl, .6, 1.3, wave, 0, 1.1); who2(s, C.mama, 2.4, 1, rest, -.2); }],
+    ['day', (s, A) => { s.add(at(teffField(13, 4.5, true, 1100), 0, 0, -1.4)); { const sh = at(sheaf(), .38, 0, 0, .7); sh.rotation.z = Math.PI / 2; const arm = new THREE.Group(); arm.add(sh); who2(s, C.man, -1.2, 1, hold, .2, 1.3, arm); } s.add(at(sheaf(), 3.7, 0, 1.7, 1.2, .4)); s.add(at(sheaf(), -3.3, 0, 1.9, 1.1, 1.3)); who2(s, C.girl, .6, 1.3, wave, 0, 1.1); who2(s, C.mama, 2.4, 1, rest, -.2); }],
     ['day', (s, A) => { s.add(at(hut(), 4.8, 0, -2.8, 1.2)); s.add(at(fire(), .2, 0, .9, .7)); s.add(at(mitad(true), .2, 0, .9, 1.4)); s.add(at(jebena(), 3.2, 0, 1.3, .9));
       who2(s, C.mama, -1.3, .3, point, .5); who2(s, C.man, 1.8, .2, hold, -.4, 1.3, injeraDisc(.45)); who2(s, C.girl, -3, 1.0, kneel, .5, 1.1); }],
     ['sunset', (s, A) => { s.add(at(mat(7.6, 1.2), .3, 0, 1.6)); const xs = [-2.5, -.63, 1.25, 3.13];
