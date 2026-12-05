@@ -10,7 +10,10 @@ const LANGS = [
   { k: 'am', name: 'አማርኛ', short: 'አማ' },
   { k: 'en', name: 'English', short: 'Eng' },
 ];
-let LANG = (() => { try { return JSON.parse(localStorage.getItem('gojo') || '{}').lang || null; } catch { return null; } })();
+// No language gate: a first visit opens the landing page in the phone's language (Amharic or Afaan Oromoo), else English.
+// The language buttons on the landing page and in the menu switch it at any time.
+const phoneLang = () => { const l = (typeof navigator !== 'undefined' && navigator.language || '').slice(0, 2); return l === 'am' || l === 'om' ? l : 'en'; };
+let LANG = (() => { try { return JSON.parse(localStorage.getItem('gojo') || '{}').lang || phoneLang(); } catch { return phoneLang(); } })();
 const T = x => x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? (x[LANG || 'en'] ?? x.en ?? '') : x;
 const tr = k => UI[k] ? T(UI[k]) : k;
 // Fill {n}-style holes: tf('winsLeft', { n: 3 }).

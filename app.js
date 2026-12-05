@@ -303,9 +303,6 @@ const ORIGINS = [['stele', 'icStele'], ['lalibela', 'icLalibela'], ['simien', 'i
 const STAMP_COLS = ['orange', 'sky', 'olive', 'rust', 'blue', 'red', 'yellow', 'green'];
 const APK_URL = 'https://github.com/atindahhillary/gojolearn/releases/download/app-latest/gojolearn.apk';
 V.welcome = () => {
-  // First visit: nothing else until the family picks a language. The heading shows all three at once.
-  if (!LANG) return `<section class="card center" style="max-width:760px;margin:24px auto;padding:28px">${lambSVG()}
-    <h1>${LANGS.map(l => `<span lang="${l.k}" style="display:block">${esc(UI.chooseLang[l.k])}</span>`).join('')}</h1>${langBar('big')}</section>`;
   const hero = `<img class="hero3d" src="assets/hero-family.webp" width="880" height="620" alt="${esc(tr('heroAlt'))}" decoding="async">`;
   const who = [
     ['girl', '#e1f5fe', 'forKids', 'forKidsP', '#/games', 'playNow'],
@@ -998,7 +995,7 @@ function render() {
   // No language yet: the welcome page shows the language picker before anything else.
   // New visitors land on the welcome page; returning visitors go straight to Home.
   const [, r0 = 'home', arg] = (location.hash || (S.seen ? '#/home' : '#/welcome')).split('/');
-  const r = LANG ? r0 : 'welcome';
+  const r = r0;
   const view = V[r] && r !== 'notfound' ? V[r] : V.notfound;
   $('#view').innerHTML = view(arg);
   view.after && view.after(arg);

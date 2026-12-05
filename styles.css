@@ -555,7 +555,8 @@ button, .btn, .chip, .lang-b { white-space: normal; line-height: 1.2; text-align
 /* ===== Phones: keep buttons and the bottom bar clear of the iPhone notch and home bar (viewport-fit=cover) ===== */
 .snd-btn { top: calc(18px + env(safe-area-inset-top)); right: calc(18px + env(safe-area-inset-right)); }
 .install-top { top: calc(18px + env(safe-area-inset-top)); }
-#toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+#toast { bottom: calc(24px + env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: transform .3s, opacity .3s; }
+#toast.show { opacity: 1; } /* hidden toast must not peek out above the phone menu */
 @media (max-width: 760px) {
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .side { height: calc(70px + env(safe-area-inset-bottom)); padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
