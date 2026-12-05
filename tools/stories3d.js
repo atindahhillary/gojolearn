@@ -1,6 +1,6 @@
-// The 19 story pages as 3D scenes (tools only). Each page builds its world, poses the cast, and records
+// The 23 story pages as 3D scenes (tools only). Each page builds its world, poses the cast, and records
 // "anchors": points projected to the 800x450 story frame, so art.js can place labels, marks and arrows on top.
-import { THREE, person, rest, wave, point, hold, ball, matte, gloss, brick, BRICK_COLS, cow, hut, acacia, boma, river, fire, maize, rain, seed, soil, beadRing, eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel, amba, daisies, well } from '../3d/cast3d.js';
+import { THREE, person, rest, wave, point, hold, ball, matte, gloss, brick, BRICK_COLS, cow, hut, acacia, boma, river, fire, maize, rain, seed, soil, beadRing, eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel, amba, daisies, well, gebeta, lamb, goat } from '../3d/cast3d.js';
 
 const SKIES = {
   // Bright nursery-cartoon skies over green Ethiopian highlands after the rains.
@@ -49,80 +49,51 @@ export { eucalyptus, enset, coffeeShrub, teff, jebena, coffeeTray, mesob, camel,
 const at = (obj, x, y, z, s = 1, ry = 0) => { obj.position.set(x, y, z); obj.scale.multiplyScalar(s); obj.rotation.y = ry; return obj; };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-// C is the cast table from the studio (girl, boy, mama, koko).
+// C is the cast table from the studio (girl Selam, boy Obsa, mama, koko = Grandma, man = Dad, ruth = Bontu).
+// Scenes follow docs/STORY_SCENES.md. The top-left of each frame stays free for the label, so tall things stand right.
+const CAP = BRICK_COLS; // red, orange, green, blue, light blue, yellow
+const caps = (s, cols, x0, z, step = .62, size = 2) => cols.forEach((c, i) => s.add(at(brick(c), x0 + i * step, 0, z, size)));
+const pits = (s, x, z, k = 1.6, seeds = 4) => s.add(at(gebeta(seeds), x, 0, z, k));
+const bowl = (x, z) => { const g = new THREE.Group(); g.add(ball(.32, matte('#8d5a2b', .7), 0, .12, 0, 1, .45, 1)); for (let i = 0; i < 7; i++) g.add(ball(.06, gloss('#c9a46a'), Math.cos(i) * .14, .25, Math.sin(i) * .14, 1.2, .8, 1)); g.position.set(x, 0, z); return g; };
+const BORU = { ...({}), kind: 'boy', shirt: '#FDD835', shorts: '#5d4037', skin: '#7a4428' };
 export const PAGES = C => ({
-  'six-bricks': [
-    ['dawn', (s, A) => { s.add(at(hut(), 3.6, 0, -1.8, 1.2)); s.add(at(acacia(), -4.2, 0, -2.4, 1.5)); who(s, C.girl, 0, 1, wave); A('girl', V(0, 2.4, 1)); }],
-    ['day', (s, A) => {
-      s.add(at(hut(), 4.6, 0, -2.6)); who(s, C.mama, -1.4, .4); const n = who(s, C.girl, .9, .8, hold, -.15);
-      ['r', 'o', 'g', 'b', 'p', 'y'].forEach((c, i) => s.add(at(brick(BRICK[c]), -.6 + i * .62, 2.85 + Math.sin(i / 5 * Math.PI) * .3, 1.4, 1.5, i * .3)));
-      A('bricks', V(.95, 3.6, 1.4)); A('hands', V(.9, 1.2, 1.4));
-    }],
-    ['day', (s, A) => {
-      who(s, C.girl, -3.95, .6, point, .7);
-      ['r', 'o', 'g', 'b', 'p', 'y'].forEach((c, i) => { const x = -2.3 + i * 1.24; s.add(at(brick(BRICK[c]), x, 0, .9, 2.4, -.15)); A('b' + i, V(x, -.05, .9)); });
-    }],
-    ['day', (s, A) => {
-      s.add(at(boma(1.9, Math.PI * 1.25, Math.PI * .85), 2.6, 0, -.6)); who(s, C.koko, -4.1, .1); who(s, C.girl, -2.1, .7, point, .8);
-      ['r', 'o', 'g'].forEach((c, i) => s.add(at(brick(BRICK[c]), 1.8 + i * .75, 0, -.2 + (i % 2) * .3, 1.8, .4 * i)));
-      A('from', V(-1.2, 2.4, .7)); A('to', V(2.4, .9, -.1));
-    }],
-    ['sunset', (s, A) => {
-      s.add(at(boma(1.8, Math.PI * 1.2, -Math.PI * .1), -4.6, 0, -1.2)); who(s, C.girl, -3.6, .9, point, .7);
-      [['#a0612c', '#f4efe6', -.6], ['#f4efe6', '#2b1d16', 1.9], ['#3a2a20', '#f4efe6', 4.3]].forEach(([col, pt, x], i) => { s.add(at(cow(col, pt), x, 0, -.1, .95, -1.35)); A('c' + i, V(x, 2.5, -.1)); });
-    }],
-    ['night', (s, A) => {
-      s.add(at(hut(), 3.8, 0, -2.4, 1.2)); s.add(at(fire(), .1, 0, .7));
-      who(s, C.mama, -2.2, .3, rest, .3); who(s, C.girl, 1.7, .6, point, -.5); who(s, C.boy, 2.9, 1, wave, -.4, 1);
-      ['r', 'b', 'y'].forEach((c, i) => s.add(at(brick(BRICK[c]), -.5 + i * .45, 0, 1.9, 1, i)));
-    }],
+  'gebeta': [
+    ['day', (s, A) => { s.add(at(hut(), 4.4, 0, -2.6, 1.2)); s.add(at(eucalyptus(1.2), 6.2, 0, -4)); pits(s, .6, 1.4); s.add(bowl(-.9, 1.6));
+      who(s, C.koko, 1.6, .2, point, -.3); who(s, C.girl, 3.2, .5, rest, -.4); who(s, C.boy, -2.2, .9, wave, .4, 1.1); }],
+    ['day', (s, A) => { s.add(at(hut(), 4.8, 0, -3, 1.1)); pits(s, 0, 1.7, 2.2); who(s, C.girl, -.6, -.2, point, 0); who(s, C.boy, .9, -.3, rest, -.1); who(s, C.koko, 3.4, .2, rest, -.4); }],
+    ['day', (s, A) => { pits(s, -.4, 1.6, 2); who(s, C.boy, .5, .3, point, -.1); who(s, C.girl, -2, .4, hold, .3, 1.3, bowl(0, 0)); who(s, C.koko, 3.3, .1, rest, -.4); s.add(at(hut(), 5.2, 0, -3)); }],
+    ['day', (s, A) => { pits(s, 0, 1.4, 2.2, 3); who(s, C.koko, .4, -.4, point, 0); who(s, C.girl, -2.6, 1.2, rest, .5, 1.1); who(s, C.boy, 2.8, 1.2, rest, -.5, 1.1); s.add(at(eucalyptus(1.2), 5.8, 0, -3.5)); }],
+    ['day', (s, A) => { pits(s, -.6, 1.4, 1.9); s.add(at(lamb(), 1.4, 0, 1.2, 1.5, -.8)); who(s, C.girl, -2.6, .5, wave, .4); who(s, C.boy, 2.9, .6, point, -.6); who(s, C.koko, 4.4, -.4, wave, -.4); }],
+    ['sunset', (s, A) => { pits(s, .6, 1.5, 2); s.add(bowl(-1.3, 1.9)); s.add(bowl(2.5, 1.9)); who(s, C.girl, -1.7, .8, rest, .5); who(s, C.boy, 2.9, .8, rest, -.5); who(s, C.koko, .6, -.2, wave, 0);
+      s.add(at(lamb(), 4.3, 0, 1.4, 1.2, -1.2)); const tray = coffeeTray(4); who(s, C.man, -3.9, 1.3, hold, .4, 1.15, tray); s.add(at(hut(), 4.6, 0, -3)); }],
   ],
   'lost-calf': [
-    ['day', (s, A) => { s.add(at(boma(2, Math.PI * 2, 0), -3.2, 0, -.9)); s.add(at(cow('#a0612c', '#f4efe6'), -3.2, 0, -.9, .9, -1.1)); who(s, C.boy, 2.7, .7, rest, -.3); A('q', V(3.6, 3.1, .7)); }],
-    ['day', (s, A) => { s.add(at(acacia(), .8, 0, -1.2, 2.1)); who(s, C.boy, -3.4, .7, point, .7); A('x', V(.8, .9, -1)); }],
-    ['day', (s, A) => { s.add(at(hut(), 1.3, 0, -1.4, 1.7)); who(s, C.boy, -3.4, .7, point, .7); A('x', V(2.6, 2.9, -2.4)); }],
-    ['day', (s, A) => {
-      s.add(at(river(30, 4.4), 0, 0, -2.9)); s.add(at(cow('#f4efe6', '#2b1d16'), 2.5, 0, .1, .8, -1.9)); who(s, C.boy, -3.1, .8, wave, .5);
-      A('ok', V(2.5, 2.8, .1)); A('from', V(-2, 2.6, .8)); A('to', V(1.7, 1.2, .1));
-    }],
-    ['sunset', (s, A) => {
-      s.add(at(boma(2.1, Math.PI * 1.3, Math.PI * .75), -2.4, 0, -.9)); s.add(at(cow('#a0612c', '#f4efe6'), -2.8, 0, -.6, .95, -1.1)); s.add(at(cow('#f4efe6', '#2b1d16'), -1.2, 0, .2, .58, -1.4));
-      who(s, C.boy, 3, .7, wave, -.4); A('heart', V(-1.9, 2.6, -.2));
-    }],
+    ['day@borana', (s, A) => { s.add(at(boma(2, Math.PI * 1.5, Math.PI * .75), -2.8, 0, -1.2)); s.add(at(cow('#a0612c', '#f4efe6'), -3, 0, -1, .9, -1.1)); s.add(at(cow('#f4efe6', '#2b1d16'), -1.4, 0, -1.6, .85, -1.3));
+      who(s, C.boy, 1.4, .8, rest, -.2); who(s, BORU, 2.8, .7, point, -.4); s.add(at(acacia(), 5, 0, -2.5, 1.4)); }],
+    ['day@borana', (s, A) => { s.add(at(acacia(), 1.6, 0, -1.2, 2.2)); s.add(at(goat(), -1, 0, .4, 1.3, .6)); who(s, C.boy, -3.2, .7, point, .7); who(s, BORU, -1.9, 1.2, point, .5, 1.2); }],
+    ['day@borana', (s, A) => { s.add(at(camel(), 2.4, 0, -.6, 1.3, -1.4)); who(s, C.boy, -2.8, .8, point, .6); who(s, BORU, -1.4, 1.1, wave, .4, 1.2); }],
+    ['day@borana', (s, A) => { s.add(at(well(), 3.6, 0, -1.2, 1.4)); who(s, C.man, 3.2, .4, wave, -.6, 1.1); who(s, C.mama, 4.6, .2, wave, -.6, 1.1); who(s, C.boy, -2.4, .8, rest, .8); who(s, BORU, -1, 1, rest, .8, 1.2); }],
+    ['day@borana', (s, A) => { s.add(at(well(), 3.8, 0, -1.4, 1.3)); s.add(at(cow('#f4efe6', '#2b1d16'), 2.4, 0, .3, .55, -1.6)); who(s, C.man, 4.6, .3, wave, -.5, 1.1); who(s, C.boy, -2.6, .8, wave, .6); who(s, BORU, -1.2, 1.1, wave, .5, 1.2); }],
+    ['sunset@borana', (s, A) => { s.add(at(boma(2, Math.PI * 1.3, Math.PI * .75), 3.6, 0, -1.2)); s.add(at(cow('#a0612c', '#f4efe6'), -.2, 0, 0, .95, -1.4)); s.add(at(cow('#f4efe6', '#2b1d16'), 1.2, 0, .6, .55, -1.4));
+      who(s, C.boy, -3.2, .3, wave, .5, 1.1); who(s, BORU, -2, .6, rest, .5, 1.1); who(s, C.mama, 3.4, .5, wave, -.5); }],
   ],
-  'mama-beads': [
-    ['day', (s, A) => {
-      s.add(at(acacia(), 3.2, 0, -1.8, 1.7)); const r = beadRing(.3, 0, .05, ['#E53935', '#ffffff', '#1E88E5', '#FDD835']); r.rotation.x = 1.2;
-      who(s, C.mama, -.6, .6, hold, .15, 1.3, r); A('beads', V(-.5, 1.9, 1.3));
-    }],
-    ['day', (s, A) => {
-      const g = new THREE.Group(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.add(ball(.36, gloss(i % 2 ? '#ffffff' : '#E53935'), Math.cos(a) * 2.3, Math.sin(a) * 1.25, 0)); }
-      g.position.set(0, 1.75, .4); s.add(g); A('centre', V(0, 1.75, .4));
-    }],
-    ['day', (s, A) => {
-      who(s, C.mama, -4, .2, rest, .4); who(s, C.girl, -2.3, .7, point, .7);
-      ['r', 'b', 'r', 'b'].forEach((c, i) => s.add(at(brick(BRICK[c]), -.3 + i * 1.25, 0, .9, 2.2, -.1)));
-    }],
-    ['sunset', (s, A) => {
-      who(s, C.mama, -4.3, .2, wave, .4); who(s, C.girl, -2.8, .7, wave, .5);
-      ['r', 'b', 'r', 'b'].forEach((c, i) => s.add(at(brick(BRICK[c]), -1.1 + i * 1.15, 0, .9, 2, -.1)));
-      s.add(at(brick(BRICK.r), 4.1, 0, .9, 2, -.1)); A('q', V(4.1, 1.5, .9)); A('next', V(4.1, .3, .9));
-    }],
+  'basket-pattern': [
+    ['day', (s, A) => { s.add(at(hut(), 4.8, 0, -2.8, 1.2)); s.add(at(mesob(['#E53935', '#FDD835', '#E53935', '#FDD835']), 1.2, 0, 1.2, 1.6)); who(s, C.koko, 2.6, .3, hold, -.3); }],
+    ['day', (s, A) => { s.add(at(mesob(['#E53935', '#FDD835', '#E53935', '#FDD835']), 0, 0, 1.2, 3.6, .4)); }],
+    ['day', (s, A) => { const m = at(mesob(['#E53935', '#FDD835', '#E53935', '#FDD835']), .8, 0, 1, 2.4); m.rotation.z = .15; s.add(m); s.add(at(lamb(), .8, .9, 1.1, 1.1, -.4));
+      who(s, C.koko, -2.4, .3, wave, .4); who(s, C.girl, 3.4, .6, wave, -.5); }],
+    ['day', (s, A) => { s.add(at(mesob(), 3.6, 0, -1.2, 1.6)); caps(s, [CAP[0], CAP[5], CAP[0], CAP[5]], -1.4, 1.9, .9, 2.4); who(s, C.girl, -.3, .3, point, 0); who(s, C.koko, 2.4, -.2, rest, -.3); }],
+    ['day', (s, A) => { caps(s, [CAP[0], CAP[5], CAP[0], CAP[5], CAP[0], CAP[5]], -2.4, 1.9, .9, 2.4); who(s, C.girl, -1, .2, hold, .1, 1.3, at(brick(CAP[0]), 0, 0, 0, 1.6)); who(s, C.koko, 2.8, .1, point, -.4); }],
   ],
-  'little-seed': [
-    ['day', (s, A) => {
-      who(s, C.koko, -1.5, .4, point, .3); who(s, C.boy, 1.4, .7, rest, -.3);
-      const sd = seed(1.6); sd.position.set(0, 2.1, 1.1); s.add(sd); A('seed', V(0, 2.1, 1.1)); A('from', V(-1.1, 2.6, .5));
-    }],
-    ['day', (s, A) => {
-      s.add(at(soil(), 1.2, 0, 0)); who(s, C.boy, -3.9, .7, point, .7);
-      A('top', V(3.4, 1.7, 0)); A('sub', V(3.4, 1.12, 0)); A('rock', V(3.4, .5, 0));
-    }],
-    ['day', (s, A) => { s.add(rain()); s.add(at(maize(.38, false), -.3, 0, .6)); who(s, C.boy, 2.9, .7, wave, -.4); }],
-    ['sunset', (s, A) => {
-      [[-.9, -.3, 1.25], [.2, -.6, 1.4], [1.3, -.3, 1.2]].forEach(([x, z, h]) => s.add(at(maize(h), x, 0, z)));
-      who(s, C.boy, -3.4, .7, wave, .5); who(s, C.koko, 3.6, .4, rest, -.4); A('top', V(.2, 3.6, -.6));
-    }],
+  'teff-seed': [
+    ['day', (s, A) => { s.add(at(teff(6, 2, false), 0, 0, -2.5)); const sd = at(seed(1), 0, 2.2, 1.6, 1.4); s.add(sd); who(s, C.girl, 1.6, .6, hold, -.2); }],
+    ['dawn', (s, A) => { s.add(at(soil(), 0, 0, -1, 1.6)); for (const [x, z] of [[4, -6], [6, -7], [8, -6]]) s.add(at(eucalyptus(1.2), x, 0, z)); s.add(at(cow('#f4efe6', '#2b1d16'), 4.6, 0, -2.4, .7, -1.2));
+      who(s, C.man, -.6, .6, point, .2); who(s, C.girl, 1.2, .8, wave, -.1, 1.1); }],
+    ['day', (s, A) => { s.add(rain()); s.add(at(maize(.3, false), -.4, 0, 1.2)); s.add(at(hut(), 3.6, 0, -1, 1.4)); who(s, C.girl, 3.2, .8, rest, -.3, 1.1); }],
+    ['day', (s, A) => { s.add(at(teff(10, 4, true), 0, 0, -1.5)); who(s, C.man, -1.2, 1, hold, .2); who(s, C.girl, .6, 1.3, wave, 0, 1.1); who(s, C.mama, 2.4, 1, rest, -.2); }],
+    ['day', (s, A) => { s.add(at(hut(), 4.6, 0, -2.6, 1.2)); s.add(at(fire(), .3, 0, .8)); s.add(at(jebena(), 2.2, 0, 1.4, 1.6)); who(s, C.mama, -1.6, .4, point, .4); who(s, C.man, 1.6, .2, hold, -.3); who(s, C.girl, 3.4, .9, rest, -.4, 1.1); }],
+    ['sunset', (s, A) => { const xs = [-3.4, -1.2, 1, 3.2]; s.add(at(seed(1), xs[0], .3, 1.6, 1.6)); s.add(at(maize(.3, false), xs[1], 0, 1.6)); s.add(at(teff(.8, .5, true), xs[2], 0, 1.6));
+      s.add(at(ball(.6, matte('#c9a46a', .8), 0, 0, 0, 1, .12, 1), xs[3], .08, 1.6)); who(s, C.girl, -1.2, -.6, point, .1, 1.2); who(s, C.boy, 1.4, -.6, point, -.1, 1.2); }],
   ],
 });
 
